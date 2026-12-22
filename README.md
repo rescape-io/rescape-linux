@@ -3,7 +3,7 @@
 A beautiful, dependable Xfce desktop on Arch Linux with Wayfire. Built to need as little upkeep as possible: one
 package of our look and settings on top of official Arch packages, and a USB image with a graphical installer.
 
-**Status (2026-12-23): design.** Nothing is installable yet. The look is being approved, and Wayfire with the Xfce
+**Status (2026-12-23): design approved.** Nothing is installable yet, and Wayfire with the Xfce
 panel has not been proven on real hardware.
 
 ## Shape
@@ -19,10 +19,13 @@ panel has not been proven on real hardware.
 ## Order of work
 
 1. Repository and design approval.
-2. Proof on a spare PC. If the panel or the lock screen fails there, stop and decide again.
+2. Proof in a test VM on Proxmox ([docs/testing.md](docs/testing.md)). If the panel or the lock screen fails, stop and
+   decide again.
 3. The package and `rescape-setup`.
 4. The installer image.
 5. Two weeks of daily use, with one update and one rollback.
+
+What a VM cannot show stays unverified until Rescape runs on a real PC.
 
 The decisions behind this are in [docs/decisions.md](docs/decisions.md); the look is in [docs/design.md](docs/design.md).
 

@@ -12,6 +12,7 @@ Taken 2026-12-23.
 | Graphical installer (archiso + Calamares) | Easy to install | The largest upkeep job: rebuilt and sometimes fixed |
 | No `pixdecor` | It runs inside the compositor and needs rebuilding with each Wayfire release | Titlebars drawn by Wayfire are square and have no shadow |
 | No package registry or build server | Less to run | Rescape updates are `git pull && makepkg -si` |
+| Test in a Proxmox VM, no spare PC | Nothing extra to set up | Suspend, monitor replug, real graphics and smooth motion are not tested |
 | Raspberry Pi later | PCs first | Pi 5 and 4 need their own image and testing |
 
 Not decided: the Raspberry Pi base (Raspberry Pi OS with our look, or Arch Linux ARM), and disk encryption (offered
