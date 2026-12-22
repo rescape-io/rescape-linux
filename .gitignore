@@ -1,0 +1,14 @@
+.DS_Store
+__pycache__/
+*.pyc
+# makepkg and archiso output
+/src/
+/pkg/
+/work/
+/out/
+*.pkg.tar.*
+*.iso
+# never commit keys or tokens
+*.key
+*.pem
+.env

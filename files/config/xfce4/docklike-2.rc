@@ -1,0 +1,12 @@
+[user]
+pinned=chromium;thunar;xfce4-terminal;com.microsoft.VSCode;com.anthropic.Claude;libreoffice-writer;org.gnome.Software;
+showPreviews=true
+showWindowCount=false
+indicatorStyle=3
+indicatorColor=#3fd0ba
+inactiveIndicatorColor=#2a6d63
+indicatorOrientation=0
+onlyDisplayVisible=false
+onlyDisplayScreen=false
+forceIconsSize=true
+iconSize=28

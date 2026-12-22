@@ -1,0 +1,44 @@
+# Icon colours and names. After a change run: python3 tools/render-icons.py (needs jinja2 and pyyaml).
+palette:
+  Dark: {folder_tab: '#1b5e54', folder_body: '#3fd0ba', folder_highlight: '#8be8d7', folder_highlight_opacity: '0.55',
+    folder_emblem: '#04070a', folder_emblem_opacity: '0.72', tile_top: '#0f2a26', tile_bottom: '#060d0e', tile_border: '#2a6d63',
+    glyph: '#3fd0ba', accent: '#ffb547'}
+  Light: {folder_tab: '#08594e', folder_body: '#0e9482', folder_highlight: '#9fd3c9', folder_highlight_opacity: '0.65',
+    folder_emblem: '#f6f9f8', folder_emblem_opacity: '0.90', tile_top: '#ffffff', tile_bottom: '#e0efeb', tile_border: '#7fc4b7',
+    glyph: '#0b7a6b', accent: '#9a5800'}
+folders:
+- glyph: documents
+  names: [folder-documents]
+- glyph: download
+  names: [folder-download, folder-downloads]
+- glyph: pictures
+  names: [folder-pictures, folder-images]
+- glyph: music
+  names: [folder-music]
+- glyph: videos
+  names: [folder-videos, folder-video]
+- glyph: desktop
+  names: [user-desktop, folder-desktop]
+- glyph: templates
+  names: [folder-templates]
+- glyph: publicshare
+  names: [folder-publicshare, folder-public]
+apps:
+- glyph: terminal
+  names: [org.xfce.terminal, utilities-terminal, xfce4-terminal]
+- glyph: files
+  names: [org.xfce.thunar, system-file-manager, thunar]
+- glyph: settings
+  names: [org.xfce.settings.manager, preferences-system, preferences-desktop]
+- glyph: software
+  names: [org.gnome.Software, system-software-install]
+- glyph: editor
+  names: [org.xfce.mousepad, accessories-text-editor]
+- glyph: monitor
+  names: [org.xfce.taskmanager, utilities-system-monitor, btop]
+- glyph: screenshot
+  names: [org.xfce.screenshooter, applets-screenshooter]
+- glyph: volume
+  names: [multimedia-volume-control]
+- glyph: search
+  names: [org.xfce.appfinder, system-search]

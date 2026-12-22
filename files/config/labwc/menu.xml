@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<openbox_menu>
+  <menu id="root-menu" label="Rescape Linux">
+    <item label="Start Menu (Super+Space)">
+      <action name="Execute" command="xfce4-popup-whiskermenu" />
+    </item>
+    <item label="Quick Search (Super+D)">
+      <action name="Execute" command="fuzzel" />
+    </item>
+    <item label="Terminal (Super+Return)">
+      <action name="Execute" command="xfce4-terminal" />
+    </item>
+    <item label="Browser (Super+B)">
+      <action name="Execute" command="chromium" />
+    </item>
+    <item label="Files (Super+E)">
+      <action name="Execute" command="thunar" />
+    </item>
+    <item label="VS Code (Super+C)">
+      <action name="Execute" command="code" />
+    </item>
+    <item label="Claude Desktop">
+      <action name="Execute" command="claude-desktop" />
+    </item>
+    <item label="LibreOffice Writer">
+      <action name="Execute" command="libreoffice --writer" />
+    </item>
+    <item label="App Store (Software)">
+      <action name="Execute" command="gnome-software" />
+    </item>
+    <separator />
+    <menu id="rescape-tile-menu" label="Tile Window">
+      <item label="Left 1/3 (Super+Ctrl+Left)">
+        <action name="SnapToRegion" region="left-third" />
+      </item>
+      <item label="Center 1/3 (Super+Ctrl+Up)">
+        <action name="SnapToRegion" region="center-third" />
+      </item>
+      <item label="Right 1/3 (Super+Ctrl+Right)">
+        <action name="SnapToRegion" region="right-third" />
+      </item>
+      <separator />
+      <item label="Left 2/3 (Super+Alt+Left)">
+        <action name="SnapToRegion" region="left-two-thirds" />
+      </item>
+      <item label="Right 2/3 (Super+Alt+Right)">
+        <action name="SnapToRegion" region="right-two-thirds" />
+      </item>
+      <separator />
+      <item label="Top-left quarter (Super+Ctrl+1)">
+        <action name="SnapToRegion" region="top-left-quarter" />
+      </item>
+      <item label="Top-right quarter (Super+Ctrl+2)">
+        <action name="SnapToRegion" region="top-right-quarter" />
+      </item>
+      <item label="Bottom-left quarter (Super+Ctrl+3)">
+        <action name="SnapToRegion" region="bottom-left-quarter" />
+      </item>
+      <item label="Bottom-right quarter (Super+Ctrl+4)">
+        <action name="SnapToRegion" region="bottom-right-quarter" />
+      </item>
+    </menu>
+    <menu id="rescape-workspace-menu" label="Workspaces">
+      <item label="Desktop 1 (Super+1)">
+        <action name="GoToDesktop" to="1" />
+      </item>
+      <item label="Desktop 2 (Super+2)">
+        <action name="GoToDesktop" to="2" />
+      </item>
+      <item label="Desktop 3 (Super+3)">
+        <action name="GoToDesktop" to="3" />
+      </item>
+      <item label="Desktop 4 (Super+4)">
+        <action name="GoToDesktop" to="4" />
+      </item>
+      <separator />
+      <item label="Move window to Desktop 1 (Super+Shift+1)">
+        <action name="SendToDesktop" to="1" follow="yes" />
+      </item>
+      <item label="Move window to Desktop 2 (Super+Shift+2)">
+        <action name="SendToDesktop" to="2" follow="yes" />
+      </item>
+      <item label="Move window to Desktop 3 (Super+Shift+3)">
+        <action name="SendToDesktop" to="3" follow="yes" />
+      </item>
+      <item label="Move window to Desktop 4 (Super+Shift+4)">
+        <action name="SendToDesktop" to="4" follow="yes" />
+      </item>
+    </menu>
+    <item label="Toggle System Monitor (Super+M)">
+      <action name="Execute" command="pkill -USR2 -f /usr/local/bin/[r]escape-sysmon" />
+    </item>
+    <separator />
+    <item label="Switch Light / Dark (Super+T)">
+      <action name="Execute" command="/usr/local/bin/rescape-theme toggle" />
+    </item>
+    <item label="Display Settings">
+      <action name="Execute" command="wdisplays" />
+    </item>
+    <item label="Auto-adapt Display (Super+P)">
+      <action name="Execute" command="/usr/local/bin/desktop-display-sync" />
+    </item>
+    <item label="Audio Mixer">
+      <action name="Execute" command="pavucontrol" />
+    </item>
+    <item label="Screenshot Region (Super+Shift+S)">
+      <action name="Execute" command="/usr/local/bin/rescape-screenshot" />
+    </item>
+    <item label="Settings Manager">
+      <action name="Execute" command="xfce4-settings-manager" />
+    </item>
+    <item label="About Rescape Linux">
+      <action name="Execute" command="/usr/local/bin/rescape-about" />
+    </item>
+    <separator />
+    <item label="Lock (Super+L)">
+      <action name="Execute" command="gtklock -d" />
+    </item>
+    <item label="Reconfigure">
+      <action name="Reconfigure" />
+    </item>
+    <item label="Log out">
+      <action name="Exit" />
+    </item>
+  </menu>
+</openbox_menu>

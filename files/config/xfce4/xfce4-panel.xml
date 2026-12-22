@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Rescape Linux Windows 7-inspired bottom glass taskbar + two-column Start Menu. -->
+<channel name="xfce4-panel" version="1.0">
+  <property name="configver" type="int" value="2"/>
+  <property name="force-all-internal" type="bool" value="true"/>
+  <property name="panels" type="array">
+    <value type="int" value="1"/>
+    <property name="dark-mode" type="bool" value="true"/>
+    <property name="panel-1" type="empty">
+      <!-- p=8 = bottom edge, full width (Windows 7 taskbar) -->
+      <property name="position" type="string" value="p=8;x=0;y=0"/>
+      <property name="length" type="uint" value="100"/>
+      <property name="length-adjust" type="bool" value="true"/>
+      <property name="position-locked" type="bool" value="true"/>
+      <property name="icon-size" type="uint" value="28"/>
+      <property name="size" type="uint" value="48"/>
+      <property name="background-style" type="uint" value="0"/>
+      <property name="plugin-ids" type="array">
+        <value type="int" value="1"/>
+        <value type="int" value="2"/>
+        <value type="int" value="3"/>
+        <value type="int" value="4"/>
+        <value type="int" value="5"/>
+        <value type="int" value="6"/>
+        <value type="int" value="7"/>
+        <value type="int" value="8"/>
+        <value type="int" value="9"/>
+      </property>
+    </property>
+  </property>
+  <property name="plugins" type="empty">
+    <!-- Start button: Official Rescape R mark orb + Windows 7 two-column Start Menu -->
+    <property name="plugin-1" type="string" value="whiskermenu">
+      <property name="button-title" type="string" value="Rescape"/>
+      <property name="button-icon" type="string" value="rescape-start"/>
+      <property name="show-button-title" type="bool" value="false"/>
+      <property name="show-button-icon" type="bool" value="true"/>
+      <property name="menu-width" type="int" value="560"/>
+      <property name="menu-height" type="int" value="540"/>
+      <property name="menu-opacity" type="int" value="96"/>
+      <property name="position-search-alternate" type="bool" value="true"/>
+      <property name="position-categories-alternate" type="bool" value="true"/>
+      <property name="position-commands-alternate" type="bool" value="true"/>
+      <property name="category-show-name" type="bool" value="true"/>
+      <property name="category-icon-size" type="int" value="2"/>
+      <property name="launcher-icon-size" type="int" value="3"/>
+      <property name="hover-switch-category" type="bool" value="true"/>
+      <property name="favorites" type="array">
+        <value type="string" value="chromium.desktop"/>
+        <value type="string" value="thunar.desktop"/>
+        <value type="string" value="xfce4-terminal.desktop"/>
+        <value type="string" value="com.microsoft.VSCode.desktop"/>
+        <value type="string" value="com.anthropic.Claude.desktop"/>
+        <value type="string" value="libreoffice-writer.desktop"/>
+        <value type="string" value="org.gnome.Software.desktop"/>
+        <value type="string" value="network.cycles.wdisplays.desktop"/>
+        <value type="string" value="xfce-settings-manager.desktop"/>
+        <value type="string" value="rescape-theme-toggle.desktop"/>
+        <value type="string" value="rescape-about.desktop"/>
+      </property>
+    </property>
+    <!-- Unified Windows 7 pinned + running taskbar icons -->
+    <property name="plugin-2" type="string" value="docklike"/>
+    <!-- Expanding spacer pushes notification area to the right -->
+    <property name="plugin-3" type="string" value="separator">
+      <property name="expand" type="bool" value="true"/>
+      <property name="style" type="uint" value="0"/>
+    </property>
+    <!-- One-click Light / Dark theme toggle -->
+    <property name="plugin-4" type="string" value="launcher">
+      <property name="items" type="array">
+        <value type="string" value="rescape-theme-toggle.desktop"/>
+      </property>
+    </property>
+    <!-- Notification area (system tray) -->
+    <property name="plugin-5" type="string" value="systray">
+      <property name="square-icons" type="bool" value="true"/>
+      <property name="icon-size" type="int" value="18"/>
+    </property>
+    <property name="plugin-6" type="string" value="xfce4-clipman-plugin"/>
+    <property name="plugin-7" type="string" value="pulseaudio">
+      <property name="enable-keyboard-shortcuts" type="bool" value="true"/>
+      <property name="mixer-command" type="string" value="pavucontrol"/>
+    </property>
+    <!-- Classic Windows 7 two-line clock + date -->
+    <property name="plugin-8" type="string" value="clock">
+      <property name="digital-layout" type="uint" value="3"/>
+      <property name="digital-time-format" type="string" value="%H:%M%n%d-%m-%Y"/>
+      <property name="tooltip-format" type="string" value="%A, %d %B %Y"/>
+    </property>
+    <!-- Classic Windows 7 "Show Desktop" glass sliver at far right edge -->
+    <property name="plugin-9" type="string" value="showdesktop"/>
+  </property>
+</channel>

@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <style>
+    .e { fill: #f6f9f8; }
+    .b { fill: #0e9482; }
+    .es { fill: none; stroke: #f6f9f8; stroke-width: 2.4; stroke-linecap: round; }
+  </style>
+  <path d="M6 16a4 4 0 0 1 4-4h15l5 6h24a4 4 0 0 1 4 4v6H6V16z" fill="#08594e"/>
+  <rect x="6" y="21" width="52" height="31" rx="5" fill="#0e9482"/>
+  <rect x="6" y="21" width="52" height="3" rx="1.5" fill="#9fd3c9" opacity="0.65"/>
+  <g opacity="0.90">
+    <rect class="e" x="23" y="30" width="18" height="13.5" rx="2.6"/>
+    <path class="b" d="M30 33.3v6.9l5.6-3.45z"/>
+  </g>
+</svg>

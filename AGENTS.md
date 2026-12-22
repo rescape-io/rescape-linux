@@ -1,0 +1,18 @@
+# AGENTS.md
+
+Guidance for AI agents working on or reviewing this repository. Read [docs/decisions.md](docs/decisions.md) first.
+
+## Rules
+
+- **Low upkeep beats features.** Before adding a script, daemon or dependency, check that a standard Arch package
+  does not already do the job.
+- Depend only on official Arch packages. The one exception is Calamares, built from a pinned release with a checksum
+  while the installer image is built, and removed from the installed system.
+- No third-party plugin inside the compositor.
+- Apps come from Flatpak. The package installs the desktop, not applications.
+- The package stays `arch=any`. Nothing outside the installer and `rescape-setup` may assume x86_64, GRUB or Intel
+  graphics, so a Raspberry Pi port stays possible.
+- Defaults go under `/usr/share/rescape-linux/xdg`, so a user's `~/.config` wins.
+- No secrets, tokens or keys in the repository or the installer image.
+- Unpinned downloads are not allowed.
+- Commits: imperative subject, a body that says why, one concern per change.

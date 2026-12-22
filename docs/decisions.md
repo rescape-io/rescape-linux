@@ -1,0 +1,18 @@
+# Decisions
+
+Taken 2026-12-23.
+
+| Decision | Why | What it costs |
+|---|---|---|
+| Arch Linux | Current Wayfire is an official package. Debian 13 ships 0.9.0 and Ubuntu 26.04 ships 0.10.0, both without later crash fixes; Ubuntu 26.10 removed Wayfire | Arch is not stable in the Debian sense |
+| Wayfire | Animations and blur | A compositor crash closes every app, so Labwc stays as a fallback |
+| Live mirrors, no tested snapshot channel | A channel needs weekly work | An Arch breakage can reach a machine before we know of it |
+| Snapshots and `linux-lts` | A bad update can be undone | Needs btrfs and GRUB on PCs |
+| Flatpak only | One way to install apps, separate from the system | Apps follow light and dark but not the whole theme |
+| Graphical installer (archiso + Calamares) | Easy to install | The largest upkeep job: rebuilt and sometimes fixed |
+| No `pixdecor` | It runs inside the compositor and needs rebuilding with each Wayfire release | Titlebars drawn by Wayfire are square and have no shadow |
+| No package registry or build server | Less to run | Rescape updates are `git pull && makepkg -si` |
+| Raspberry Pi later | PCs first | Pi 5 and 4 need their own image and testing |
+
+Not decided: the Raspberry Pi base (Raspberry Pi OS with our look, or Arch Linux ARM), and disk encryption (offered
+only if it works with snapshot rollback).

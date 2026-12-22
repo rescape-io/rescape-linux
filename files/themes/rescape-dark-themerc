@@ -1,0 +1,94 @@
+# Rescape-Dark window decoration theme (tokens from https://rescape.io/design).
+
+border.width: 1
+padding.width: 14
+padding.height: 8
+window.button.width: 28
+window.handle.width: 0
+window.client.padding.width: 0
+window.client.padding.height: 0
+window.label.text.justify: center
+
+# Active window (ink-3 #0b1618, aqua-line #2a6d63 rim, fg #f4f8f7)
+window.active.border.color: #2a6d63
+window.active.title.bg: flat solid
+window.active.title.bg.color: #0b1618
+window.active.label.bg: parentrelative
+window.active.label.text.color: #f4f8f7
+window.active.button.unpressed.bg: parentrelative
+window.active.button.unpressed.image.color: #9aa6ab
+window.active.button.hover.bg: solid
+window.active.button.hover.bg.color: #0a1f1c
+window.active.button.hover.image.color: #3fd0ba
+window.active.button.pressed.bg: solid
+window.active.button.pressed.bg.color: #16332e
+window.active.button.pressed.image.color: #f4f8f7
+window.active.button.disabled.image.color: #3a464a
+window.active.button.toggled.unpressed.image.color: #3fd0ba
+window.active.button.toggled.hover.image.color: #6ce5d3
+window.active.button.close.hover.bg: solid
+window.active.button.close.hover.bg.color: #4a2420
+window.active.button.close.hover.image.color: #ff8a80
+
+# Inactive window (ink-2 #060d0e, subtle border, fg-4 #6f7c80)
+window.inactive.border.color: #1d2629
+window.inactive.title.bg: flat solid
+window.inactive.title.bg.color: #060d0e
+window.inactive.label.bg: parentrelative
+window.inactive.label.text.color: #6f7c80
+window.inactive.button.unpressed.bg: parentrelative
+window.inactive.button.unpressed.image.color: #4a5559
+window.inactive.button.hover.bg: solid
+window.inactive.button.hover.bg.color: #0b1618
+window.inactive.button.hover.image.color: #c9d3d6
+window.inactive.button.pressed.bg: solid
+window.inactive.button.pressed.bg.color: #132226
+window.inactive.button.pressed.image.color: #f4f8f7
+window.inactive.button.disabled.image.color: #2c373b
+window.inactive.button.toggled.unpressed.image.color: #2a6d63
+window.inactive.button.toggled.hover.image.color: #3fd0ba
+window.inactive.button.close.hover.bg: solid
+window.inactive.button.close.hover.bg.color: #351816
+window.inactive.button.close.hover.image.color: #ff8a80
+
+# Menus (right-click & window menu)
+menu.border.width: 1
+menu.border.color: #2a6d63
+menu.overlap.x: -4
+menu.overlap.y: -2
+menu.width.min: 210
+menu.width.max: 340
+menu.items.bg: flat solid
+menu.items.bg.color: #060d0e
+menu.items.text.color: #f4f8f7
+menu.items.disabled.text.color: #6f7c80
+menu.items.active.bg: flat solid
+menu.items.active.bg.color: #0a1f1c
+menu.items.active.text.color: #3fd0ba
+menu.items.padding.x: 14
+menu.items.padding.y: 8
+menu.separator.width: 1
+menu.separator.padding.width: 10
+menu.separator.padding.height: 5
+menu.separator.color: #1b2427
+menu.title.bg: flat solid
+menu.title.bg.color: #060d0e
+menu.title.text.color: #9aa6ab
+menu.title.text.justify: left
+
+# On-screen display (Alt+Tab switcher & snap overlay)
+osd.bg: flat solid
+osd.bg.color: #060d0e
+osd.border.width: 1
+osd.border.color: #2a6d63
+osd.label.text.color: #f4f8f7
+osd.window-switcher.width: 620
+osd.window-switcher.padding: 12
+osd.window-switcher.item.padding.x: 12
+osd.window-switcher.item.padding.y: 8
+osd.window-switcher.item.active.border.width: 1
+osd.window-switcher.item.active.border.color: #3fd0ba
+osd.window-switcher.item.active.bg: flat solid
+osd.window-switcher.item.active.bg.color: #0a1f1c
+osd.window-switcher.preview.border.width: 2
+osd.window-switcher.preview.border.color: #3fd0ba

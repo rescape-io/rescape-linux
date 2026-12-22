@@ -1,0 +1,15 @@
+{# Rescape folder with a glyph (same shape as files/icons/rescape-folder-*.svg); colors from the palette in icons.yml. #}
+{% set c = palette %}
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <style>
+    .e { fill: {{ c.folder_emblem }}; }
+    .b { fill: {{ c.folder_body }}; }
+    .es { fill: none; stroke: {{ c.folder_emblem }}; stroke-width: 2.4; stroke-linecap: round; }
+  </style>
+  <path d="M6 16a4 4 0 0 1 4-4h15l5 6h24a4 4 0 0 1 4 4v6H6V16z" fill="{{ c.folder_tab }}"/>
+  <rect x="6" y="21" width="52" height="31" rx="5" fill="{{ c.folder_body }}"/>
+  <rect x="6" y="21" width="52" height="3" rx="1.5" fill="{{ c.folder_highlight }}" opacity="{{ c.folder_highlight_opacity }}"/>
+  <g opacity="{{ c.folder_emblem_opacity }}">
+{{ glyph | indent(4, first=true) }}
+  </g>
+</svg>

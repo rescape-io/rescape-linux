@@ -1,0 +1,27 @@
+[Configuration]
+FontName=JetBrains Mono 10
+MiscAlwaysShowTabs=FALSE
+MiscBell=FALSE
+MiscBordersDefault=TRUE
+MiscCursorBlinks=TRUE
+MiscCursorShape=TERMINAL_CURSOR_SHAPE_IBEAM
+MiscDefaultGeometry=110x30
+MiscMenubarDefault=FALSE
+MiscMouseAutohide=TRUE
+MiscShowGrid=FALSE
+MiscShowUnsafePasteDialog=FALSE
+MiscToolbarDefault=FALSE
+ScrollingBar=TERMINAL_SCROLLBAR_NONE
+ScrollingLines=10000
+TabActivityColor=#3fd0ba
+ColorForeground=#f4f8f7
+ColorBackground=#04070a
+ColorCursor=#3fd0ba
+ColorSelection=#0a1f1c
+ColorSelectionUseDefault=FALSE
+ColorBoldIsBright=TRUE
+ColorPalette=#0b1618;#ff8a80;#5fd99a;#ffb547;#3fd0ba;#9fd3c9;#6ce5d3;#c9d3d6;#6f7c80;#ff9f96;#7ce4ae;#ffc469;#5fe0cb;#b8e0d8;#8beee0;#f4f8f7
+BackgroundMode=TERMINAL_BACKGROUND_TRANSPARENT
+BackgroundDarkness=0.90
+CellWidthScale=1.00
+CellHeightScale=1.18
