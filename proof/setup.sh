@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Set up the proof-of-concept desktop on a plain Arch install in the test VM.
-# Run as the normal user from the repository root, then log in on the VM console and run: wayfire -c ~/wayfire-proof.ini
+# Run as the normal user from the repository root, then log in on the VM console and run: ./proof/session.sh
 set -euo pipefail
 
 # This overwrites files in ~/.config, so it only runs inside a virtual machine.
@@ -36,4 +36,4 @@ cp proof/wayfire.ini ~/wayfire-proof.ini
 
 flatpak remote-add --user --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
 flatpak install --user -y flathub org.gnome.TextEditor
-echo "Done. Log in on the VM console and run: wayfire -c ~/wayfire-proof.ini"
+echo "Done. Log in on the VM console and run: ./proof/session.sh"

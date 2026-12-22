@@ -23,7 +23,7 @@ These stay **unverified** until Rescape runs on real hardware:
 
 ## Proof run (go/no-go)
 
-On a plain Arch install in the VM: `proof/setup.sh`, then `wayfire -c ~/wayfire-proof.ini` on its console.
+On a plain Arch install in the VM: `proof/setup.sh`, then `proof/session.sh` on its console.
 
 | Check | Pass when |
 |---|---|
@@ -35,3 +35,23 @@ On a plain Arch install in the VM: `proof/setup.sh`, then `wayfire -c ~/wayfire-
 | Flatpak | Text Editor opens and saves a file in your home folder |
 
 If the panel, docklike or the lock screen fails, stop and decide again.
+
+## Results, 2026-12-23
+
+VM 200 on `pve-1`: Arch cloud image, UEFI, Wayfire 0.11.0, virtio-gl on the Intel UHD 630.
+
+| Check | Result |
+|---|---|
+| Panel, docklike, Start menu | Work. Docklike marks running apps; clicking to switch was not tried |
+| Lock | `Super+L` locks and looks as designed. With the locker killed the desktop stayed hidden, and a new locker took over |
+| Unlock with password, lock after 5 minutes idle | **Not tested** |
+| Flatpak open and save | Save works through the file dialog; opening was not tried |
+| Blur | **Not verified** |
+
+**Found:** started from a PAM login, the session held the ambient capability `CAP_WAKE_ALARM`. Wayfire passed it to
+its children, `bwrap` refused to run, and every image failed to load: the panel and lock screen aborted and the
+wallpaper was black. `proof/session.sh` drops it. The test session was started with `systemd-run` and `PAMName=login`;
+a login through greetd is expected to do the same but was not tried.
+
+Also seen: titlebar text is larger than designed and the window buttons are Wayfire's grey circles. Pinned apps that
+are not installed show as gear icons, and the theme switch has no launcher yet.
