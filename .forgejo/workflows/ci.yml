@@ -8,4 +8,5 @@ jobs:
     runs-on: ci
     steps:
       - uses: actions/checkout@v4
-      - run: shellcheck bin/* PKGBUILD iso/build.sh iso/calamares/PKGBUILD iso/profile/airootfs/usr/share/rescape-live/finish.sh iso/profile/airootfs/usr/local/bin/* -e SC2034,SC2154,SC2164
+      - run: shellcheck bin/* iso/build.sh iso/profile/airootfs/usr/share/rescape-live/finish.sh iso/profile/airootfs/usr/local/bin/*
+      - run: shellcheck -s bash -e SC2034,SC2154,SC2164 PKGBUILD rescape-linux.install iso/calamares/PKGBUILD iso/profile/profiledef.sh

@@ -2,14 +2,15 @@
 __pycache__/
 *.pyc
 # makepkg and archiso output
-/src/
-/pkg/
+src/
+pkg/
 /work/
 /out/
 *.pkg.tar.*
+*.tar.gz
 *.iso
+SHA256SUMS
 # never commit keys or tokens
 *.key
 *.pem
 .env
-out/

@@ -1,2 +1,2 @@
 #!/bin/sh
-exec sudo -E env QT_QPA_PLATFORM=wayland calamares
+exec sudo --preserve-env=WAYLAND_DISPLAY,XDG_RUNTIME_DIR env QT_QPA_PLATFORM=wayland calamares
