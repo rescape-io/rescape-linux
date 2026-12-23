@@ -113,7 +113,7 @@ a.eyebrow:hover { border-color: var(--aqua); }
 .moods input::-webkit-slider-thumb { -webkit-appearance: none; width: 2px; height: 100%; }
 .moods input::-moz-range-thumb { width: 2px; height: 100%; border: 0; }
 .seam { position: absolute; top: 0; bottom: 0; left: var(--at); width: 2px; margin-left: -1px; background: #3fd0ba; }
-.js .seam::after { content: ""; position: absolute; top: 50%; left: 50%; width: 48px; height: 48px; margin: -24px; border: 2px solid #3fd0ba; border-radius: 50%; background: #060d0e url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%233fd0ba' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 7l-5 5 5 5M15 7l5 5-5 5'/%3E%3C/svg%3E") center / 24px no-repeat; }
+.js .seam::after { content: ""; position: absolute; top: 50%; left: 50%; width: 48px; height: 48px; margin: -24px; border: 2px solid #3fd0ba; border-radius: 50%; background: #060d0e url("/assets/drag.svg") center / 24px no-repeat; }
 .moods input:focus-visible + .seam::after { outline: 3px solid #ffffff; box-shadow: 0 0 0 6px #04070a; }
 
 /* Wide, but never taller than the window with the tabs, the caption and the taskbar around it. */
