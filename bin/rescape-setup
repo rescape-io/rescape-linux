@@ -1,23 +1,56 @@
 #!/bin/bash
 # One-time system setup after installing the package. Safe to run again.
+#   rescape-setup            everything, on a running system
+#   rescape-setup --offline  inside the installer: nothing is started or downloaded
+#   rescape-setup --apps     only the Flatpak apps (first boot after installing)
 set -euo pipefail
 
 [[ $EUID -eq 0 ]] || { echo "run with sudo" >&2; exit 1; }
+
+apps() {
+  flatpak remote-add --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
+  flatpak install --system --noninteractive flathub org.mozilla.firefox org.gnome.TextEditor
+  install -Dm644 /dev/null /var/lib/rescape-linux/apps-installed
+}
+
+now=(--now)
+snapper=(snapper)
+case ${1:-} in
+  "") ;;
+  --offline)
+    now=()
+    snapper=(snapper --no-dbus)
+    ;;
+  --apps)
+    apps
+    exit
+    ;;
+  *)
+    echo "usage: rescape-setup [--offline|--apps]" >&2
+    exit 2
+    ;;
+esac
 
 kernel=()
 [[ $(uname -m) == x86_64 ]] && kernel=(linux-lts)
 snapshots=()
 [[ $(findmnt -no FSTYPE /) == btrfs ]] && snapshots=(snapper snap-pac)
 [[ ${#snapshots[@]} -gt 0 && -d /boot/grub ]] && snapshots+=(grub-btrfs inotify-tools)
-if [[ ${#kernel[@]} -gt 0 || ${#snapshots[@]} -gt 0 ]]; then
+# The installer image already carries these.
+if [[ ${1:-} != --offline && (${#kernel[@]} -gt 0 || ${#snapshots[@]} -gt 0) ]]; then
   pacman -S --needed --noconfirm "${kernel[@]}" "${snapshots[@]}"
 fi
 
 if [[ ${#snapshots[@]} -gt 0 ]]; then
-  grep -q '^root ' <<<"$(snapper list-configs)" || snapper -c root create-config /
+  "${snapper[@]}" -c root get-config >/dev/null 2>&1 || "${snapper[@]}" -c root create-config /
+  # Snapshots come from snap-pac around each update, not hourly, and old ones are removed or the disk fills.
+  "${snapper[@]}" -c root set-config TIMELINE_CREATE=no
+  systemctl disable "${now[@]}" snapper-timeline.timer
+  systemctl enable "${now[@]}" snapper-cleanup.timer
   if [[ -d /boot/grub ]]; then
-    grub-mkconfig -o /boot/grub/grub.cfg
-    systemctl enable --now grub-btrfsd.service
+    # The installer writes the boot menu itself.
+    [[ ${1:-} == --offline ]] || grub-mkconfig -o /boot/grub/grub.cfg
+    systemctl enable "${now[@]}" grub-btrfsd.service
   fi
 else
   echo "Root is not btrfs: no snapshots, so a bad update cannot be rolled back."
@@ -27,11 +60,14 @@ fi
 if systemctl is-enabled --quiet systemd-networkd.service; then
   echo "systemd-networkd manages the network; NetworkManager left disabled."
 else
-  systemctl enable --now NetworkManager.service
+  systemctl enable "${now[@]}" NetworkManager.service
 fi
 
-flatpak remote-add --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
-flatpak install --system --noninteractive flathub org.mozilla.firefox org.gnome.TextEditor
+if [[ ${1:-} == --offline ]]; then
+  systemctl enable rescape-firstboot.service systemd-timesyncd.service
+else
+  apps
+fi
 
 for file in config.toml regreet.toml regreet.css; do
   target=/etc/greetd/$file

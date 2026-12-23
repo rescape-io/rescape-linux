@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Install Rescape Linux
+Comment=Install to this computer
+Exec=rescape-install
+Icon=system-software-install
+Categories=System;
+StartupWMClass=calamares

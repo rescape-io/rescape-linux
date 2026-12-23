@@ -1,0 +1,10 @@
+[terminal]
+vt = 1
+
+[default_session]
+command = "rescape-session greeter"
+user = "greeter"
+
+[initial_session]
+command = "rescape-session wayfire"
+user = "live"

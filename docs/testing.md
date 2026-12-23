@@ -37,7 +37,7 @@ and `PAMName=login`, because no password was typed.
 | Restart after a kill | Panel, wallpaper, settings, idle, polkit and network services all came back. Notifications not tried |
 | Labwc fallback | Starts with the panel and wallpaper |
 | Undo an update | Removing `swaybg` broke the wallpaper; `snapper undochange` brought it back |
-| Booting a snapshot from GRUB | The menu entries exist. **Not tried.** The image lacks `grub-btrfs`'s overlay hook, which is for busybox initramfs, so a read-only snapshot may not boot cleanly |
+| Booting a snapshot from GRUB | Not tried on this hand-built VM. Tried on an installed system, below |
 | Unlock, lock on suspend, blur, sound, monitor replug, screenshot keys | **Not tested** |
 
 ## The login permission bug
@@ -61,3 +61,31 @@ lock screen; in dark also the login screen and Software.
 - The Start menu keeps Whisker's two columns and one-line entries; the login screen keeps ReGreet's fixed layout.
 - Text Editor's writing area uses the app's own colour scheme.
 - Some Start menu category icons are not Rescape icons.
+
+## Installer image, 2026-12-23
+
+`make iso` on VM 200 (about 1.7 GB), installed by clicking through Calamares on VM 201: UEFI without Secure Boot,
+32 GB disk, "Erase disk".
+
+| Check | Result |
+|---|---|
+| Live session | Boots to the desktop; the taskbar button opens the installer |
+| Install | Completes; `/`, `/home`, package cache, logs and swap are separate btrfs subvolumes |
+| First boot | Login screen; password login gives the desktop; Firefox and Text Editor download by themselves |
+| Lock | `Super+L` locks and the password unlocks |
+| System update | Reinstalling `linux-lts` takes a snapshot before and after, and the system boots again |
+| Snapshot cleanup | No hourly snapshots; the daily cleanup timer is on and its service runs |
+| Snapshot from GRUB | Boots to the login screen, read-only with a temporary writable layer. `systemd-remount-fs` shows as failed there |
+| Not tried | Manual partitioning, install next to another system, a non-US keyboard, Wi-Fi, real hardware |
+
+VM 201 has 3D graphics, so Proxmox cannot screenshot it. Screens were captured with `grim` through a serial debug
+shell, added for testing only with `systemd.debug_shell=ttyS0`.
+
+Bugs found by installing, all fixed:
+
+- The live boot waited at `systemd-firstboot`.
+- Calamares 3.4.3 compares filesystem names case-sensitively, so with kpmcore 26.12 it left every subvolume but `/`
+  out of `fstab`. `iso/calamares/PKGBUILD` patches it.
+- GRUB could not read the copied kernel: a btrfs file ending in a hole. The installer rewrites it.
+- The live user was carried into the installed system.
+- `grub-btrfsd` was not enabled, so snapshots never reached the boot menu.
