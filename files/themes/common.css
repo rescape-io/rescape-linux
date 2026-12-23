@@ -25,7 +25,7 @@
 /* Window frames: GTK draws them (Wayfire asks apps to), so they are ours to style. */
 decoration {
   border-radius: 14px;
-  box-shadow: 0 0 0 1px @hair2, 0 18px 48px @shade;
+  box-shadow: 0 0 0 1px alpha(@aqualine, 0.65), 0 18px 48px @shade;
 }
 
 decoration:backdrop {
