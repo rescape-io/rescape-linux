@@ -75,6 +75,22 @@ presentation. The rest is in Settings, Power Manager. Leave its lid and button a
 `sudo pacman -Syu` for the system, `flatpak update` for apps, and for Rescape either `git pull && makepkg -si` in a
 clone, or `sudo pacman -U <file>` with the package from a release.
 
+If the Rescape Linux package then asks for it, run `sudo rescape-setup` again. It does not bring back Firefox or Text
+Editor if you removed them, but it does replace the login screen's files in `/etc/greetd`, so copy any edits of your own
+first.
+
+## Disk space and health
+
+This runs by itself:
+
+- The last 10 snapshots are kept, about five updates. To keep more:
+  `sudo snapper -c root set-config NUMBER_LIMIT=20`.
+- Each week, all but the last three versions of every downloaded package are deleted.
+- Each month, the whole disk is read to find damage. See the result with `sudo btrfs scrub status /`.
+
+Snapshots are on the same disk, so they are not a backup, and they leave out your home folder. Copy your files somewhere
+else too.
+
 ## When an update breaks something
 
 - Only the desktop: pick **Rescape (Labwc fallback)** at the login screen.

@@ -13,7 +13,7 @@ depends=(wayfire labwc xfce4-panel xfce4-docklike-plugin xfce4-whiskermenu-plugi
   libnotify xfce4-power-manager power-profiles-daemon upower bluez blueman
   gnome-keyring gvfs thunar-volman tumbler xdg-user-dirs xorg-xwayland
   flatpak gnome-software xdg-desktop-portal-gtk xdg-desktop-portal-wlr
-  orchis-theme papirus-icon-theme capitaine-cursors ttf-jetbrains-mono noto-fonts mesa)
+  orchis-theme papirus-icon-theme capitaine-cursors ttf-jetbrains-mono noto-fonts mesa pacman-contrib)
 install=rescape-linux.install
 backup=(etc/UPower/UPower.conf.d/50-rescape.conf)
 options=(!strip)

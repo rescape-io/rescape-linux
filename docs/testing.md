@@ -139,3 +139,19 @@ The image was rebuilt with that fix and the "apps are ready" timeout, then insta
 fits the screen with its button icons, the installation completes, first login downloads the apps and the message
 goes away by itself. This is the image in release v0.2.0.
 
+## Disk upkeep, 2026-12-23 (pull request 21)
+
+On VM 200, already set up with package 0.2.0: the new package was installed over it and `sudo rescape-setup` run again.
+
+| Check | Result |
+|---|---|
+| Upgrade | The package asks for `rescape-setup`; the second run keeps the apps and the network as they were |
+| Snapshot cleanup | Leaves the 10 newest update snapshots of about 50, frees about 7 GB, and the GRUB snapshot list follows |
+| Undo after a cleanup | Removing `swaybg` and then `snapper undochange` brought it back |
+| Package cleanup | Keeps the last three versions (tried with made-up files) |
+| Disk check | 26 GB in 30 seconds, no errors |
+| Restart | Login screen, all three timers on, no failed units |
+| Not tried | A new installer image, the installed system on VM 201, a real laptop's disk |
+
+If Snapper is busy with something else, such as an update, the hourly cleanup stops with "Config is locked" and shows as a
+failed unit. The next run finishes the job.
