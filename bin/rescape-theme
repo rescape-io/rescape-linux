@@ -1,24 +1,67 @@
 #!/bin/bash
-# Light and dark: rescape-theme [dark|light|toggle|apply|sync|wallpaper]
+# Light and dark: rescape-theme [dark|light|toggle|apply|sync|wallpaper [aurora|horizon|prism|classic|list]]
 set -euo pipefail
 
 share=/usr/share/rescape-linux
+backgrounds=/usr/share/backgrounds/rescape
 config=${XDG_CONFIG_HOME:-$HOME/.config}/rescape-linux
-state=${XDG_STATE_HOME:-$HOME/.local/state}/rescape-linux/theme
+state_dir=${XDG_STATE_HOME:-$HOME/.local/state}/rescape-linux
+state=$state_dir/theme
+wall_state=$state_dir/wallpaper
 theme=$(cat "$state" 2>/dev/null || echo dark)
+
+wallpaper_file() {
+  local name=$1
+  if [[ $name == aurora ]]; then
+    echo "$backgrounds/wallpaper-$theme.jpg"
+  else
+    echo "$backgrounds/$name-$theme.jpg"
+  fi
+}
 
 case ${1:-apply} in
   dark | light) theme=$1 ;;
   toggle) if [[ $theme == dark ]]; then theme=light; else theme=dark; fi ;;
   apply | sync) ;;
-  wallpaper) exec swaybg -m fill -i "/usr/share/backgrounds/rescape/wallpaper-$theme.jpg" ;;
+  wallpaper)
+    case ${2:-} in
+      "")
+        wall=$(cat "$wall_state" 2>/dev/null || echo aurora)
+        img=$(wallpaper_file "$wall")
+        [[ -f $img ]] || img="$backgrounds/wallpaper-$theme.jpg"
+        exec swaybg -m fill -i "$img"
+        ;;
+      list)
+        current=$(cat "$wall_state" 2>/dev/null || echo aurora)
+        for name in aurora horizon prism classic; do
+          if [[ $name == "$current" ]]; then echo "$name (active)"; else echo "$name"; fi
+        done
+        exit 0
+        ;;
+      aurora | horizon | prism | classic)
+        img=$(wallpaper_file "$2")
+        if [[ ! -f $img ]]; then
+          echo "wallpaper not found: $img" >&2
+          exit 1
+        fi
+        mkdir -p "$state_dir"
+        echo "$2" >"$wall_state"
+        [[ -z ${WAYLAND_DISPLAY:-} ]] || systemctl --user try-restart rescape-wallpaper.service
+        exit 0
+        ;;
+      *)
+        echo "usage: rescape-theme wallpaper [aurora|horizon|prism|classic|list]" >&2
+        exit 2
+        ;;
+    esac
+    ;;
   *)
-    echo "usage: rescape-theme [dark|light|toggle|apply|sync|wallpaper]" >&2
+    echo "usage: rescape-theme [dark|light|toggle|apply|sync|wallpaper [aurora|horizon|prism|classic|list]]" >&2
     exit 2
     ;;
 esac
 
-mkdir -p "$config" "${state%/*}"
+mkdir -p "$config" "$state_dir"
 echo "$theme" >"$state"
 name=Dark
 [[ $theme == light ]] && name=Light
