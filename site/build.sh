@@ -12,6 +12,6 @@ cp "$site"/assets/* "$out/assets/"
 for doc in "$site"/../docs/*.md; do
   name=$(basename "$doc" .md)
   title=$(sed -n 's/^# //p' "$doc" | head -1)
-  pandoc "$doc" --from gfm --to html5 --standalone --template "$site/doc.html" --lua-filter "$site/links.lua" \
+  pandoc "$doc" --from gfm --to html5 --standalone --no-highlight --template "$site/doc.html" --lua-filter "$site/links.lua" \
     --metadata pagetitle="${title:-$name}" --output "$out/docs/$name.html"
 done
