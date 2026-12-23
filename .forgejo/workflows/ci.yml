@@ -7,6 +7,6 @@ jobs:
   shellcheck:
     runs-on: ci
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
       - run: shellcheck bin/* iso/build.sh iso/profile/airootfs/usr/share/rescape-live/finish.sh iso/profile/airootfs/usr/local/bin/*
       - run: shellcheck -s bash -e SC2034,SC2154,SC2164 PKGBUILD rescape-linux.install iso/calamares/PKGBUILD iso/profile/profiledef.sh
