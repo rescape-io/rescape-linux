@@ -3,6 +3,8 @@
 compositor=${1:-wayfire}
 export XDG_CONFIG_DIRS="/usr/share/rescape-linux/xdg:${XDG_CONFIG_DIRS:-/etc/xdg}"
 export XDG_SESSION_TYPE=wayland
+export XCURSOR_THEME=capitaine-cursors
+export XCURSOR_SIZE=24
 
 # pam_systemd gives logins an ambient capability (CAP_WAKE_ALARM) that children inherit. bwrap refuses to run with
 # it, so no icon or image would load. Every compositor start must drop it.
