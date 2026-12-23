@@ -25,7 +25,7 @@ Plus Jakarta Sans for reading; JetBrains Mono for the clock, terminal and the pr
 - Spacing: 4, 8, 12, 16, 24.
 - Easing: `cubic-bezier(0.22, 1, 0.36, 1)`. Windows zoom in over 220 ms, minimise over 280 ms,
   snap over 250 ms; workspaces slide over 260 ms. `Super+Tab` shows all windows, `Super+W` all workspaces.
-- Reduced motion turns every animation off.
+- Reduced motion turns every animation off (`rescape-theme motion [full|reduced|toggle|status]`, saved in `~/.local/state/rescape-linux/reduced-motion`).
 
 ## Layout
 
