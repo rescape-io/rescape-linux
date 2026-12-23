@@ -1,6 +1,6 @@
 # Testing
 
-Everything is tested in one UEFI virtual machine on the Proxmox host `pve-1`: first the proof of the desktop on a
+Everything is tested in one UEFI virtual machine: first the proof of the desktop on a
 plain Arch install, later the Rescape installer image. The same VM builds the image, which needs an Arch machine.
 
 The VM is temporary. It is not in the backup job's guest list and can be deleted when testing ends.
@@ -23,7 +23,7 @@ These stay **unverified** until Rescape runs on real hardware:
 
 ## Results, 2026-12-23 (package 0.1.0)
 
-VM 200 on `pve-1`: Arch cloud image, UEFI, `linux-lts` 6.18.70, Wayfire 0.11.0, virtio-gl on the Intel UHD 630.
+VM 200: Arch cloud image, UEFI, `linux-lts` 6.18.70, Wayfire 0.11.0, virtio-gl on the Intel UHD 630.
 `makepkg -si`, `sudo rescape-setup` and a reboot reach the login screen. Sessions were started with `systemd-run`
 and `PAMName=login`, because no password was typed.
 
