@@ -43,6 +43,10 @@ fi
 
 if [[ ${#snapshots[@]} -gt 0 ]]; then
   "${snapper[@]}" -c root get-config >/dev/null 2>&1 || "${snapper[@]}" -c root create-config /
+  # Snapshots come from snap-pac around each update, not hourly, and old ones are removed or the disk fills.
+  "${snapper[@]}" -c root set-config TIMELINE_CREATE=no
+  systemctl disable "${now[@]}" snapper-timeline.timer
+  systemctl enable "${now[@]}" snapper-cleanup.timer
   if [[ -d /boot/grub ]]; then
     # The installer writes the boot menu itself.
     [[ ${1:-} == --offline ]] || grub-mkconfig -o /boot/grub/grub.cfg

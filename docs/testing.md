@@ -74,6 +74,7 @@ lock screen; in dark also the login screen and Software.
 | First boot | Login screen; password login gives the desktop; Firefox and Text Editor download by themselves |
 | Lock | `Super+L` locks and the password unlocks |
 | System update | Reinstalling `linux-lts` takes a snapshot before and after, and the system boots again |
+| Snapshot cleanup | No hourly snapshots; the daily cleanup timer is on and its service runs |
 | Snapshot from GRUB | Boots to the login screen, read-only with a temporary writable layer. `systemd-remount-fs` shows as failed there |
 | Not tried | Manual partitioning, install next to another system, a non-US keyboard, Wi-Fi, real hardware |
 
