@@ -31,4 +31,6 @@ done
 
 # The apps' own colours follow the theme only once they exist.
 rescape-theme apply || true
+# The panel only finds the new apps' icons when it starts again.
+systemctl --user try-restart rescape-panel.service || true
 say -t 0 "Your apps are ready" "Firefox and Text Editor are in the taskbar."
