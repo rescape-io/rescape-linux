@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Dimming is in seconds (9 = never), the other times in minutes (0 = never). swayidle locks at 5 minutes. -->
+<channel name="xfce4-power-manager" version="1.0">
+  <property name="xfce4-power-manager" type="empty">
+    <!-- systemd handles the lid and buttons. Without these the lid would only lock, and never suspend. -->
+    <property name="logind-handle-lid-switch" type="bool" value="true"/>
+    <property name="logind-handle-power-key" type="bool" value="true"/>
+    <property name="logind-handle-suspend-key" type="bool" value="true"/>
+    <property name="logind-handle-hibernate-key" type="bool" value="true"/>
+    <!-- swayidle locks before every sleep. With this on, a failed xflock4 would stop the suspend with a question. -->
+    <property name="lock-screen-suspend-hibernate" type="bool" value="false"/>
+    <property name="profile-on-ac" type="string" value="balanced"/>
+    <property name="profile-on-battery" type="string" value="power-saver"/>
+    <property name="brightness-on-ac" type="uint" value="9"/>
+    <property name="brightness-on-battery" type="uint" value="120"/>
+    <property name="brightness-level-on-battery" type="uint" value="20"/>
+    <property name="dpms-enabled" type="bool" value="true"/>
+    <property name="dpms-on-ac-sleep" type="uint" value="10"/>
+    <property name="dpms-on-ac-off" type="uint" value="10"/>
+    <property name="dpms-on-battery-sleep" type="uint" value="6"/>
+    <property name="dpms-on-battery-off" type="uint" value="6"/>
+    <property name="inactivity-on-ac" type="uint" value="0"/>
+    <property name="inactivity-on-battery" type="uint" value="15"/>
+    <property name="inactivity-sleep-mode-on-battery" type="uint" value="1"/>
+    <!-- Warn at 10%. UPower turns the computer off at 2%. -->
+    <property name="critical-power-level" type="uint" value="10"/>
+    <property name="critical-power-action" type="uint" value="0"/>
+    <!-- The compositor handles the brightness keys. -->
+    <property name="handle-brightness-keys" type="bool" value="false"/>
+    <property name="show-panel-label" type="int" value="1"/>
+    <property name="show-tray-icon" type="bool" value="false"/>
+  </property>
+</channel>

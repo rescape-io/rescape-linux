@@ -155,7 +155,6 @@ Make each only after seeing the problem.
 | Desktop too small | `~/.config/kanshi/config` containing `profile { output eDP-1 scale 1.6 }`, one item per line; `rescape-displays.service` starts it. Check the output's name with `wlr-randr` |
 | Login screen too small | Not known. `cage` documents no scale option |
 | Snapshot missing or not booting in GRUB | The `grub-btrfs-overlayfs` hook, as above. The kernel must be named to match its initramfs (`vmlinuz-*`); check `/boot` |
-| No battery indicator | `xfce4-power-manager`, with its brightness-key handling off |
 | Touchpad scrolls the wrong way | `natural_scroll` in `wayfire.ini`, `naturalScroll` in the Labwc `rc.xml` |
 | No Print Screen key | A full-screenshot shortcut on `Super+Shift+3` |
 

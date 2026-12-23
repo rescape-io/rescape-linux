@@ -7,6 +7,13 @@
     <keybind key="W-e"><action name="Execute" command="thunar" /></keybind>
     <keybind key="W-l"><action name="Execute" command="rescape-lock" /></keybind>
     <keybind key="W-t"><action name="Execute" command="rescape-theme toggle" /></keybind>
+    <keybind key="W-b"><action name="Execute" command="flatpak run org.mozilla.firefox" /></keybind>
+    <keybind key="Print"><action name="Execute" command="rescape-osd shot" /></keybind>
+    <keybind key="XF86MonBrightnessUp"><action name="Execute" command="rescape-osd light-up" /></keybind>
+    <keybind key="XF86MonBrightnessDown"><action name="Execute" command="rescape-osd light-down" /></keybind>
+    <keybind key="XF86AudioRaiseVolume"><action name="Execute" command="rescape-osd volume-up" /></keybind>
+    <keybind key="XF86AudioLowerVolume"><action name="Execute" command="rescape-osd volume-down" /></keybind>
+    <keybind key="XF86AudioMute"><action name="Execute" command="rescape-osd mute" /></keybind>
     <keybind key="W-q"><action name="Close" /></keybind>
   </keyboard>
   <mouse>

@@ -20,7 +20,10 @@ if [ -f "$keyboard" ]; then
   done
 fi
 
-[ "$compositor" != greeter ] || exec $nocaps cage -s -- regreet
+# A laptop left at the login screen suspends after 10 minutes on battery.
+# shellcheck disable=SC2016
+[ "$compositor" != greeter ] || exec $nocaps cage -s -- sh -c \
+  'swayidle -w timeout 600 "systemd-ac-power || systemctl suspend" & exec regreet'
 
 # The docklike taskbar reads only the user's own file, so seed it once with the default pinned apps.
 docklike="${XDG_CONFIG_HOME:-$HOME/.config}/xfce4/panel/docklike-2.rc"
@@ -28,6 +31,9 @@ docklike="${XDG_CONFIG_HOME:-$HOME/.config}/xfce4/panel/docklike-2.rc"
 # The same for the panel's light/dark button: a launcher reads only its own folder.
 toggle="${XDG_CONFIG_HOME:-$HOME/.config}/xfce4/panel/launcher-4/rescape-theme-toggle.desktop"
 [ -f "$toggle" ] || install -Dm644 /usr/share/applications/rescape-theme-toggle.desktop "$toggle"
+
+# Documents, Downloads and the other home folders.
+xdg-user-dirs-update
 
 case $compositor in
   wayfire)

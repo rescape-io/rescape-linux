@@ -13,8 +13,9 @@ the image or install on Arch, see [docs/install.md](docs/install.md).
 | Base | Arch Linux, live mirrors, `linux-lts` |
 | Desktop | Wayfire; Xfce panel, docklike taskbar, Whisker Menu, Thunar, terminal. Labwc as a fallback session |
 | Apps | Flatpak only. No Snap, no AUR packages on an installed system |
+| Laptops | Power saver on battery, dimming, screen off, suspend on lid close or idle, low battery warning ([details](docs/install.md#power)) |
 | Undo | btrfs snapshot before every system update, selectable at boot |
-| Hardware | PCs with UEFI and Intel or AMD graphics. Raspberry Pi 5 and 4 later. MacBook Air M1: [being tried](docs/mac.md) |
+| Hardware | PCs with UEFI and Intel, AMD or NVIDIA graphics. Raspberry Pi 5 and 4 later. MacBook Air M1: [being tried](docs/mac.md) |
 
 ## Order of work
 
@@ -32,7 +33,8 @@ The decisions behind this are in [docs/decisions.md](docs/decisions.md); the loo
 ## Layout
 
 - `PKGBUILD`: the package, built from this checkout.
-- `bin/`: `rescape-setup` (once, as root), `rescape-session`, `rescape-theme`, `rescape-lock`, `rescape-osd`.
+- `bin/`: `rescape-setup` (once, as root), `rescape-session`, `rescape-theme`, `rescape-lock`, `rescape-osd`,
+  `rescape-panel`, `rescape-welcome`.
 - `files/`: themes, icons, wallpapers, fonts, brand marks, default configs, session entries, service units.
 - `tools/`: renders the icon themes (`python3 tools/render-icons.py`); the output is committed.
 - `docs/`: install, testing, decisions and design.

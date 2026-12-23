@@ -2,9 +2,13 @@
 
 ## From the USB image
 
-UEFI, Intel or AMD graphics, **Secure Boot off**. Write the image to a USB stick, boot it, try the desktop, then click
+UEFI, **Secure Boot off**. Write the image to a USB stick, boot it, try the desktop, then click
 **Install** (the first icon on the taskbar). The disk you pick is erased unless you partition by hand. The installed
 system uses btrfs with snapshots. Firefox and Text Editor download on first boot, so that needs internet.
+The disk is **not encrypted**: anyone who has the laptop can read it.
+
+Connect to the network before installing, from the taskbar. The Wi-Fi connection is kept in the installed system, and
+an NVIDIA driver can be downloaded.
 
 Read [testing.md](testing.md) first: this is not proven on real hardware.
 
@@ -35,9 +39,37 @@ reboot
 the greetd configuration (the old files are kept as `*.before-rescape`). If `systemd-networkd` manages the network it
 stays in charge; otherwise NetworkManager is enabled. To boot `linux-lts`, check the GRUB menu's default.
 
+## Graphics drivers
+
+The installer and `rescape-setup` find the graphics card and add what it needs:
+
+| Card | Driver |
+|---|---|
+| Intel, AMD | Mesa, Vulkan and video decoding, all on the image |
+| NVIDIA GTX 16, RTX 20 and later | NVIDIA's open driver, downloaded. This also updates the system, because the driver fits one kernel build |
+| Older NVIDIA | The built-in `nouveau` driver, which is slower. Arch has no NVIDIA driver for these |
+
+Installed without a network, or changed the card? Run `sudo rescape-setup --drivers` and restart.
+
+## Power
+
+| | On battery | Plugged in |
+|---|---|---|
+| Power profile | Power saver | Balanced |
+| Idle | Dim at 2 minutes, lock at 5, screen off at 6, suspend at 15 | Lock at 5 minutes, screen off at 10 |
+| Lid closed | Lock and suspend, unless an external monitor is connected | The same |
+| Power button | Suspend | Suspend |
+| Low battery | Warning at 10%, power off at 2% | |
+| Login screen | Suspend at 10 minutes | Stays on |
+
+Click the battery in the taskbar to change brightness and profile, or to stop the screen going off during a
+presentation. The rest is in Settings, Power Manager. Leave its lid and button actions alone: systemd does those
+(`/usr/lib/systemd/logind.conf.d/50-rescape.conf`).
+
 ## Update
 
-`sudo pacman -Syu` for the system, `flatpak update` for apps, and `git pull && makepkg -si` for Rescape.
+`sudo pacman -Syu` for the system, `flatpak update` for apps, and for Rescape either `git pull && makepkg -si` in a
+clone, or `sudo pacman -U <file>` with the package from a release.
 
 ## When an update breaks something
 
@@ -49,3 +81,11 @@ stays in charge; otherwise NetworkManager is enabled. To boot `linux-lts`, check
 
 Files in `~/.config` win over Rescape's defaults. For Wayfire, copy `/usr/share/rescape-linux/wayfire.ini` to
 `~/.config/wayfire.ini` and edit the copy.
+
+Mouse, touchpad and keyboard settings are in that file too, because Xfce's windows for them work only on X11. To
+scroll the other way on a touchpad, add:
+
+```ini
+[input]
+natural_scroll = true
+```

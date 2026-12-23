@@ -4,7 +4,8 @@ set -euo pipefail
 
 rm -rf /etc/greetd/live.toml /etc/systemd/system/greetd.service.d/live.conf \
   /etc/systemd/system/rescape-live.service /etc/sysusers.d/rescape-live.conf /etc/tmpfiles.d/rescape-live.conf \
-  /etc/sudoers.d/rescape-live /etc/systemd/user/rescape-idle.service /etc/mkinitcpio.conf.d/archiso.conf \
+  /etc/sudoers.d/rescape-live /etc/systemd/user/rescape-idle.service \
+  /etc/systemd/user/rescape-power.service /etc/systemd/logind.conf.d/live.conf /etc/mkinitcpio.conf.d/archiso.conf \
   /usr/local/bin/rescape-install /usr/local/bin/rescape-lock /usr/local/share/applications/calamares.desktop \
   /etc/systemd/system/systemd-firstboot.service
 # The image build already created the live user from its sysusers file.
@@ -33,4 +34,6 @@ echo 'Server = https://geo.mirror.pkgbuild.com/$repo/os/$arch' >/etc/pacman.d/mi
 # The boot loader is installed after this, but rescape-setup only sets up snapshot menus if GRUB is there.
 mkdir -p /boot/grub
 rescape-setup --offline
+# Checking signatures of a downloaded driver starts these again, and they would keep the disk busy.
+gpgconf --homedir /etc/pacman.d/gnupg --kill all
 rm -rf /usr/share/rescape-live

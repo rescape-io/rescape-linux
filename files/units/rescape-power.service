@@ -1,0 +1,9 @@
+[Unit]
+Description=Battery warnings, power profiles, dimming, screen off and idle suspend
+PartOf=graphical-session.target
+After=graphical-session.target
+
+[Service]
+ExecStart=/usr/bin/xfce4-power-manager
+Restart=on-failure
+RestartSec=1

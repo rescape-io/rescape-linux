@@ -1,0 +1,6 @@
+#!/bin/sh
+# Xfce hides its settings from the menu of any other desktop.
+export XDG_CURRENT_DESKTOP=XFCE
+# rescape-linux/data hides the mouse, keyboard and accessibility settings: they work only on X11.
+export XDG_DATA_DIRS="/usr/share/rescape-linux/data:${XDG_DATA_DIRS:-/usr/local/share:/usr/share}"
+exec xfce4-panel

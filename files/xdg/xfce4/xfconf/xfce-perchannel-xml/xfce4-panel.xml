@@ -23,6 +23,7 @@
         <value type="int" value="5"/>
         <value type="int" value="6"/>
         <value type="int" value="7"/>
+        <value type="int" value="10"/>
         <value type="int" value="8"/>
         <value type="int" value="9"/>
       </property>
@@ -44,11 +45,17 @@
       <property name="launcher-show-description" type="bool" value="false"/>
       <property name="show-command-settings" type="bool" value="false"/>
       <property name="show-command-logoutuser" type="bool" value="false"/>
-      <property name="show-command-logout" type="bool" value="false"/>
+      <property name="show-command-logout" type="bool" value="true"/>
+      <property name="show-command-suspend" type="bool" value="true"/>
       <property name="show-command-restart" type="bool" value="true"/>
       <property name="show-command-shutdown" type="bool" value="true"/>
       <property name="show-command-lockscreen" type="bool" value="true"/>
       <property name="command-lockscreen" type="string" value="rescape-lock"/>
+      <!-- The defaults call xfce4-session-logout, which is not installed. -->
+      <property name="command-logout" type="string" value="pkill -x &quot;wayfire|labwc&quot;"/>
+      <property name="command-suspend" type="string" value="systemctl suspend"/>
+      <property name="command-restart" type="string" value="systemctl reboot"/>
+      <property name="command-shutdown" type="string" value="systemctl poweroff"/>
       <property name="category-show-name" type="bool" value="true"/>
       <property name="category-icon-size" type="int" value="2"/>
       <property name="launcher-icon-size" type="int" value="3"/>
@@ -86,6 +93,8 @@
       <property name="enable-keyboard-shortcuts" type="bool" value="true"/>
       <property name="mixer-command" type="string" value="pavucontrol"/>
     </property>
+    <!-- Battery, brightness and power profile -->
+    <property name="plugin-10" type="string" value="power-manager-plugin"/>
     <!-- Classic Windows 7 two-line clock + date -->
     <property name="plugin-8" type="string" value="clock">
       <property name="digital-layout" type="uint" value="3"/>

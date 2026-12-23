@@ -1,0 +1,2 @@
+# Let an idle NVIDIA GPU power down, as NVIDIA's README asks for on laptops with two GPUs. Without it the GPU stays on.
+ACTION=="add|bind", SUBSYSTEM=="pci", DRIVER=="nvidia", ATTR{vendor}=="0x10de", ATTR{class}=="0x03[0-9]*", TEST=="power/control", ATTR{power/control}="auto"

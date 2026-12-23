@@ -4,6 +4,11 @@ linux-firmware
 amd-ucode
 intel-ucode
 sof-firmware
+wireless-regdb
+vulkan-intel
+vulkan-radeon
+intel-media-driver
+libva-intel-driver
 mkinitcpio
 mkinitcpio-archiso
 grub
