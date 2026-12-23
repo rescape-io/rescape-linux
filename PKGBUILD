@@ -7,7 +7,7 @@ pkgdesc="Rescape Linux: an Xfce desktop on Wayfire"
 arch=(any)
 license=('custom')
 depends=(wayfire labwc xfce4-panel xfce4-docklike-plugin xfce4-whiskermenu-plugin xfce4-clipman-plugin
-  xfce4-pulseaudio-plugin xfce4-notifyd xfce4-settings xfce4-terminal thunar
+  xfce4-pulseaudio-plugin pavucontrol xfce4-notifyd xfce4-settings xfce4-terminal thunar
   greetd greetd-regreet cage gtklock swayidle swaybg kanshi grim slurp brightnessctl
   networkmanager network-manager-applet polkit-gnome pipewire pipewire-pulse wireplumber
   flatpak gnome-software xdg-desktop-portal-gtk xdg-desktop-portal-wlr

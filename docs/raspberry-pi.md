@@ -29,6 +29,19 @@ aarch64 (or `any`): the compositors, the Xfce panel and plugins, the greeter, th
 `wayfire` 0.11.0 and `labwc` 0.20.3 match the x86_64 versions. This checks that the packages exist, not that they
 install together or run. Flathub has Firefox and Text Editor for aarch64.
 
+## Seen on aarch64 in the Mac rehearsal
+
+On 2026-12-23 the package was tried on Arch Linux ARM in a VM on an M4 ([mac.md](mac.md)): generic aarch64 tarball,
+kernel `linux-aarch64` 7.4.0, btrfs and GRUB. It was not a Pi and not these Pi steps.
+
+| Finding | What it means for the Pi |
+|---|---|
+| The package built, installed and `rescape-setup` ran with no change | The dependencies install together on aarch64 |
+| The login screen, the Wayfire desktop and Flathub Firefox showed on virtual graphics | Says nothing about the Pi's graphics or speed |
+| The tarball enables `systemd-networkd` and `sshd` | Deal with both, as below |
+| At 2560x1600 the desktop was small; scale 1.6 in `~/.config/kanshi/config` applied | Likely useful at 4K |
+| GRUB snapshot entries need a kernel named to match its initramfs | Nothing, unless the Pi ever boots through GRUB |
+
 ## Kernel
 
 | Package | Version | Note |
@@ -42,18 +55,19 @@ Start with `linux-rpi`.
 
 | Area | On the Pi | Change needed |
 |---|---|---|
-| Network | The stock image is expected to use `systemd-networkd`, so `rescape-setup` leaves NetworkManager off and the Wi-Fi tray icon does nothing | Yes: switch to NetworkManager by hand, or teach `rescape-setup` to |
+| Network | The generic tarball uses `systemd-networkd` and the Pi 4 one is expected to. `rescape-setup` then leaves NetworkManager off and the Wi-Fi tray icon does nothing | Yes: switch to NetworkManager by hand, or teach `rescape-setup` to |
 | Undo | Stock root is ext4: no snapshots. On btrfs, `snapper undochange` works from a running system, but there is no GRUB menu to boot a snapshot | Decide whether that is enough |
 | Kernel | `rescape-setup` adds `linux-lts` only on x86_64 | No |
 | Installer | Calamares and archiso do not apply; a Pi needs its own SD image | Later, if supported |
-| First boot | The image has well-known default passwords and SSH | Change both passwords first |
+| First boot | The image has well-known default passwords (`root`/`root`, `alarm`/`alarm`) and SSH | Change both first; turn `sshd` off if you do not need it |
 
 ## Unknown until tried
 
 - Whether blur and animations are smooth, above all at 4K.
 - Video playback in Firefox. Hardware decoding should not be assumed.
 - Memory use. 4 GB is expected to be enough but has not been measured.
-- Lock screen, sound over HDMI, Bluetooth, two monitors.
+- Password login, lock screen, sound over HDMI, Bluetooth, two monitors.
+- The Start menu, themes, Text Editor and the Labwc session on aarch64: not tried in the Mac rehearsal either.
 
 ## Test plan
 
@@ -61,14 +75,16 @@ Start with `linux-rpi`.
 2. Install by the Arch Linux ARM Pi 4 page, AArch64 tarball. Change the `root` and `alarm` passwords.
 3. `pacman-key --init && pacman-key --populate archlinuxarm`, update, install `linux-rpi`, `base-devel` and `git`.
 4. Switch networking to NetworkManager.
-5. Follow [install.md](install.md).
+5. Follow [install.md](install.md). If everything is too small, put `profile { output HDMI-A-1 scale 1.5 }`, one item
+   per line, in `~/.config/kanshi/config`; check the output's name with `wlr-randr`.
 6. Judge in this order: does Wayfire start; is opening, moving and switching windows smooth at your screen's
    resolution; does 1080p video play; memory used at idle and with Firefox open. Then compare with the Labwc session.
 
 ## Rehearsal in a VM on an Apple Silicon Mac
 
 An aarch64 VM in [UTM](https://docs.getutm.app/guest-support/linux/) runs at near native speed on the M4.
-**These steps have not been run.**
+**These steps have not been run as written.** The btrfs and GRUB
+variant in [mac.md](mac.md) has.
 
 It can show whether the package builds and installs on Arch Linux ARM, whether `rescape-setup` works, the login
 screen and session, and the networking problem above. It cannot show the Pi's kernel, firmware, graphics, video,
@@ -88,7 +104,7 @@ unpacked by hand. In the Alpine console, as `root`:
 ```sh
 setup-interfaces -a && rc-service networking start
 setup-apkrepos -c -1
-apk add libarchive-tools parted dosfstools e2fsprogs arch-install-scripts curl gnupg
+apk add libarchive-tools parted dosfstools e2fsprogs arch-install-scripts findmnt curl gnupg
 modprobe vfat ext4
 
 # Erases the VM's disk. Check with lsblk that /dev/vda is the empty 30 GB one.
@@ -104,6 +120,8 @@ gpg --keyserver hkps://keyserver.ubuntu.com --recv-keys 68B3537F39A313B3E574D067
 gpg --verify ArchLinuxARM-aarch64-latest.tar.gz.sig ArchLinuxARM-aarch64-latest.tar.gz &&
   bsdtar -xpf ArchLinuxARM-aarch64-latest.tar.gz -C /mnt && rm ArchLinuxARM-aarch64-latest.tar.gz*
 genfstab -U /mnt > /mnt/etc/fstab
+# The image's resolv.conf is a link to a file that does not exist yet, which stops arch-chroot. It is put back below.
+mv /mnt/etc/resolv.conf /mnt/etc/resolv.conf.image && cp /etc/resolv.conf /mnt/etc/resolv.conf
 arch-chroot /mnt
 ```
 
@@ -116,13 +134,15 @@ pacman-key --init && pacman-key --populate archlinuxarm
 pacman -Syu --noconfirm linux-aarch64 sudo base-devel git
 mkinitcpio -P
 bootctl install
+systemctl disable sshd
 printf 'title Arch Linux ARM\nlinux /Image\ninitrd /initramfs-linux.img\noptions root=UUID=%s rw\n' \
   "$(findmnt -no UUID /)" > /boot/loader/entries/arch.conf
 echo '%wheel ALL=(ALL:ALL) ALL' > /etc/sudoers.d/wheel
 exit
 ```
 
-Run `poweroff`, remove the ISO from the VM and start it.
+Back in Alpine, run `mv /mnt/etc/resolv.conf.image /mnt/etc/resolv.conf`. Then run `poweroff`, remove the ISO from
+the VM and start it.
 
 ### Rescape
 
