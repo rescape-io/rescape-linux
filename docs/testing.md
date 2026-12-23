@@ -95,6 +95,10 @@ Bugs found by installing, all fixed:
 Image built on VM 200 and installed by clicking through Calamares on a new VM 201 (UEFI, 32 GB, virtio graphics
 without 3D, so Proxmox can screenshot it). The battery was simulated with the kernel's `test_power` module.
 
+That image was built before the wallpaper, on-screen feedback, taskbar and cursor changes (#5 to #8) and before the
+installer readability and login panel restart fixes. The merged tree passes `shellcheck`, builds and installs, but
+needs a new image and a fresh install before release.
+
 | Check | Result |
 |---|---|
 | Install, first boot, password login, log out, log in again | Work |
