@@ -11,7 +11,7 @@ depends=(wayfire labwc xfce4-panel xfce4-docklike-plugin xfce4-whiskermenu-plugi
   greetd greetd-regreet cage gtklock swayidle swaybg kanshi grim slurp brightnessctl
   networkmanager network-manager-applet polkit-gnome pipewire pipewire-pulse wireplumber
   flatpak gnome-software xdg-desktop-portal-gtk xdg-desktop-portal-wlr
-  orchis-theme papirus-icon-theme ttf-jetbrains-mono mesa)
+  orchis-theme papirus-icon-theme capitaine-cursors ttf-jetbrains-mono mesa)
 install=rescape-linux.install
 options=(!strip)
 
