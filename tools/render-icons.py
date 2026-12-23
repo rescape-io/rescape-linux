@@ -1,5 +1,8 @@
 #!/usr/bin/env python3
-"""Render the Rescape icon themes into files/icons. The output is committed; run this only after a change."""
+"""Render the Rescape icon themes into files/icons. The output is committed; run this only after a change.
+
+The plain folder, home, Start button and theme toggle icons are drawn by hand and not touched here.
+"""
 
 import pathlib
 import shutil
