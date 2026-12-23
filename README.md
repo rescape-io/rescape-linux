@@ -32,7 +32,7 @@ The decisions behind this are in [docs/decisions.md](docs/decisions.md); the loo
 ## Layout
 
 - `PKGBUILD`: the package, built from this checkout.
-- `bin/`: `rescape-setup` (once, as root), `rescape-session`, `rescape-theme`, `rescape-lock`.
+- `bin/`: `rescape-setup` (once, as root), `rescape-session`, `rescape-theme`, `rescape-lock`, `rescape-osd`.
 - `files/`: themes, icons, wallpapers, fonts, brand marks, default configs, session entries, service units.
 - `tools/`: renders the icon themes (`python3 tools/render-icons.py`); the output is committed.
 - `docs/`: install, testing, decisions and design.
