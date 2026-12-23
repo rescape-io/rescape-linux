@@ -1,3 +1,25 @@
 post_install() {
   echo "Rescape Linux is installed. Run 'sudo rescape-setup' once to finish."
 }
+
+pre_remove() {
+  systemctl disable rescape-firstboot.service 2>/dev/null || true
+  for name in wayfire labwc; do
+    f="/usr/local/share/wayland-sessions/$name.desktop"
+    if [ -f "$f" ] && grep -q '^Hidden=true$' "$f" && grep -q "^Exec=$name$" "$f"; then
+      rm -f "$f"
+    fi
+  done
+  for file in config.toml regreet.toml regreet.css; do
+    if [ -f "/etc/greetd/$file.before-rescape" ]; then
+      mv -f "/etc/greetd/$file.before-rescape" "/etc/greetd/$file"
+    fi
+  done
+  if [ -f /etc/pam.d/greetd.before-rescape ]; then
+    mv -f /etc/pam.d/greetd.before-rescape /etc/pam.d/greetd
+  fi
+  if [ -f /etc/greetd/config.toml ] && grep -q 'rescape-session' /etc/greetd/config.toml; then
+    systemctl disable greetd.service 2>/dev/null || true
+    echo "Disabled greetd.service because /etc/greetd/config.toml still referenced rescape-session."
+  fi
+}
