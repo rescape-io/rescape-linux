@@ -51,6 +51,21 @@ The installer and `rescape-setup` find the graphics card and add what it needs:
 
 Installed without a network, or changed the card? Run `sudo rescape-setup --drivers` and restart.
 
+## Power
+
+| | On battery | Plugged in |
+|---|---|---|
+| Power profile | Power saver | Balanced |
+| Idle | Dim at 2 minutes, lock at 5, screen off at 6, suspend at 15 | Lock at 5 minutes, screen off at 10 |
+| Lid closed | Lock and suspend, unless an external monitor is connected | The same |
+| Power button | Suspend | Suspend |
+| Low battery | Warning at 10%, power off at 2% | |
+| Login screen | Suspend at 10 minutes | Stays on |
+
+Click the battery in the taskbar to change brightness and profile, or to stop the screen going off during a
+presentation. The rest is in Settings, Power Manager. Leave its lid and button actions alone: systemd does those
+(`/usr/lib/systemd/logind.conf.d/50-rescape.conf`).
+
 ## Update
 
 `sudo pacman -Syu` for the system, `flatpak update` for apps, and `git pull && makepkg -si` for Rescape.

@@ -10,9 +10,11 @@ depends=(wayfire labwc xfce4-panel xfce4-docklike-plugin xfce4-whiskermenu-plugi
   xfce4-pulseaudio-plugin pavucontrol xfce4-notifyd xfce4-settings xfce4-terminal thunar
   greetd greetd-regreet cage gtklock swayidle swaybg kanshi grim slurp brightnessctl
   networkmanager network-manager-applet polkit-gnome pipewire pipewire-pulse wireplumber
+  libnotify xfce4-power-manager power-profiles-daemon upower
   flatpak gnome-software xdg-desktop-portal-gtk xdg-desktop-portal-wlr
   orchis-theme papirus-icon-theme capitaine-cursors ttf-jetbrains-mono mesa)
 install=rescape-linux.install
+backup=(etc/UPower/UPower.conf.d/50-rescape.conf)
 options=(!strip)
 
 package() {
@@ -40,5 +42,9 @@ package() {
   install -m644 -t "$share/wayland-sessions" files/session/rescape.desktop files/session/rescape_labwc.desktop
   install -Dm644 -t "$pkgdir/usr/lib/systemd/user" files/units/*
   install -Dm644 -t "$pkgdir/usr/lib/systemd/system" files/system/*
+  install -Dm644 -t "$pkgdir/usr/lib/systemd/logind.conf.d" files/logind/*
+  install -Dm644 -t "$pkgdir/usr/lib/udev/rules.d" files/udev/*
+  # UPower reads drop-ins only from /etc.
+  install -Dm644 -t "$pkgdir/etc/UPower/UPower.conf.d" files/upower/*
   install -Dm644 files/greetd/greetd-nocaps.conf "$pkgdir/usr/lib/systemd/system/greetd.service.d/rescape.conf"
 }

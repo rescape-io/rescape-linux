@@ -20,7 +20,10 @@ if [ -f "$keyboard" ]; then
   done
 fi
 
-[ "$compositor" != greeter ] || exec $nocaps cage -s -- regreet
+# A laptop left at the login screen suspends after 10 minutes on battery.
+# shellcheck disable=SC2016
+[ "$compositor" != greeter ] || exec $nocaps cage -s -- sh -c \
+  'swayidle -w timeout 600 "systemd-ac-power || systemctl suspend" & exec regreet'
 
 # The docklike taskbar reads only the user's own file, so seed it once with the default pinned apps.
 docklike="${XDG_CONFIG_HOME:-$HOME/.config}/xfce4/panel/docklike-2.rc"

@@ -4,6 +4,6 @@ PartOf=graphical-session.target
 After=graphical-session.target
 
 [Service]
-ExecStart=/usr/bin/swayidle -w timeout 300 rescape-lock before-sleep rescape-lock
+ExecStart=/usr/bin/swayidle -w timeout 300 rescape-lock before-sleep rescape-lock lock rescape-lock
 Restart=on-failure
 RestartSec=1

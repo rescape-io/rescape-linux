@@ -117,6 +117,8 @@ else
   systemctl enable "${now[@]}" NetworkManager.service
 fi
 
+systemctl enable "${now[@]}" power-profiles-daemon.service
+
 if [[ ${1:-} == --offline ]]; then
   systemctl enable rescape-firstboot.service systemd-timesyncd.service
 else
