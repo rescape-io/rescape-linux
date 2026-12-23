@@ -11,3 +11,5 @@ QPushButton:disabled { color: #6f7c80; }
 QAbstractItemView { background-color: #060d0e; color: #f4f8f7; selection-background-color: #0a1f1c; selection-color: #3fd0ba; }
 QProgressBar { background-color: #0b1618; border: none; border-radius: 6px; text-align: center; }
 QProgressBar::chunk { background-color: #3fd0ba; border-radius: 6px; }
+/* Calamares paints the partition names in black, whatever the theme. */
+PartitionLabelsView { background-color: #c9d3d6; }
