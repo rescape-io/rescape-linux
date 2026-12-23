@@ -17,7 +17,7 @@ if id live >/dev/null 2>&1; then
 fi
 # Remove live user remnants from account backup files created during image build.
 for f in /etc/passwd- /etc/shadow- /etc/group- /etc/gshadow-; do
-  [[ -f $f ]] && sed -i '/^live:/d' "$f"
+  if [[ -f $f ]]; then sed -i '/^live:/d' "$f"; fi
 done
 pacman -Rns --noconfirm calamares mkinitcpio-archiso
 rm -rf /etc/calamares

@@ -9,4 +9,4 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: shellcheck bin/* iso/build.sh iso/profile/airootfs/usr/share/rescape-live/finish.sh iso/profile/airootfs/usr/local/bin/*
-      - run: shellcheck -e SC2034,SC2154,SC2164 PKGBUILD rescape-linux.install iso/calamares/PKGBUILD iso/profile/profiledef.sh
+      - run: shellcheck -s bash -e SC2034,SC2154,SC2164 PKGBUILD rescape-linux.install iso/calamares/PKGBUILD iso/profile/profiledef.sh
