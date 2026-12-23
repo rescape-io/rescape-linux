@@ -39,6 +39,7 @@ h3 { font-size: 1.2rem; line-height: 1.35; letter-spacing: -.02em; }
 p { margin: 0; text-wrap: pretty; }
 a { color: var(--aqua); text-underline-offset: 3px; }
 code { font: .88em var(--mono); color: var(--fg); overflow-wrap: anywhere; }
+pre code { font-size: 1em; }
 kbd { display: inline-block; min-width: 1.9em; padding: 2px 8px; border: 1px solid var(--hair2); border-bottom-width: 2px; border-radius: 8px; background: var(--ink2); color: var(--fg); font: 500 .76rem/1.5 var(--mono); text-align: center; }
 :focus-visible { outline: 2px solid var(--aqua); outline-offset: 3px; }
 
