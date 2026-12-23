@@ -83,9 +83,8 @@ Files in `~/.config` win over Rescape's defaults. For Wayfire, copy `/usr/share/
 `~/.config/wayfire.ini` and edit the copy.
 
 Mouse, touchpad and keyboard settings are in that file too, because Xfce's windows for them work only on X11. To
-scroll the other way on a touchpad, add:
+scroll the other way on a touchpad, add this line under the `[input]` section that is already there:
 
 ```ini
-[input]
 natural_scroll = true
 ```
