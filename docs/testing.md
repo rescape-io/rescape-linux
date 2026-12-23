@@ -127,3 +127,11 @@ session): grey taskbar icons after the first app download, Print Screen not boun
 message shown twice, and black partition names in the installer. **These fixes have not been through a new image.**
 The slideshow still has a thin grey outline.
 
+### Image from `main` at 8529a27 (pull requests 11 to 16)
+
+Fresh install on VM 201. Works: first login (panel, messages and app icons without logging in again), log out and in,
+volume message, Print Screen, reduced motion, lock screen following the chosen wallpaper, host name from the user's
+name, first-boot service disabled once the apps are in, no failed units, readable partition names.
+
+Found: the installer window was taller than a 1280x800 screen, because of how it was launched. Fixed.
+
