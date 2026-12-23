@@ -31,12 +31,20 @@ Plus Jakarta Sans for reading; JetBrains Mono for the clock, terminal and the pr
 
 A floating glass taskbar at the bottom, 8 px from the edges: start orb, pinned and running apps, then theme switch, tray and clock. The start menu has two columns.
 
+## Wallpapers, cursor and feedback
+
+- **Default wallpaper:** **Aurora** (`files/wallpapers/wallpaper-{dark,light}.jpg`, 3440×1440) with blurred lock-screen variants (`wallpaper-{dark,light}-lock.jpg`, `gblur=sigma=28`).
+- **Selectable wallpapers:** `horizon`, `prism`, and `classic` (previous glass-ribbon default). Switch with `rescape-theme wallpaper [aurora|horizon|prism|classic|list]`; the choice is saved in `~/.local/state/rescape-linux/wallpaper` and tracks Light ↔ Dark switches.
+- **Cursor:** `capitaine-cursors` at size `24` (official Arch `extra` package), set consistently in `xsettings.xml`, `wayfire.ini` (`[input]`), and `rescape-session` (`XCURSOR_THEME`, `XCURSOR_SIZE`).
+- **Feedback:** `bin/rescape-osd` sends synchronous `notify-send` progress toasts for volume, mute, and brightness, and saves screenshots to `~/Pictures/Screenshots/` with a preview toast.
+
 ## Where the look comes from
 
 | File | What it styles |
 |---|---|
-| `files/themes/common.css` | The GTK 3 theme, on top of Orchis |
-| `files/themes/panel.css` | Taskbar, Start menu, notifications. Installed as the user's `gtk.css`, the only way to override the theme's panel |
+| `files/themes/common.css` | The GTK 3 theme, on top of Orchis (focused window hairline, controls, menus) |
+| `files/themes/panel.css` | Taskbar (specular glass rim, dock state indicators), Start menu, notifications. Installed as the user's `gtk.css`, the only way to override the theme's panel |
 | `files/themes/gtk4-*.css` | libadwaita colours, copied into each Flatpak app's own config folder |
+| `files/themes/gtklock-*.css` | Lock screen (wordmark, clock, pill password field, amber unlock button) |
 
 A Flatpak app installed after login gets the colours at the next login or theme switch.
