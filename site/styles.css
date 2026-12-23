@@ -1,4 +1,4 @@
-/* Tokens and building blocks: https://rescape.io/design. No motion: content renders immediately. */
+/* Tokens and building blocks: https://rescape.io/design. Content renders immediately; the only motion is the scroll to a section you pick. */
 @font-face { font-family: "Plus Jakarta Sans"; src: url("/assets/plus-jakarta-sans.woff2") format("woff2"); font-weight: 200 800; font-display: swap; }
 @font-face { font-family: "Plus Jakarta Sans"; font-style: italic; src: url("/assets/plus-jakarta-sans-italic.woff2") format("woff2"); font-weight: 200 800; font-display: swap; }
 @font-face { font-family: "JetBrains Mono"; src: url("/assets/jetbrains-mono.woff2") format("woff2"); font-weight: 100 800; font-display: swap; }
@@ -26,6 +26,7 @@
 [hidden] { display: none !important; }
 html { scroll-padding: 80px 0 96px; }
 html:has(.taskbar) { scroll-padding-top: 0; }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
 html { background: var(--ink); }
 body { margin: 0; color: var(--fg2); font: 17px/1.6 var(--sans); -webkit-font-smoothing: antialiased; }
 body::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none; background: radial-gradient(60rem 36rem at 100% 0, var(--glow1), transparent 65%), radial-gradient(50rem 30rem at 0 100%, var(--glow2), transparent 65%); }
