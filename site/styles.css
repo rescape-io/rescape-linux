@@ -135,7 +135,9 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
 
 @media (max-width: 800px) {
   section { padding: 64px 0; }
-  .nav nav { display: none; }
+  html { scroll-padding-top: 112px; }
+  .nav-row { flex-wrap: wrap; height: auto; padding-top: 10px; gap: 0 12px; }
+  .nav nav { order: 3; width: 100%; justify-content: space-between; gap: 12px; padding: 10px 0; overflow-x: auto; white-space: nowrap; }
   .split, #install .split { grid-template-columns: minmax(0, 1fr); gap: 32px; }
   .hero { padding-top: 56px; }
   .eyebrow { font-size: .66rem; gap: 8px; }
