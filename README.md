@@ -14,7 +14,7 @@ installer image yet. To install it on Arch, see [docs/install.md](docs/install.m
 | Desktop | Wayfire; Xfce panel, docklike taskbar, Whisker Menu, Thunar, terminal. Labwc as a fallback session |
 | Apps | Flatpak only. No Snap, no AUR packages on an installed system |
 | Undo | btrfs snapshot before every system update, selectable at boot |
-| Hardware | PCs with UEFI and Intel or AMD graphics. Raspberry Pi 5 and 4 later |
+| Hardware | PCs with UEFI and Intel or AMD graphics. Raspberry Pi 5 and 4 later. MacBook Air M1: [being tried](docs/mac.md) |
 
 ## Order of work
 

@@ -14,6 +14,7 @@ Taken 2026-12-23.
 | No package registry or build server | Less to run | Rescape updates are `git pull && makepkg -si` |
 | Test in a Proxmox VM, no spare PC | Nothing extra to set up | Suspend, monitor replug, real graphics and smooth motion are not tested |
 | Raspberry Pi later | PCs first | Pi 5 and 4 need their own image and testing |
+| Apple Silicon through Asahi Alarm, tried on one M1 Air | Same `PKGBUILD`; Fedora Asahi Remix would need a second packaging | A volunteer project with its own kernel and repository; no Mac installer image |
 
 Not decided: the Raspberry Pi base (Raspberry Pi OS with our look, or Arch Linux ARM), and disk encryption (offered
 only if it works with snapshot rollback).
