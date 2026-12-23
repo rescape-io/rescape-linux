@@ -136,7 +136,7 @@ for name in wayfire labwc; do
   printf '[Desktop Entry]\nName=%s\nType=Application\nExec=%s\nHidden=true\nNoDisplay=true\n' "$name" "$name" \
     >"/usr/local/share/wayland-sessions/$name.desktop"
 done
-dm_link=$(readlink -f /etc/systemd/system/display-manager.service 2>/dev/null || true)
+dm_link=$(readlink -e /etc/systemd/system/display-manager.service 2>/dev/null || true)
 if [[ -z $dm_link || $dm_link == */greetd.service ]]; then
   systemctl enable greetd.service
 else
