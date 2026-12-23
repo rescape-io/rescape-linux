@@ -10,18 +10,32 @@ state=$state_dir/theme
 wall_state=$state_dir/wallpaper
 motion_state=$state_dir/reduced-motion
 theme=$(cat "$state" 2>/dev/null || echo dark)
+[[ $theme == light ]] || theme=dark
 motion=$(cat "$motion_state" 2>/dev/null || echo full)
 [[ $motion == reduced ]] || motion=full
+
+set_gsettings() {
+  if [[ -n ${DBUS_SESSION_BUS_ADDRESS:-} || -S ${XDG_RUNTIME_DIR:-/nonexistent}/bus ]]; then
+    gsettings set "$@" 2>/dev/null || true
+  fi
+}
 
 apply_motion() {
   local mode=$1 anim=true
   [[ $mode == reduced ]] && anim=false
   mkdir -p "$config" "$state_dir"
   echo "$mode" >"$motion_state"
-  gsettings set org.gnome.desktop.interface enable-animations "$anim"
+  set_gsettings org.gnome.desktop.interface enable-animations "$anim"
   # Written in place so that a running Wayfire reloads it.
   if [[ $mode == reduced ]]; then
-    sed '/^plugins = /s/ animate / /' "$share/wayfire.ini" >"$config/wayfire.ini"
+    sed -E \
+      -e '/^plugins = /s/(^| )animate( |$)/\1\2/g' \
+      -e '/^plugins = /s/  +/ /g' \
+      -e '/^\[grid\]$/,/^\[/{s/^duration = .*/duration = 0ms/;}' \
+      -e '/^\[vswitch\]$/,/^\[/{s/^duration = .*/duration = 0ms/;}' \
+      -e '/^\[scale\]$/,/^\[/{s/^duration = .*/duration = 0ms/;}' \
+      -e '/^\[expo\]$/,/^\[/{s/^duration = .*/duration = 0ms/;}' \
+      "$share/wayfire.ini" >"$config/wayfire.ini"
   else
     cat "$share/wayfire.ini" >"$config/wayfire.ini"
   fi
@@ -106,7 +120,7 @@ name=Dark
 # Apps from Flatpak and libadwaita follow this, so set it from the first login on.
 scheme=prefer-dark
 [[ $theme == light ]] && scheme=prefer-light
-gsettings set org.gnome.desktop.interface color-scheme "$scheme"
+set_gsettings org.gnome.desktop.interface color-scheme "$scheme"
 
 # GTK 3 reads these for the panel and menu; libadwaita apps take their colours from the GTK 4 one. A Flatpak app
 # only sees its own config folder, so each gets a copy. A file without our marker is the user's own.
@@ -117,9 +131,10 @@ for gtk in 3 4; do
   put "$share/gtk$gtk-$theme.css" "${XDG_CONFIG_HOME:-$HOME/.config}/gtk-$gtk.0/gtk.css"
 done
 apps=$(flatpak list --app --columns=application 2>/dev/null || true)
-for app in $apps; do
+while IFS= read -r app; do
+  [[ -n $app ]] || continue
   put "$share/gtk4-$theme.css" "$HOME/.var/app/$app/config/gtk-4.0/gtk.css"
-done
+done <<<"$apps"
 
 apply_motion "$motion"
 
@@ -139,3 +154,4 @@ for i in 0 1 2 3; do
 done
 xfconf-query -c xfce4-terminal -p /color-palette -n -t string -s "${term[4]}"
 systemctl --user try-restart rescape-wallpaper.service rescape-panel.service
+pkill -u "$(id -u)" -x xfce4-notifyd 2>/dev/null || true

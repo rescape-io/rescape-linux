@@ -1,13 +1,20 @@
 #!/bin/sh
 state_dir=${XDG_STATE_HOME:-$HOME/.local/state}/rescape-linux
 theme=$(cat "$state_dir/theme" 2>/dev/null || echo dark)
+case $theme in
+  dark | light) ;;
+  *) theme=dark ;;
+esac
+
+# Scope check to the current user so another user's lock on a different VT never blocks locking this session.
+pgrep -u "$(id -u)" -x gtklock >/dev/null && exit 0
+
 wall=$(cat "$state_dir/wallpaper" 2>/dev/null || echo aurora)
 base="/usr/share/rescape-linux/gtklock-$theme.css"
 style=$base
 
 case $wall in
-  aurora) ;;
-  *)
+  horizon | prism | classic)
     lock_img="/usr/share/backgrounds/rescape/$wall-$theme-lock.jpg"
     if [ -f "$lock_img" ]; then
       cache_dir=${XDG_CACHE_HOME:-$HOME/.cache}/rescape-linux
@@ -18,4 +25,4 @@ case $wall in
     ;;
 esac
 
-pgrep -x gtklock >/dev/null || exec gtklock -d -s "$style"
+exec gtklock -d -s "$style"
