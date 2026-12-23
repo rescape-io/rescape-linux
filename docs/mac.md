@@ -1,6 +1,6 @@
 # MacBook Air M1
 
-Research from 2026-12-23. **Nothing here has been run**, neither on the Air nor in the VM.
+Research from 2026-12-23. The VM rehearsal was run on an M4 the same day; **nothing has been run on the Air**.
 
 The Air runs [Asahi Alarm](https://asahi-alarm.org/) (Arch Linux ARM for Apple Silicon), **Minimal (BTRFS)**, next to
 macOS. The `PKGBUILD` is the same as on a PC. The Asahi packages belong to the base system and are not in `depends`.
@@ -28,7 +28,7 @@ btrfs with `@` and `@home`, the EFI partition at `/boot/efi`, GRUB and NetworkMa
 ```sh
 setup-interfaces -a && rc-service networking start
 setup-apkrepos -c -1
-apk add libarchive-tools parted dosfstools btrfs-progs arch-install-scripts curl gnupg
+apk add libarchive-tools parted dosfstools btrfs-progs arch-install-scripts curl gnupg findmnt
 modprobe vfat btrfs
 
 # Erases the VM's disk. Check with lsblk that /dev/vda is the empty 30 GB one.
@@ -48,6 +48,8 @@ gpg --keyserver hkps://keyserver.ubuntu.com --recv-keys 68B3537F39A313B3E574D067
 gpg --verify ArchLinuxARM-aarch64-latest.tar.gz.sig ArchLinuxARM-aarch64-latest.tar.gz &&
   bsdtar -xpf ArchLinuxARM-aarch64-latest.tar.gz -C /mnt && rm ArchLinuxARM-aarch64-latest.tar.gz*
 genfstab -U /mnt > /mnt/etc/fstab
+# The image's resolv.conf is a link to a file that does not exist yet, which stops arch-chroot.
+rm /mnt/etc/resolv.conf && cp /etc/resolv.conf /mnt/etc/resolv.conf
 arch-chroot /mnt
 ```
 
@@ -62,26 +64,14 @@ pacman -Syu --noconfirm linux-aarch64 grub btrfs-progs networkmanager sudo base-
 sed -i 's/^HOOKS=.*/HOOKS=(base udev autodetect microcode modconf kms keyboard keymap consolefont block filesystems fsck)/' \
   /etc/mkinitcpio.conf
 mkinitcpio -P
+# GRUB and grub-btrfs pair a kernel with its initramfs by name, and do not pair `Image` with `initramfs-linux.img`.
+# A kernel update does not refresh this copy.
+cp /boot/Image /boot/vmlinuz-linux
 grub-install --target=arm64-efi --efi-directory=/boot/efi --removable
 grub-mkconfig -o /boot/grub/grub.cfg
-grep -E '^\s+linux\s' /boot/grub/grub.cfg
 systemctl disable sshd systemd-networkd.service systemd-networkd.socket
 systemctl enable NetworkManager
 echo '%wheel ALL=(ALL:ALL) ALL' > /etc/sudoers.d/wheel
-```
-
-If the `grep` prints nothing, GRUB did not find the Arch Linux ARM kernel. Add an entry by hand:
-
-```sh
-uuid=$(findmnt -no UUID /)
-cat >>/etc/grub.d/40_custom <<EOF
-menuentry 'Arch Linux ARM' {
-  search --no-floppy --fs-uuid --set=root $uuid
-  linux /@/boot/Image root=UUID=$uuid rootflags=subvol=@ rw
-  initrd /@/boot/initramfs-linux.img
-}
-EOF
-grub-mkconfig -o /boot/grub/grub.cfg
 ```
 
 Run `exit`, `poweroff`, remove the ISO and start the VM.
@@ -89,11 +79,26 @@ Run `exit`, `poweroff`, remove the ISO and start the VM.
 ### Rescape
 
 Log in as `alarm`, clone this repository and follow [install.md](install.md). The clone holds committed work only.
-Set the display to 2560x1600 to judge the layout and the login screen at the Air's resolution.
+To judge the Air's resolution, install `wlr-randr` and run `wlr-randr --output Virtual-1 --custom-mode 2560x1600`.
 
 To try booting a snapshot, add `grub-btrfs-overlayfs` at the end of `HOOKS` in `/etc/mkinitcpio.conf`, run
 `sudo mkinitcpio -P`, make a snapshot, run `sudo grub-mkconfig -o /boot/grub/grub.cfg` and pick it in the menu. Only
-snapshots made after the hook was added can use it. Whether `grub-btrfs` finds the Arch Linux ARM kernel is unknown.
+snapshots made after the hook was added can use it.
+
+### Results, 2026-12-23
+
+UTM 5.0.9 on the M4, Arch Linux ARM with kernel 7.4.0, driven over a serial console.
+
+| Check | Result |
+|---|---|
+| `makepkg`, install and `rescape-setup` on aarch64 | Work, with no change to the package |
+| Login screen | Shows. **Password login was not tried** |
+| Desktop on Wayfire | Panel, taskbar and wallpaper show. The session was started with `systemd-run` and `PAMName=login` |
+| 2560x1600 | Small at scale 1; comfortable at 1.6 |
+| `kanshi` config setting mode and scale 1.6 | Applies |
+| Firefox from Flathub | Opens and draws |
+| Booting a snapshot from GRUB | Works with `grub-btrfs-overlayfs`: root is an overlay, without the later change |
+| Start menu, themes, lock, Text Editor, Labwc, login screen at 2560x1600 | **Not tried** |
 
 ## Install on the Air
 
@@ -147,9 +152,9 @@ Make each only after seeing the problem.
 
 | Problem | Try |
 |---|---|
-| Desktop too small | `~/.config/kanshi/config` with the output's scale (`man 5 kanshi`); `rescape-displays.service` starts it |
+| Desktop too small | `~/.config/kanshi/config` containing `profile { output eDP-1 scale 1.6 }`, one item per line; `rescape-displays.service` starts it. Check the output's name with `wlr-randr` |
 | Login screen too small | Not known. `cage` documents no scale option |
-| Snapshot does not boot from GRUB | The `grub-btrfs-overlayfs` hook, as above |
+| Snapshot missing or not booting in GRUB | The `grub-btrfs-overlayfs` hook, as above. The kernel must be named to match its initramfs (`vmlinuz-*`); check `/boot` |
 | No battery indicator | `xfce4-power-manager`, with its brightness-key handling off |
 | Touchpad scrolls the wrong way | `natural_scroll` in `wayfire.ini`, `naturalScroll` in the Labwc `rc.xml` |
 | No Print Screen key | A full-screenshot shortcut on `Super+Shift+3` |
