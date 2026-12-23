@@ -1,2 +1,4 @@
 #!/bin/sh
-exec sudo --preserve-env=WAYLAND_DISPLAY,XDG_RUNTIME_DIR env QT_QPA_PLATFORM=wayland calamares
+# -E, so that the installer has the desktop's settings. Without them its window is taller than a small screen and the
+# buttons lose their icons. The live user can run anything as root anyway.
+exec sudo -E env QT_QPA_PLATFORM=wayland calamares
