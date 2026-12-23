@@ -1,0 +1,12 @@
+name: arch-packages
+# Arch renames and drops packages without telling us. Not in ci.yml, so that a slow mirror never blocks a merge.
+on:
+  schedule:
+    - cron: "30 3 * * 1"
+  workflow_dispatch:
+jobs:
+  packages:
+    runs-on: ci
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - run: tools/check-packages.sh
