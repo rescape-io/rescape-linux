@@ -68,7 +68,8 @@ presentation. The rest is in Settings, Power Manager. Leave its lid and button a
 
 ## Update
 
-`sudo pacman -Syu` for the system, `flatpak update` for apps, and `git pull && makepkg -si` for Rescape.
+`sudo pacman -Syu` for the system, `flatpak update` for apps, and for Rescape either `git pull && makepkg -si` in a
+clone, or `sudo pacman -U <file>` with the package from a release.
 
 ## When an update breaks something
 
@@ -80,3 +81,11 @@ presentation. The rest is in Settings, Power Manager. Leave its lid and button a
 
 Files in `~/.config` win over Rescape's defaults. For Wayfire, copy `/usr/share/rescape-linux/wayfire.ini` to
 `~/.config/wayfire.ini` and edit the copy.
+
+Mouse, touchpad and keyboard settings are in that file too, because Xfce's windows for them work only on X11. To
+scroll the other way on a touchpad, add:
+
+```ini
+[input]
+natural_scroll = true
+```

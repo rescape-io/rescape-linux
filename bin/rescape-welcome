@@ -1,0 +1,13 @@
+#!/bin/sh
+# First login after installing: Firefox and Text Editor are still being downloaded, so their icons do nothing yet.
+say() { notify-send -a "Rescape" -i system-software-install "$@"; }
+
+if [ "$(nmcli -g CONNECTIVITY general)" = full ]; then
+  say -t 15000 "Welcome to Rescape" "Firefox and Text Editor are downloading. You will be told when they are ready."
+else
+  say -t 0 "Welcome to Rescape" "Connect to the internet from the network icon in the taskbar. Firefox and Text Editor will then download."
+fi
+until [ -f /var/lib/rescape-linux/apps-installed ]; do sleep 5; done
+# The apps' own colours follow the theme only once they exist.
+rescape-theme apply
+say -t 0 "Your apps are ready" "Firefox and Text Editor are in the taskbar."

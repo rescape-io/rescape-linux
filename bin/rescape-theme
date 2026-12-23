@@ -87,6 +87,8 @@ done
 cat "$share/wayfire.ini" >"$config/wayfire.ini"
 
 [[ ${1:-apply} == apply || -z ${WAYLAND_DISPLAY:-} ]] && exit 0
+# sync runs at every login: restart the panel only if the desktop still shows the other mode.
+[[ ${1:-} == sync && $(xfconf-query -c xsettings -p /Net/ThemeName 2>/dev/null) == "Rescape-$name" ]] && exit 0
 xfconf-query -c xsettings -p /Net/ThemeName -n -t string -s "Rescape-$name"
 xfconf-query -c xsettings -p /Net/IconThemeName -n -t string -s "Rescape-$name"
 if [[ $theme == dark ]]; then

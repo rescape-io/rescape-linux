@@ -1,0 +1,10 @@
+[Unit]
+Description=Say that the first apps are still downloading, and when they are ready
+PartOf=graphical-session.target
+After=graphical-session.target rescape-panel.service
+ConditionPathExists=!/var/lib/rescape-linux/apps-installed
+# Only where the installer set up the download.
+ConditionPathExists=/etc/systemd/system/multi-user.target.wants/rescape-firstboot.service
+
+[Service]
+ExecStart=/usr/bin/rescape-welcome

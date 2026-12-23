@@ -117,7 +117,7 @@ else
   systemctl enable "${now[@]}" NetworkManager.service
 fi
 
-systemctl enable "${now[@]}" power-profiles-daemon.service
+systemctl enable "${now[@]}" power-profiles-daemon.service bluetooth.service
 
 if [[ ${1:-} == --offline ]]; then
   systemctl enable rescape-firstboot.service systemd-timesyncd.service
@@ -130,6 +130,11 @@ for file in config.toml regreet.toml regreet.css; do
   [[ -f $target && ! -f $target.before-rescape ]] && cp "$target" "$target.before-rescape"
   install -m644 "/usr/share/rescape-linux/greetd/$file" "$target"
 done
+# Unlock the password store (used by browsers, mail and other apps) with the login password.
+pam=/etc/pam.d/greetd
+if ! grep -q pam_gnome_keyring "$pam"; then
+  printf '%s\n' '-auth      optional     pam_gnome_keyring.so' '-session   optional     pam_gnome_keyring.so auto_start' >>"$pam"
+fi
 # Hide the stock sessions from the login screen: they start without Rescape's settings.
 for name in wayfire labwc; do
   install -d /usr/local/share/wayland-sessions

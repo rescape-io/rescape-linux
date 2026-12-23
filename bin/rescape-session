@@ -32,6 +32,9 @@ docklike="${XDG_CONFIG_HOME:-$HOME/.config}/xfce4/panel/docklike-2.rc"
 toggle="${XDG_CONFIG_HOME:-$HOME/.config}/xfce4/panel/launcher-4/rescape-theme-toggle.desktop"
 [ -f "$toggle" ] || install -Dm644 /usr/share/applications/rescape-theme-toggle.desktop "$toggle"
 
+# Documents, Downloads and the other home folders.
+xdg-user-dirs-update
+
 case $compositor in
   wayfire)
     export XDG_CURRENT_DESKTOP=Wayfire

@@ -89,3 +89,25 @@ Bugs found by installing, all fixed:
 - GRUB could not read the copied kernel: a btrfs file ending in a hole. The installer rewrites it.
 - The live user was carried into the installed system.
 - `grub-btrfsd` was not enabled, so snapshots never reached the boot menu.
+
+## Laptop release, 2026-12-23 (package 0.2.0)
+
+Image built on VM 200 and installed by clicking through Calamares on a new VM 201 (UEFI, 32 GB, virtio graphics
+without 3D, so Proxmox can screenshot it). The battery was simulated with the kernel's `test_power` module.
+
+| Check | Result |
+|---|---|
+| Install, first boot, password login, log out, log in again | Work |
+| First login | "Your apps are ready" appears once Firefox and Text Editor are in. The panel takes about 8 seconds on the very first login, waiting for the GTK portal, and under a second later |
+| Start menu: Log out, Shut down | Work; shut down asks first |
+| Power button | Suspends and does not shut down |
+| Start menu: Restart, Suspend, Lock | **Not clicked** |
+| Battery panel icon, power saver when unplugged, balanced when plugged in | Work with the simulated battery |
+| Screen off after idle | Works (tested with the timeout set to 1 minute) |
+| Low battery warning at 10% | Shows. It offers Suspend and Shut down |
+| Power off at low battery | UPower ordered it at 1% and the machine powered off |
+| Suspend and resume | Locks, sleeps (s2idle), wakes and reconnects. **The screen does not come back in this VM**: Wayfire blocks in the `virtio_gpu` driver. Not seen on real hardware yet either way |
+| Driver detection | Checked against eight made-up sets of graphics cards. A real NVIDIA driver install on VM 200 built an initramfs without `nouveau`; **no NVIDIA card has run it** |
+
+Still to try on a real laptop: lid close and resume, the screen after suspend, brightness keys, dimming, Wi-Fi after
+waking, Bluetooth, sound, an NVIDIA card, and battery drain while asleep and awake.

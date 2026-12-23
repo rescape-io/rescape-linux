@@ -26,4 +26,6 @@ cp "$root"/files/brand/rescape-icon-dark.svg "$root"/files/brand/rescape-wordmar
 
 sudo mkarchiso -v -r -w "$work/mkarchiso" -o "$out" "$work/profile"
 sudo chown "$(id -u):$(id -g)" "$out"/*.iso
-ls -lh "$out"/*.iso
+# For updating an installed system: sudo pacman -U <file>.
+cp "$work"/repo/rescape-linux-*.pkg.tar.* "$out/"
+ls -lh "$out"

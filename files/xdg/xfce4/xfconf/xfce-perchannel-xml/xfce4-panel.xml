@@ -45,11 +45,17 @@
       <property name="launcher-show-description" type="bool" value="false"/>
       <property name="show-command-settings" type="bool" value="false"/>
       <property name="show-command-logoutuser" type="bool" value="false"/>
-      <property name="show-command-logout" type="bool" value="false"/>
+      <property name="show-command-logout" type="bool" value="true"/>
+      <property name="show-command-suspend" type="bool" value="true"/>
       <property name="show-command-restart" type="bool" value="true"/>
       <property name="show-command-shutdown" type="bool" value="true"/>
       <property name="show-command-lockscreen" type="bool" value="true"/>
       <property name="command-lockscreen" type="string" value="rescape-lock"/>
+      <!-- The defaults call xfce4-session-logout, which is not installed. -->
+      <property name="command-logout" type="string" value="pkill -x &quot;wayfire|labwc&quot;"/>
+      <property name="command-suspend" type="string" value="systemctl suspend"/>
+      <property name="command-restart" type="string" value="systemctl reboot"/>
+      <property name="command-shutdown" type="string" value="systemctl poweroff"/>
       <property name="category-show-name" type="bool" value="true"/>
       <property name="category-icon-size" type="int" value="2"/>
       <property name="launcher-icon-size" type="int" value="3"/>
