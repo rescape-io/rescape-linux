@@ -22,7 +22,7 @@ stays in charge; otherwise NetworkManager is enabled. To boot `linux-lts`, check
 
 - Only the desktop: pick **Rescape (Labwc fallback)** at the login screen.
 - More than that: choose a snapshot under *Arch Linux snapshots* in the GRUB menu, then `sudo snapper list` and
-  `sudo snapper undochange <number>..0` to revert the files. **This path has not been tried yet.**
+  `sudo snapper undochange <number>..0` to revert the files. `undochange` has been tried in the test VM; booting a snapshot from GRUB **has not**.
 
 ## Your own settings
 

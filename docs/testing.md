@@ -30,14 +30,15 @@ and `PAMName=login`, because no password was typed.
 | Check | Result |
 |---|---|
 | Login screen | Shows, with Rescape preselected and the stock sessions hidden. **Logging in through it was not tried** |
-| Panel, taskbar, Start menu | Work, with the pinned apps |
-| Light and dark | Work. Titlebar text of windows already open stays in the old colour until they are reopened |
-| Lock | Works in both looks; with the locker killed the desktop stayed hidden |
-| Restart after a kill | The panel came back. Other services not tried |
+| Panel, taskbar, Start menu, overview | Work; a click on a taskbar icon opens or switches to the app |
+| Light and dark | Work from the panel button and `Super+T`. Titlebar text of windows already open stays in the old colour until they are reopened |
+| Apps | Firefox, Software and Text Editor open. Text Editor saved a file; its open dialog lists files, but opening one was not tried |
+| Lock | Works by `Super+L` and by itself after 5 idle minutes; with the locker killed the desktop stayed hidden |
+| Restart after a kill | Panel, wallpaper, settings, idle, polkit and network services all came back. Notifications not tried |
 | Labwc fallback | Starts with the panel and wallpaper |
-| Flatpak save | Worked in the proof run; opening a file was not tried |
-| Unlock, lock after idle, blur, sound, shortcuts beyond menu/files/terminal/theme/lock | **Not tested** |
-| Snapshots and rollback | `snapper` config and `grub-btrfsd` are set up; **no rollback has been done** |
+| Undo an update | Removing `swaybg` broke the wallpaper; `snapper undochange` brought it back |
+| Booting a snapshot from GRUB | The menu entries exist. **Not tried.** The image lacks `grub-btrfs`'s overlay hook, which is for busybox initramfs, so a read-only snapshot may not boot cleanly |
+| Unlock, lock on suspend, blur, sound, monitor replug, screenshot keys | **Not tested** |
 
 ## The login permission bug
 

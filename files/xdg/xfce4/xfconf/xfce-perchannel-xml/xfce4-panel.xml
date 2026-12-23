@@ -65,7 +65,7 @@
     <!-- One-click Light / Dark theme toggle -->
     <property name="plugin-4" type="string" value="launcher">
       <property name="items" type="array">
-        <value type="string" value="/usr/share/applications/rescape-theme-toggle.desktop"/>
+        <value type="string" value="rescape-theme-toggle.desktop"/>
       </property>
     </property>
     <!-- Notification area (system tray) -->

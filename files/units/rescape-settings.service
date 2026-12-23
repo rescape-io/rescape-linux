@@ -4,6 +4,8 @@ PartOf=graphical-session.target
 After=graphical-session.target
 
 [Service]
+# A mode chosen outside the desktop (a console or SSH) is applied here.
+ExecStartPre=-/usr/bin/rescape-theme sync
 ExecStart=/usr/bin/xfsettingsd
 Restart=on-failure
 RestartSec=1
