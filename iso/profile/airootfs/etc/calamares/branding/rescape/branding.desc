@@ -10,8 +10,8 @@ navigation: widget
 strings:
   productName: Rescape Linux
   shortProductName: Rescape
-  version: ""
-  shortVersion: ""
+  version: "0.2.0"
+  shortVersion: "0.2.0"
   versionedName: Rescape Linux
   shortVersionedName: Rescape
   bootloaderEntryName: Rescape
