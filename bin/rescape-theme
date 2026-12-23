@@ -1,5 +1,5 @@
 #!/bin/bash
-# Light and dark: rescape-theme [dark|light|toggle|apply|sync|wallpaper [aurora|horizon|prism|classic|list]]
+# Light and dark: rescape-theme [dark|light|toggle|apply|sync|wallpaper [aurora|horizon|prism|classic|list]|motion [full|reduced|toggle|status]]
 set -euo pipefail
 
 share=/usr/share/rescape-linux
@@ -8,7 +8,25 @@ config=${XDG_CONFIG_HOME:-$HOME/.config}/rescape-linux
 state_dir=${XDG_STATE_HOME:-$HOME/.local/state}/rescape-linux
 state=$state_dir/theme
 wall_state=$state_dir/wallpaper
+motion_state=$state_dir/reduced-motion
 theme=$(cat "$state" 2>/dev/null || echo dark)
+motion=$(cat "$motion_state" 2>/dev/null || echo full)
+[[ $motion == reduced ]] || motion=full
+
+apply_motion() {
+  local mode=$1 anim=true
+  [[ $mode == reduced ]] && anim=false
+  mkdir -p "$config" "$state_dir"
+  echo "$mode" >"$motion_state"
+  gsettings set org.gnome.desktop.interface enable-animations "$anim"
+  # Written in place so that a running Wayfire reloads it.
+  if [[ $mode == reduced ]]; then
+    sed '/^plugins = /s/ animate / /' "$share/wayfire.ini" >"$config/wayfire.ini"
+  else
+    cat "$share/wayfire.ini" >"$config/wayfire.ini"
+  fi
+  [[ -z ${WAYLAND_DISPLAY:-} ]] || xfconf-query -c xsettings -p /Gtk/EnableAnimations -n -t bool -s "$anim"
+}
 
 wallpaper_file() {
   local name=$1
@@ -55,8 +73,28 @@ case ${1:-apply} in
         ;;
     esac
     ;;
+  motion)
+    case ${2:-status} in
+      status)
+        echo "$motion"
+        exit 0
+        ;;
+      full | reduced)
+        apply_motion "$2"
+        exit 0
+        ;;
+      toggle)
+        if [[ $motion == reduced ]]; then apply_motion full; else apply_motion reduced; fi
+        exit 0
+        ;;
+      *)
+        echo "usage: rescape-theme motion [full|reduced|toggle|status]" >&2
+        exit 2
+        ;;
+    esac
+    ;;
   *)
-    echo "usage: rescape-theme [dark|light|toggle|apply|sync|wallpaper [aurora|horizon|prism|classic|list]]" >&2
+    echo "usage: rescape-theme [dark|light|toggle|apply|sync|wallpaper [aurora|horizon|prism|classic|list]|motion [full|reduced|toggle|status]]" >&2
     exit 2
     ;;
 esac
@@ -83,8 +121,7 @@ for app in $apps; do
   put "$share/gtk4-$theme.css" "$HOME/.var/app/$app/config/gtk-4.0/gtk.css"
 done
 
-# Written in place so that a running Wayfire reloads it.
-cat "$share/wayfire.ini" >"$config/wayfire.ini"
+apply_motion "$motion"
 
 [[ ${1:-apply} == apply || -z ${WAYLAND_DISPLAY:-} ]] && exit 0
 # sync runs at every login: restart the panel only if the desktop still shows the other mode.
