@@ -1,0 +1,7 @@
+[terminal]
+vt = 1
+
+[default_session]
+# setpriv: see /usr/bin/rescape-session.
+command = "setpriv --inh-caps=-all --ambient-caps=-all cage -s -- regreet"
+user = "greeter"

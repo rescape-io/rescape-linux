@@ -1,0 +1,48 @@
+#!/bin/bash
+# One-time system setup after installing the package. Safe to run again.
+set -euo pipefail
+
+[[ $EUID -eq 0 ]] || { echo "run with sudo" >&2; exit 1; }
+
+kernel=()
+[[ $(uname -m) == x86_64 ]] && kernel=(linux-lts)
+snapshots=()
+[[ $(findmnt -no FSTYPE /) == btrfs ]] && snapshots=(snapper snap-pac)
+[[ ${#snapshots[@]} -gt 0 && -d /boot/grub ]] && snapshots+=(grub-btrfs inotify-tools)
+if [[ ${#kernel[@]} -gt 0 || ${#snapshots[@]} -gt 0 ]]; then
+  pacman -S --needed --noconfirm "${kernel[@]}" "${snapshots[@]}"
+fi
+
+if [[ ${#snapshots[@]} -gt 0 ]]; then
+  grep -q '^root ' <<<"$(snapper list-configs)" || snapper -c root create-config /
+  if [[ -d /boot/grub ]]; then
+    grub-mkconfig -o /boot/grub/grub.cfg
+    systemctl enable --now grub-btrfsd.service
+  fi
+else
+  echo "Root is not btrfs: no snapshots, so a bad update cannot be rolled back."
+fi
+
+# Do not take the network away from whatever manages it now.
+if systemctl is-enabled --quiet systemd-networkd.service; then
+  echo "systemd-networkd manages the network; NetworkManager left disabled."
+else
+  systemctl enable --now NetworkManager.service
+fi
+
+flatpak remote-add --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
+flatpak install --system --noninteractive flathub org.mozilla.firefox org.gnome.TextEditor
+
+for file in config.toml regreet.toml regreet.css; do
+  target=/etc/greetd/$file
+  [[ -f $target && ! -f $target.before-rescape ]] && cp "$target" "$target.before-rescape"
+  install -m644 "/usr/share/rescape-linux/greetd/$file" "$target"
+done
+# Hide the stock sessions from the login screen: they start without Rescape's settings.
+for name in wayfire labwc; do
+  install -d /usr/local/share/wayland-sessions
+  printf '[Desktop Entry]\nName=%s\nType=Application\nExec=%s\nHidden=true\nNoDisplay=true\n' "$name" "$name" \
+    >"/usr/local/share/wayland-sessions/$name.desktop"
+done
+systemctl enable greetd.service
+echo "Done. Reboot to reach the Rescape login screen."

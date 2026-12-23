@@ -1,0 +1,5 @@
+[Unit]
+Description=Rescape desktop session
+BindsTo=graphical-session.target
+Wants=rescape-panel.service rescape-wallpaper.service rescape-settings.service rescape-idle.service
+Wants=rescape-polkit.service rescape-network.service rescape-displays.service

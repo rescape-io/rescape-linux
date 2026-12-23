@@ -1,5 +1,5 @@
 [user]
-pinned=chromium;thunar;xfce4-terminal;com.microsoft.VSCode;com.anthropic.Claude;libreoffice-writer;org.gnome.Software;
+pinned=org.mozilla.firefox;thunar;xfce4-terminal;org.gnome.TextEditor;org.gnome.Software;
 showPreviews=true
 showWindowCount=false
 indicatorStyle=3

@@ -1,0 +1,6 @@
+[Desktop Entry]
+Name=Light / Dark
+Exec=rescape-theme toggle
+Icon=rescape-theme-toggle
+Type=Application
+Categories=Settings;

@@ -1,0 +1,38 @@
+#!/bin/bash
+# Light and dark: rescape-theme [dark|light|toggle|apply|wallpaper]
+set -euo pipefail
+
+share=/usr/share/rescape-linux
+config=${XDG_CONFIG_HOME:-$HOME/.config}/rescape-linux
+state=${XDG_STATE_HOME:-$HOME/.local/state}/rescape-linux/theme
+theme=$(cat "$state" 2>/dev/null || echo dark)
+
+case ${1:-apply} in
+  dark | light) theme=$1 ;;
+  toggle) if [[ $theme == dark ]]; then theme=light; else theme=dark; fi ;;
+  apply) ;;
+  wallpaper) exec swaybg -m fill -i "/usr/share/backgrounds/rescape/wallpaper-$theme.jpg" ;;
+  *)
+    echo "usage: rescape-theme [dark|light|toggle|apply|wallpaper]" >&2
+    exit 2
+    ;;
+esac
+
+mkdir -p "$config" "${state%/*}"
+echo "$theme" >"$state"
+if [[ $theme == dark ]]; then
+  name=Dark active='#0b1618FF' inactive='#060d0eFF' font='#f4f8f7FF'
+else
+  name=Light active='#eaf1efFF' inactive='#f6f9f8FF' font='#04070aFF'
+fi
+# Written in place so that a running Wayfire reloads it.
+sed -e "s/@ACTIVE@/\\\\$active/" -e "s/@INACTIVE@/\\\\$inactive/" -e "s/@FONT@/\\\\$font/" \
+  "$share/wayfire.ini" >"$config/wayfire.ini"
+
+[[ ${1:-apply} == apply || -z ${WAYLAND_DISPLAY:-} ]] && exit 0
+xfconf-query -c xsettings -p /Net/ThemeName -n -t string -s "Rescape-$name"
+xfconf-query -c xsettings -p /Net/IconThemeName -n -t string -s "Rescape-$name"
+scheme=prefer-dark
+[[ $theme == light ]] && scheme=prefer-light
+gsettings set org.gnome.desktop.interface color-scheme "$scheme"
+systemctl --user try-restart rescape-wallpaper.service

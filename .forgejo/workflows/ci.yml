@@ -1,0 +1,11 @@
+name: ci
+on:
+  pull_request:
+  push:
+    branches: [main]
+jobs:
+  shellcheck:
+    runs-on: ci
+    steps:
+      - uses: actions/checkout@v4
+      - run: shellcheck bin/* PKGBUILD -e SC2034,SC2154,SC2164

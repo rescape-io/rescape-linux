@@ -1,0 +1,3 @@
+post_install() {
+  echo "Rescape Linux is installed. Run 'sudo rescape-setup' once to finish."
+}

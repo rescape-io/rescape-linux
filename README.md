@@ -3,8 +3,8 @@
 A beautiful, dependable Xfce desktop on Arch Linux with Wayfire. Built to need as little upkeep as possible: one
 package of our look and settings on top of official Arch packages, and a USB image with a graphical installer.
 
-**Status (2026-12-23): design approved.** Nothing is installable yet, and Wayfire with the Xfce
-panel has not been proven on real hardware.
+**Status (2026-12-23): package built and tried in a test VM.** It is not proven on real hardware, and there is no
+installer image yet. To install it on Arch, see [docs/install.md](docs/install.md).
 
 ## Shape
 
@@ -31,12 +31,11 @@ The decisions behind this are in [docs/decisions.md](docs/decisions.md); the loo
 
 ## Layout
 
-- `files/`: themes, icons, wallpapers, fonts, brand marks and desktop config.
+- `PKGBUILD`: the package, built from this checkout.
+- `bin/`: `rescape-setup` (once, as root), `rescape-session`, `rescape-theme`, `rescape-lock`.
+- `files/`: themes, icons, wallpapers, fonts, brand marks, default configs, session entries, service units.
 - `tools/`: renders the icon themes (`python3 tools/render-icons.py`); the output is committed.
-- `docs/`: decisions and design.
-
-`files/themes` and `files/config` were copied from a single-machine setup and still name its helper scripts, apps and
-compositor. They are adapted in step 3.
+- `docs/`: install, testing, decisions and design.
 
 ## Origin
 

@@ -1,0 +1,13 @@
+frame.background {
+  background-color: rgba(6, 13, 14, 0.94);
+  border: 1px solid #2a6d63;
+  border-radius: 16px;
+}
+
+button.suggested-action {
+  background-image: none;
+  background-color: #ffb547;
+  color: #1a1204;
+  border: none;
+  border-radius: 12px;
+}

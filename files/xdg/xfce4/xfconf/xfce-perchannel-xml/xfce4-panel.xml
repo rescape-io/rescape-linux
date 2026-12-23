@@ -46,17 +46,13 @@
       <property name="launcher-icon-size" type="int" value="3"/>
       <property name="hover-switch-category" type="bool" value="true"/>
       <property name="favorites" type="array">
-        <value type="string" value="chromium.desktop"/>
+        <value type="string" value="org.mozilla.firefox.desktop"/>
         <value type="string" value="thunar.desktop"/>
         <value type="string" value="xfce4-terminal.desktop"/>
-        <value type="string" value="com.microsoft.VSCode.desktop"/>
-        <value type="string" value="com.anthropic.Claude.desktop"/>
-        <value type="string" value="libreoffice-writer.desktop"/>
+        <value type="string" value="org.gnome.TextEditor.desktop"/>
         <value type="string" value="org.gnome.Software.desktop"/>
-        <value type="string" value="network.cycles.wdisplays.desktop"/>
         <value type="string" value="xfce-settings-manager.desktop"/>
         <value type="string" value="rescape-theme-toggle.desktop"/>
-        <value type="string" value="rescape-about.desktop"/>
       </property>
     </property>
     <!-- Unified Windows 7 pinned + running taskbar icons -->
@@ -69,7 +65,7 @@
     <!-- One-click Light / Dark theme toggle -->
     <property name="plugin-4" type="string" value="launcher">
       <property name="items" type="array">
-        <value type="string" value="rescape-theme-toggle.desktop"/>
+        <value type="string" value="/usr/share/applications/rescape-theme-toggle.desktop"/>
       </property>
     </property>
     <!-- Notification area (system tray) -->

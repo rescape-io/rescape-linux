@@ -1,0 +1,15 @@
+<?xml version="1.0"?>
+<labwc_config>
+  <keyboard>
+    <default />
+    <keybind key="W-Space"><action name="Execute" command="xfce4-popup-whiskermenu" /></keybind>
+    <keybind key="W-Return"><action name="Execute" command="xfce4-terminal" /></keybind>
+    <keybind key="W-e"><action name="Execute" command="thunar" /></keybind>
+    <keybind key="W-l"><action name="Execute" command="rescape-lock" /></keybind>
+    <keybind key="W-t"><action name="Execute" command="rescape-theme toggle" /></keybind>
+    <keybind key="W-q"><action name="Close" /></keybind>
+  </keyboard>
+  <mouse>
+    <default />
+  </mouse>
+</labwc_config>

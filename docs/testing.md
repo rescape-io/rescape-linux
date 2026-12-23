@@ -21,37 +21,30 @@ These stay **unverified** until Rescape runs on real hardware:
 - Intel or AMD graphics behaviour, and how smooth blur and animations are.
 - Wi-Fi, Bluetooth, battery and brightness keys.
 
-## Proof run (go/no-go)
+## Results, 2026-12-23 (package 0.1.0)
 
-On a plain Arch install in the VM: `proof/setup.sh`, then `proof/session.sh` on its console.
-
-| Check | Pass when |
-|---|---|
-| Panel | Full width at the bottom, stays after opening and closing windows |
-| Docklike | Shows running apps, marks the focused one, clicking switches to it |
-| Start menu | `Super+Space` and the orb open it above the panel |
-| Lock | `Super+L` and 5 minutes idle lock; the desktop is never visible; the password unlocks |
-| Blur | The wallpaper behind the panel is blurred (software rendering may make it slow) |
-| Flatpak | Text Editor opens and saves a file in your home folder |
-
-If the panel, docklike or the lock screen fails, stop and decide again.
-
-## Results, 2026-12-23
-
-VM 200 on `pve-1`: Arch cloud image, UEFI, Wayfire 0.11.0, virtio-gl on the Intel UHD 630.
+VM 200 on `pve-1`: Arch cloud image, UEFI, `linux-lts` 6.18.70, Wayfire 0.11.0, virtio-gl on the Intel UHD 630.
+`makepkg -si`, `sudo rescape-setup` and a reboot reach the login screen. Sessions were started with `systemd-run`
+and `PAMName=login`, because no password was typed.
 
 | Check | Result |
 |---|---|
-| Panel, docklike, Start menu | Work. Docklike marks running apps; clicking to switch was not tried |
-| Lock | `Super+L` locks and looks as designed. With the locker killed the desktop stayed hidden, and a new locker took over |
-| Unlock with password, lock after 5 minutes idle | **Not tested** |
-| Flatpak open and save | Save works through the file dialog; opening was not tried |
-| Blur | **Not verified** |
+| Login screen | Shows, with Rescape preselected and the stock sessions hidden. **Logging in through it was not tried** |
+| Panel, taskbar, Start menu | Work, with the pinned apps |
+| Light and dark | Work. Titlebar text of windows already open stays in the old colour until they are reopened |
+| Lock | Works in both looks; with the locker killed the desktop stayed hidden |
+| Restart after a kill | The panel came back. Other services not tried |
+| Labwc fallback | Starts with the panel and wallpaper |
+| Flatpak save | Worked in the proof run; opening a file was not tried |
+| Unlock, lock after idle, blur, sound, shortcuts beyond menu/files/terminal/theme/lock | **Not tested** |
+| Snapshots and rollback | `snapper` config and `grub-btrfsd` are set up; **no rollback has been done** |
 
-**Found:** started from a PAM login, the session held the ambient capability `CAP_WAKE_ALARM`. Wayfire passed it to
-its children, `bwrap` refused to run, and every image failed to load: the panel and lock screen aborted and the
-wallpaper was black. `proof/session.sh` drops it. The test session was started with `systemd-run` and `PAMName=login`;
-a login through greetd is expected to do the same but was not tried.
+## The login permission bug
 
-Also seen: titlebar text is larger than designed and the window buttons are Wayfire's grey circles. Pinned apps that
-are not installed show as gear icons, and the theme switch has no launcher yet.
+A PAM login gets the ambient capability `CAP_WAKE_ALARM`. Wayfire passes it on, `bwrap` refuses to run with it, and
+every image fails to load: the panel and lock screen abort and the wallpaper is black. `rescape-session` drops it,
+and a `greetd.service` drop-in removes it from the bounding set.
+
+## Still different from the mockups
+
+Window buttons are Wayfire's plain circles, and the terminal keeps its default black in both looks.

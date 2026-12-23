@@ -1,0 +1,6 @@
+[Desktop Entry]
+Name=Rescape
+Comment=Rescape Linux on Wayfire
+Exec=rescape-session wayfire
+Type=Application
+DesktopNames=Wayfire

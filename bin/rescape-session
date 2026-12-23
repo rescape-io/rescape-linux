@@ -1,0 +1,36 @@
+#!/bin/sh
+# Start a Rescape session: rescape-session [wayfire|labwc].
+compositor=${1:-wayfire}
+export XDG_CONFIG_DIRS="/usr/share/rescape-linux/xdg:${XDG_CONFIG_DIRS:-/etc/xdg}"
+export XDG_SESSION_TYPE=wayland
+
+# pam_systemd gives logins an ambient capability (CAP_WAKE_ALARM) that children inherit. bwrap refuses to run with
+# it, so no icon or image would load. Every compositor start must drop it.
+nocaps="setpriv --inh-caps=-all --ambient-caps=-all"
+
+# The docklike taskbar reads only the user's own file, so seed it once with the default pinned apps.
+docklike="${XDG_CONFIG_HOME:-$HOME/.config}/xfce4/panel/docklike-2.rc"
+[ -f "$docklike" ] || install -Dm644 /usr/share/rescape-linux/xdg/xfce4/panel/docklike-2.rc "$docklike"
+
+case $compositor in
+  wayfire)
+    export XDG_CURRENT_DESKTOP=Wayfire
+    rescape-theme apply
+    config="${XDG_CONFIG_HOME:-$HOME/.config}/rescape-linux/wayfire.ini"
+    # A user's own wayfire.ini wins; theme switching then leaves window titlebars alone.
+    [ -f "${XDG_CONFIG_HOME:-$HOME/.config}/wayfire.ini" ] && config="${XDG_CONFIG_HOME:-$HOME/.config}/wayfire.ini"
+    $nocaps wayfire -c "$config"
+    ;;
+  labwc)
+    export XDG_CURRENT_DESKTOP=labwc:wlroots
+    rescape-theme apply
+    $nocaps labwc
+    ;;
+  *)
+    echo "usage: rescape-session [wayfire|labwc]" >&2
+    exit 2
+    ;;
+esac
+status=$?
+systemctl --user stop rescape-session.target xfconfd.service
+exit $status
