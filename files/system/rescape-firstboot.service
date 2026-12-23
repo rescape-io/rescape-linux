@@ -1,16 +1,16 @@
 [Unit]
 Description=Install the Flatpak apps after a new installation
 ConditionPathExists=!/var/lib/rescape-linux/apps-installed
-Wants=network-online.target
-After=network-online.target
+Wants=network-online.target time-sync.target
+After=network-online.target time-sync.target
 StartLimitIntervalSec=0
 
 [Service]
 Type=exec
 ExecStart=/usr/bin/rescape-setup --apps
-# No network yet: try again until it works.
+# No network yet: retry gently until it works.
 Restart=on-failure
-RestartSec=60
+RestartSec=120
 
 [Install]
 WantedBy=multi-user.target

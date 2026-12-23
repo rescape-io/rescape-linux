@@ -1,7 +1,7 @@
 #!/bin/bash
 # One-time system setup after installing the package. Safe to run again.
 #   rescape-setup            everything, on a running system
-#   rescape-setup --offline  inside the installer: nothing is started; only drivers are downloaded, if there is a network
+#   rescape-setup --offline  inside the installer: nothing is started; downloads and installs drivers if online
 #   rescape-setup --drivers  only the graphics drivers (updates the system if an NVIDIA driver is needed)
 #   rescape-setup --apps     only the Flatpak apps (first boot after installing)
 set -euo pipefail
@@ -12,13 +12,15 @@ apps() {
   flatpak remote-add --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
   flatpak install --system --noninteractive flathub org.mozilla.firefox org.gnome.TextEditor
   install -Dm644 /dev/null /var/lib/rescape-linux/apps-installed
+  systemctl disable rescape-firstboot.service 2>/dev/null || true
 }
 
 # Every GPU as vendor:device. RESCAPE_PCI is for testing.
 gpus() {
   local dev
   for dev in "${RESCAPE_PCI:-/sys/bus/pci/devices}"/*; do
-    [[ -f $dev/class && $(<"$dev/class") == 0x03* ]] && echo "$(<"$dev/vendor"):$(<"$dev/device")"
+    [[ -f $dev/class && -f $dev/vendor && -f $dev/device && $(<"$dev/class") == 0x03* ]] && \
+      echo "$(<"$dev/vendor"):$(<"$dev/device")"
   done
   return 0
 }
@@ -26,7 +28,7 @@ gpus() {
 # Mesa and nouveau already give a picture; this adds Vulkan, video decoding and NVIDIA's driver. Never fatal: without
 # a network the computer still works, and `rescape-setup --drivers` can be run later.
 drivers() {
-  local gpu packages=() nvidia=() missing
+  local gpu packages=() nvidia=() missing=()
   [[ $(uname -m) == x86_64 ]] || return 0
   for gpu in $(gpus); do
     case $gpu in
@@ -47,14 +49,12 @@ drivers() {
   done
   [[ $((${#packages[@]} + ${#nvidia[@]})) -gt 0 ]] || return 0
   # Prints what is not installed, and fails if there is anything.
-  missing=$(pacman -T "${packages[@]}" "${nvidia[@]}" | sort -u || true)
-  [[ -n $missing ]] || return 0
-  # shellcheck disable=SC2086
-  echo "Installing graphics drivers:" $missing
+  mapfile -t missing < <(pacman -T "${packages[@]}" "${nvidia[@]}" | sort -u || true)
+  [[ ${#missing[@]} -gt 0 ]] || return 0
+  echo "Installing graphics drivers: ${missing[*]}"
   # NVIDIA's modules fit one kernel build, so the kernel must be updated with them. Download first, so that a slow or
   # missing network stops this before anything is changed.
-  # shellcheck disable=SC2086
-  if timeout 1800 pacman -Syuw --noconfirm $missing && pacman -Su --noconfirm $missing; then
+  if timeout 1800 pacman -Syuw --noconfirm "${missing[@]}" && pacman -Su --noconfirm "${missing[@]}"; then
     echo "Graphics drivers installed."
   else
     echo "Graphics drivers not installed. Connect to the internet and run: sudo rescape-setup --drivers" >&2
@@ -117,13 +117,7 @@ else
   systemctl enable "${now[@]}" NetworkManager.service
 fi
 
-systemctl enable "${now[@]}" power-profiles-daemon.service bluetooth.service
-
-if [[ ${1:-} == --offline ]]; then
-  systemctl enable rescape-firstboot.service systemd-timesyncd.service
-else
-  apps
-fi
+systemctl enable "${now[@]}" power-profiles-daemon.service bluetooth.service systemd-timesyncd.service
 
 for file in config.toml regreet.toml regreet.css; do
   target=/etc/greetd/$file
@@ -132,7 +126,8 @@ for file in config.toml regreet.toml regreet.css; do
 done
 # Unlock the password store (used by browsers, mail and other apps) with the login password.
 pam=/etc/pam.d/greetd
-if ! grep -q pam_gnome_keyring "$pam"; then
+if [[ -f $pam ]] && ! grep -q pam_gnome_keyring "$pam"; then
+  [[ -f $pam.before-rescape ]] || cp "$pam" "$pam.before-rescape"
   printf '%s\n' '-auth      optional     pam_gnome_keyring.so' '-session   optional     pam_gnome_keyring.so auto_start' >>"$pam"
 fi
 # Hide the stock sessions from the login screen: they start without Rescape's settings.
@@ -141,5 +136,17 @@ for name in wayfire labwc; do
   printf '[Desktop Entry]\nName=%s\nType=Application\nExec=%s\nHidden=true\nNoDisplay=true\n' "$name" "$name" \
     >"/usr/local/share/wayland-sessions/$name.desktop"
 done
-systemctl enable greetd.service
+dm_link=$(readlink -f /etc/systemd/system/display-manager.service 2>/dev/null || true)
+if [[ -z $dm_link || $dm_link == */greetd.service ]]; then
+  systemctl enable greetd.service
+else
+  echo "Another display manager is enabled ($dm_link); leaving it active." >&2
+fi
+
+if [[ ${1:-} == --offline ]]; then
+  systemctl enable rescape-firstboot.service
+elif ! apps; then
+  echo "Flatpak apps not installed yet; enabled rescape-firstboot.service to retry on next boot." >&2
+  systemctl enable rescape-firstboot.service
+fi
 echo "Done. Reboot to reach the Rescape login screen."
