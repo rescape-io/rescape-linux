@@ -2,6 +2,12 @@ import QtQuick 2.15
 import calamares.slideshow 1.0
 
 Presentation {
+    // Slides have margins, which would otherwise show as a white frame.
+    Rectangle {
+        anchors.fill: parent
+        z: -1
+        color: "#04070a"
+    }
     Slide {
         Rectangle {
             anchors.fill: parent
