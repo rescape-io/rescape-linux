@@ -1,0 +1,139 @@
+/* Panel, Start menu and notifications. These override the theme, so they are loaded as the user's stylesheet.
+   Colour names carry rs_ so that they cannot leak into the theme of an app that is already open. */
+
+@define-color theme_bg_color @rs_ink2;
+@define-color theme_base_color @rs_ink2;
+
+/* Taskbar: a floating rounded island of dark glass */
+/* The panel window carries this name, so style it by name to win over the base theme. */
+#XfcePanelWindow {
+  background-color: alpha(@rs_ink3, 0.84);
+  background-image: none;
+  background-clip: padding-box;
+  color: @rs_fg;
+  font-size: 13px;
+  border: 8px solid transparent;
+  border-radius: 24px;
+  box-shadow: inset 0 0 0 1px @rs_hair2;
+  padding: 0 4px;
+}
+
+#XfcePanelWindowWrapper {
+  background-color: transparent;
+  background-image: none;
+  border: none;
+  box-shadow: none;
+}
+
+.xfce4-panel button {
+  color: @rs_fg2;
+  background-color: transparent;
+  border: 1px solid transparent;
+  border-radius: 12px;
+  margin: 3px 2px;
+  padding: 2px 7px;
+}
+
+.xfce4-panel button:hover {
+  background-color: alpha(@rs_aqua, 0.12);
+  color: @rs_fg;
+}
+
+.xfce4-panel button:checked,
+.xfce4-panel button:active {
+  background-color: @rs_tint;
+  border-color: alpha(@rs_aqua, 0.4);
+}
+
+#docklike-plugin button.open_group {
+  box-shadow: inset 0 -2px 0 alpha(@rs_aqua, 0.45);
+}
+
+#docklike-plugin button.active_group,
+#docklike-plugin button:checked {
+  box-shadow: inset 0 -2px 0 @rs_aqua;
+}
+
+#clock-button {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 11px;
+  color: @rs_fg;
+}
+
+#showdesktop-button {
+  min-width: 6px;
+  padding: 0;
+  opacity: 0;
+}
+
+/* Start menu */
+#whiskermenu-window {
+  background-color: alpha(@rs_ink2, 0.96);
+  color: @rs_fg;
+  border: 1px solid @rs_hair2;
+  border-radius: 18px;
+}
+
+/* The base theme paints the containers inside the menu grey; let the window's glass show through. */
+#whiskermenu-window box,
+#whiskermenu-window frame,
+#whiskermenu-window frame > border,
+#whiskermenu-window stack,
+#whiskermenu-window scrolledwindow,
+#whiskermenu-window viewport,
+#whiskermenu-window iconview {
+  background-color: transparent;
+  background-image: none;
+  border-color: transparent;
+}
+
+#whiskermenu-window entry {
+  background-color: @rs_ink;
+  background-image: none;
+  border: 1px solid @rs_hair2;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 12px;
+  border-radius: 999px;
+  padding: 8px 14px;
+}
+
+#whiskermenu-window treeview,
+#whiskermenu-window .view {
+  background-color: transparent;
+  color: @rs_fg2;
+  border-radius: 12px;
+}
+
+#whiskermenu-window treeview:selected,
+#whiskermenu-window .view:selected {
+  background-color: @rs_tint;
+  color: @rs_aqua;
+}
+
+#whiskermenu-window button {
+  border-color: transparent;
+  border-radius: 10px;
+}
+
+#whiskermenu-window button:hover,
+#whiskermenu-window button:checked {
+  background-color: @rs_tint;
+  color: @rs_aqua;
+}
+
+#XfceNotifyWindow {
+  background-color: alpha(@rs_ink2, 0.96);
+  color: @rs_fg;
+  border: 1px solid @rs_aqualine;
+  border-radius: 16px;
+  padding: 12px 14px;
+}
+
+#XfceNotifyWindow label#summary {
+  font-weight: 700;
+}
+
+#XfceNotifyWindow label#body {
+  color: @rs_fg3;
+}
+

@@ -1,13 +1,93 @@
+/* Rescape login screen: one glass card, the wordmark, one amber button (https://rescape.io/design). */
+window {
+  font-family: "Plus Jakarta Sans", "Noto Sans", sans-serif;
+  color: #f4f8f7;
+}
+
 frame.background {
-  background-color: rgba(6, 13, 14, 0.94);
-  border: 1px solid #2a6d63;
-  border-radius: 16px;
+  background-color: rgba(6, 13, 14, 0.82);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 20px;
+  padding: 14px 16px;
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.55);
+}
+
+/* The wordmark sits on the sign-in card only: the clock's frame holds no grid. */
+frame.background > grid {
+  background-image: url("file:///usr/share/rescape-linux/brand/rescape-wordmark-dark.svg");
+  background-repeat: no-repeat;
+  background-position: center 12px;
+  background-size: 168px 34px;
+  padding-top: 64px;
+}
+
+/* The clock at the top: a mono eyebrow, not a tab. */
+frame.background:first-child label {
+  font-family: "JetBrains Mono", monospace;
+}
+
+label {
+  color: #c9d3d6;
+}
+
+combobox button,
+entry,
+passwordentry {
+  background-image: none;
+  background-color: #04070a;
+  color: #f4f8f7;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 999px;
+  min-height: 34px;
+}
+
+entry:focus-within,
+passwordentry:focus-within {
+  border-color: #3fd0ba;
+  box-shadow: 0 0 0 3px rgba(63, 208, 186, 0.2);
+}
+
+button {
+  background-image: none;
+  background-color: transparent;
+  color: #c9d3d6;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 999px;
+  box-shadow: none;
+  transition: all 180ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+button:hover {
+  background-color: #0a1f1c;
+  border-color: #2a6d63;
+  color: #f4f8f7;
 }
 
 button.suggested-action {
-  background-image: none;
   background-color: #ffb547;
+  border-color: #ffb547;
   color: #1a1204;
-  border: none;
-  border-radius: 12px;
+  font-family: "JetBrains Mono", monospace;
+  font-weight: 700;
+  padding: 6px 28px;
+}
+
+button.suggested-action label {
+  color: #1a1204;
+}
+
+/* Restart and shut down are quiet until pointed at. */
+button.destructive-action {
+  background-color: rgba(6, 13, 14, 0.6);
+  color: #c9d3d6;
+}
+
+button.destructive-action label {
+  color: inherit;
+}
+
+button.destructive-action:hover {
+  background-color: rgba(255, 138, 128, 0.18);
+  border-color: #ff8a80;
+  color: #ff8a80;
 }

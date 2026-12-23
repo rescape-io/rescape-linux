@@ -21,12 +21,17 @@ package() {
   install -Dm755 -t "$pkgdir/usr/bin" bin/*
   install -d "$share"/{rescape-linux,themes,icons,backgrounds/rescape,fonts/rescape,applications,wayland-sessions}
   cp -R files/xdg files/brand files/greetd "$share/rescape-linux/"
-  install -m644 files/wayfire/wayfire.ini files/themes/gtklock-*.css "$share/rescape-linux/"
+  install -m644 files/wayfire/wayfire.ini files/themes/gtklock-*.css files/themes/gtk4-*.css "$share/rescape-linux/"
   for t in Dark Light; do
     f="$share/themes/Rescape-$t/gtk-3.0/gtk.css"
     install -d "${f%/*}"
     printf '@import url("file:///usr/share/themes/Orchis-%s/gtk-3.0/gtk.css");\n' "$t" >"$f"
-    cat "files/themes/gtk-${t,,}.css" >>"$f"
+    cat "files/themes/tokens-${t,,}.css" files/themes/common.css >>"$f"
+    {
+      echo "/* Managed by rescape-theme. Delete this line to keep your own edits. */"
+      sed 's/@define-color /@define-color rs_/' "files/themes/tokens-${t,,}.css"
+      cat files/themes/panel.css
+    } >"$share/rescape-linux/gtk3-${t,,}.css"
   done
   cp -R files/icons/Rescape-Dark files/icons/Rescape-Light "$share/icons/"
   install -m644 -t "$share/backgrounds/rescape" files/wallpapers/*.jpg

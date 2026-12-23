@@ -1,0 +1,250 @@
+/* Rescape for GTK 3: near-black ink, hairlines, one teal accent, amber only for the main action. */
+
+/* Base-theme colour names, so widgets that draw themselves (Whisker Menu) follow too. */
+@define-color theme_bg_color @ink2;
+@define-color theme_fg_color @fg;
+@define-color theme_base_color @ink2;
+@define-color theme_text_color @fg;
+@define-color theme_selected_bg_color @tint;
+@define-color theme_selected_fg_color @aqua;
+@define-color theme_unfocused_bg_color @ink2;
+@define-color theme_unfocused_fg_color @fg2;
+@define-color theme_unfocused_base_color @ink2;
+@define-color borders @hair2;
+
+* {
+  -gtk-outline-radius: 10px;
+}
+
+.background {
+  background-color: @ink2;
+  color: @fg;
+  font-family: "Plus Jakarta Sans", "Noto Sans", sans-serif;
+}
+
+/* Window frames: GTK draws them (Wayfire asks apps to), so they are ours to style. */
+decoration {
+  border-radius: 14px;
+  box-shadow: 0 0 0 1px @hair2, 0 18px 48px @shade;
+}
+
+decoration:backdrop {
+  box-shadow: 0 0 0 1px @hair, 0 8px 24px @shade;
+}
+
+headerbar,
+.titlebar {
+  background-image: none;
+  background-color: @ink2;
+  color: @fg;
+  border: none;
+  border-bottom: 1px solid @hair;
+  box-shadow: none;
+  min-height: 40px;
+  border-radius: 14px 14px 0 0;
+}
+
+headerbar .title {
+  font-weight: 600;
+  font-size: 13px;
+}
+
+headerbar:backdrop,
+.titlebar:backdrop {
+  color: @fg4;
+  background-color: @ink2;
+}
+
+.maximized decoration,
+.tiled decoration,
+.maximized .titlebar,
+.tiled .titlebar {
+  border-radius: 0;
+}
+
+headerbar button.titlebutton,
+.titlebar button.titlebutton {
+  min-width: 26px;
+  min-height: 26px;
+  margin: 0 1px;
+  padding: 0;
+  border: none;
+  border-radius: 999px;
+  color: @fg3;
+}
+
+headerbar button.titlebutton:hover,
+.titlebar button.titlebutton:hover {
+  background-color: @tint;
+  color: @aqua;
+}
+
+headerbar button.titlebutton.close:hover,
+.titlebar button.titlebutton.close:hover {
+  background-color: alpha(@alarm, 0.18);
+  color: @alarm;
+}
+
+/* Surfaces */
+menubar,
+toolbar,
+actionbar,
+statusbar {
+  background-image: none;
+  background-color: @ink2;
+  color: @fg2;
+  border-color: @hair;
+  box-shadow: none;
+}
+
+.view,
+iconview,
+treeview.view,
+textview text,
+list,
+notebook > stack {
+  background-color: @ink2;
+  color: @fg;
+}
+
+.view:selected,
+iconview:selected,
+treeview.view:selected,
+list row:selected {
+  background-color: @tint;
+  color: @aqua;
+}
+
+.sidebar,
+.sidebar .view,
+.thunar .sidebar,
+.thunar .sidebar .view,
+.thunar .sidebar treeview.view,
+.thunar .sidebar scrolledwindow,
+.thunar .sidebar viewport,
+.thunar scrolledwindow.sidebar treeview.view,
+.thunar scrolledwindow.sidebar treeview.view:not(:selected),
+placessidebar list {
+  background-color: @ink;
+  color: @fg2;
+}
+
+.sidebar .view:selected,
+.thunar .sidebar .view:selected {
+  background-color: @tint;
+  color: @aqua;
+}
+
+/* Same selectors as the base theme, or its grey wins. */
+.thunar .sidebar,
+.thunar .sidebar .view:not(:selected),
+.thunar > grid.horizontal > paned.horizontal > scrolledwindow.frame.sidebar.shortcuts-pane,
+window.background.csd > grid.horizontal > paned.horizontal > box.vertical > scrolledwindow,
+window.background.csd > grid.horizontal > paned.horizontal > box.vertical > scrolledwindow .view:not(:selected) {
+  background-color: @ink;
+}
+
+paned > separator {
+  background-image: none;
+  background-color: @hair;
+}
+
+/* Controls: pills and soft fields, moving on one curve */
+button {
+  background-image: none;
+  background-color: transparent;
+  color: @fg2;
+  border: 1px solid @hair2;
+  border-radius: 999px;
+  box-shadow: none;
+  text-shadow: none;
+  transition: all 180ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+button:hover {
+  background-color: @tint;
+  border-color: @aqualine;
+  color: @fg;
+}
+
+button:checked,
+button:active {
+  background-color: @tint;
+  color: @aqua;
+}
+
+toolbar button,
+.path-bar button,
+menubar button,
+button.flat {
+  border-color: transparent;
+}
+
+button.suggested-action {
+  background-color: #ffb547;
+  border-color: #ffb547;
+  color: #1a1204;
+  font-weight: 700;
+}
+
+entry {
+  background-image: none;
+  background-color: @ink;
+  color: @fg;
+  border: 1px solid @hair2;
+  border-radius: 10px;
+  box-shadow: none;
+  caret-color: @aqua;
+  transition: all 180ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+entry:focus {
+  border-color: @aqua;
+  box-shadow: 0 0 0 3px alpha(@aqua, 0.18);
+}
+
+/* Menus, tooltips, notifications */
+menu,
+.menu,
+.context-menu {
+  background-color: @ink2;
+  color: @fg;
+  border: 1px solid @hair2;
+  border-radius: 14px;
+  padding: 6px;
+}
+
+menuitem {
+  border-radius: 8px;
+  padding: 5px 10px;
+}
+
+menuitem:hover {
+  background-color: @tint;
+  color: @aqua;
+}
+
+tooltip,
+tooltip.background {
+  background-color: @ink2;
+  color: @fg;
+  border: 1px solid @aqualine;
+  border-radius: 10px;
+}
+
+scrollbar,
+scrollbar trough {
+  background-color: transparent;
+  border: none;
+}
+
+scrollbar slider {
+  background-color: alpha(@fg3, 0.3);
+  border-radius: 999px;
+  min-width: 6px;
+  min-height: 6px;
+}
+
+scrollbar slider:hover {
+  background-color: @aqua;
+}

@@ -20,21 +20,40 @@ esac
 
 mkdir -p "$config" "${state%/*}"
 echo "$theme" >"$state"
-if [[ $theme == dark ]]; then
-  name=Dark active='#0b1618FF' inactive='#060d0eFF' font='#f4f8f7FF'
-else
-  name=Light active='#eaf1efFF' inactive='#f6f9f8FF' font='#04070aFF'
-fi
+name=Dark
+[[ $theme == light ]] && name=Light
 # Apps from Flatpak and libadwaita follow this, so set it from the first login on.
 scheme=prefer-dark
 [[ $theme == light ]] && scheme=prefer-light
 gsettings set org.gnome.desktop.interface color-scheme "$scheme"
 
+# GTK 3 reads these for the panel and menu; libadwaita apps take their colours from the GTK 4 one. A Flatpak app
+# only sees its own config folder, so each gets a copy. A file without our marker is the user's own.
+put() {
+  if [[ ! -f $2 ]] || grep -q 'Managed by rescape-theme' "$2"; then install -Dm644 "$1" "$2"; fi
+}
+for gtk in 3 4; do
+  put "$share/gtk$gtk-$theme.css" "${XDG_CONFIG_HOME:-$HOME/.config}/gtk-$gtk.0/gtk.css"
+done
+apps=$(flatpak list --app --columns=application 2>/dev/null || true)
+for app in $apps; do
+  put "$share/gtk4-$theme.css" "$HOME/.var/app/$app/config/gtk-4.0/gtk.css"
+done
+
 # Written in place so that a running Wayfire reloads it.
-sed -e "s/@ACTIVE@/\\\\$active/" -e "s/@INACTIVE@/\\\\$inactive/" -e "s/@FONT@/\\\\$font/" \
-  "$share/wayfire.ini" >"$config/wayfire.ini"
+cat "$share/wayfire.ini" >"$config/wayfire.ini"
 
 [[ ${1:-apply} == apply || -z ${WAYLAND_DISPLAY:-} ]] && exit 0
 xfconf-query -c xsettings -p /Net/ThemeName -n -t string -s "Rescape-$name"
 xfconf-query -c xsettings -p /Net/IconThemeName -n -t string -s "Rescape-$name"
-systemctl --user try-restart rescape-wallpaper.service
+if [[ $theme == dark ]]; then
+  term=('#04070a' '#f4f8f7' '#3fd0ba' '#0a1f1c' '#0b1618;#ff8a80;#5fd99a;#ffb547;#3fd0ba;#9fd3c9;#6ce5d3;#c9d3d6;#6f7c80;#ff9f96;#7ce4ae;#ffc469;#5fe0cb;#b8e0d8;#8beee0;#f4f8f7')
+else
+  term=('#ffffff' '#04070a' '#0b7a6b' '#e8f4f1' '#04070a;#b42318;#15803d;#9a5800;#0b7a6b;#6b4fa0;#0e7490;#4b5a60;#5f6d72;#c4301c;#1a7f46;#b06a00;#0e9482;#7c5cbf;#0f8aa8;#2b3a40')
+fi
+keys=(background foreground cursor selection)
+for i in 0 1 2 3; do
+  xfconf-query -c xfce4-terminal -p "/color-${keys[i]}" -n -t string -s "${term[i]}"
+done
+xfconf-query -c xfce4-terminal -p /color-palette -n -t string -s "${term[4]}"
+systemctl --user try-restart rescape-wallpaper.service rescape-panel.service

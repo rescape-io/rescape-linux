@@ -31,7 +31,7 @@ and `PAMName=login`, because no password was typed.
 |---|---|
 | Login screen | Shows, with Rescape preselected and the stock sessions hidden. **Logging in through it was not tried** |
 | Panel, taskbar, Start menu, overview | Work; a click on a taskbar icon opens or switches to the app |
-| Light and dark | Work from the panel button and `Super+T`. Titlebar text of windows already open stays in the old colour until they are reopened |
+| Light and dark | Work from the panel button and `Super+T`. Apps already open may keep old colours until reopened |
 | Apps | Firefox, Software and Text Editor open. Text Editor saved a file; its open dialog lists files, but opening one was not tried |
 | Lock | Works by `Super+L` and by itself after 5 idle minutes; with the locker killed the desktop stayed hidden |
 | Restart after a kill | Panel, wallpaper, settings, idle, polkit and network services all came back. Notifications not tried |
@@ -46,6 +46,18 @@ A PAM login gets the ambient capability `CAP_WAKE_ALARM`. Wayfire passes it on, 
 every image fails to load: the panel and lock screen abort and the wallpaper is black. `rescape-session` drops it,
 and a `greetd.service` drop-in removes it from the bounding set.
 
+## Restyle, 2026-12-23
+
+Checked by screenshot in the VM, dark and light: desktop, taskbar, Start menu, file manager, terminal, window overview,
+lock screen; in dark also the login screen and Software.
+
+- Fixed: the panel stayed dead in a new session after hitting systemd's restart limit as the last one closed. Login now
+  clears failed `rescape-*` units.
+- **Not checked:** animations and blur by eye (screenshots cannot show them), notifications, menus and tooltips,
+  Firefox's window, the Labwc session with the new theme, password login and unlock.
+
 ## Still different from the mockups
 
-Window buttons are Wayfire's plain circles, and the terminal keeps its default black in both looks.
+- The Start menu keeps Whisker's two columns and one-line entries; the login screen keeps ReGreet's fixed layout.
+- Text Editor's writing area uses the app's own colour scheme.
+- Some Start menu category icons are not Rescape icons.
