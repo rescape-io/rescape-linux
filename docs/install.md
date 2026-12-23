@@ -2,6 +2,9 @@
 
 ## From the USB image
 
+Download the `.iso` from the [newest release](https://git.lab.rescape.io/rescape/rescape-linux/releases) and check it
+against `SHA256SUMS`. You need to be on the office network or Tailscale, and signed in.
+
 UEFI, **Secure Boot off**. Write the image to a USB stick, boot it, try the desktop, then click
 **Install** (the first icon on the taskbar). The disk you pick is erased unless you partition by hand. The installed
 system uses btrfs with snapshots. Firefox and Text Editor download on first boot, so that needs internet.
