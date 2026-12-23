@@ -37,7 +37,8 @@ The decisions behind this are in [docs/decisions.md](docs/decisions.md); the loo
   `rescape-panel`, `rescape-welcome`.
 - `files/`: themes, icons, wallpapers, fonts, brand marks, default configs, session entries, service units.
 - `tools/`: renders the icon themes (`python3 tools/render-icons.py`); the output is committed.
-- `docs/`: install, testing, decisions and design.
+- `docs/`: install, testing, decisions and design. Also published on the website.
+- `site/`: the landing page. `site/build.sh <folder>` builds it with the docs (needs `pandoc`).
 
 ## Origin
 

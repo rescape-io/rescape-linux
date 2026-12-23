@@ -1,8 +1,7 @@
 # Design
 
 **Status: approved 2026-12-23.** Values come from the current desktop (https://rescape.io/design).
-Mockups (private): https://claude.ai/artifact/T2LVxqQdWNWrF34XVhTmkF. They are drawings, not screenshots: menu and
-login layout are decided by Whisker Menu and ReGreet and may differ. The login screen has one look, because it shows
+Menu and login layout are decided by Whisker Menu and ReGreet. The login screen has one look, because it shows
 before anyone has signed in.
 
 ## Colour

@@ -139,7 +139,7 @@ The Linux side is not encrypted. Keep nothing sensitive on it.
    pacman -S --needed asahi-desktop-meta base-devel git
    ```
 
-5. Log in as your user. Make a new SSH key, add it to Forgejo, and clone this repository (LAN or Tailscale).
+5. Log in as your user. Make a new SSH key, add it to Forgejo, and clone this repository.
 6. Keep a copy of the boot menu, then follow [install.md](install.md). `rescape-setup` rewrites it.
 
    ```sh

@@ -1,6 +1,6 @@
 # Testing
 
-Everything is tested in one UEFI virtual machine on the Proxmox host `pve-1`: first the proof of the desktop on a
+Everything is tested in one UEFI virtual machine: first the proof of the desktop on a
 plain Arch install, later the Rescape installer image. The same VM builds the image, which needs an Arch machine.
 
 The VM is temporary. It is not in the backup job's guest list and can be deleted when testing ends.
@@ -23,7 +23,7 @@ These stay **unverified** until Rescape runs on real hardware:
 
 ## Results, 2026-12-23 (package 0.1.0)
 
-VM 200 on `pve-1`: Arch cloud image, UEFI, `linux-lts` 6.18.70, Wayfire 0.11.0, virtio-gl on the Intel UHD 630.
+VM 200: Arch cloud image, UEFI, `linux-lts` 6.18.70, Wayfire 0.11.0, virtio-gl on the Intel UHD 630.
 `makepkg -si`, `sudo rescape-setup` and a reboot reach the login screen. Sessions were started with `systemd-run`
 and `PAMName=login`, because no password was typed.
 
@@ -126,4 +126,16 @@ Found, then fixed and checked by copying the changed files into the installed VM
 session): grey taskbar icons after the first app download, Print Screen not bound to the key PCs send, the volume
 message shown twice, and black partition names in the installer. **These fixes have not been through a new image.**
 The slideshow still has a thin grey outline.
+
+### Image from `main` at 8529a27 (pull requests 11 to 16)
+
+Fresh install on VM 201. Works: first login (panel, messages and app icons without logging in again), log out and in,
+volume message, Print Screen, reduced motion, lock screen following the chosen wallpaper, host name from the user's
+name, first-boot service disabled once the apps are in, no failed units, readable partition names.
+
+Found: the installer window was taller than a 1280x800 screen, because of how it was launched. Fixed.
+
+The image was rebuilt with that fix and the "apps are ready" timeout, then installed again on VM 201: the installer
+fits the screen with its button icons, the installation completes, first login downloads the apps and the message
+goes away by itself. This is the image in release v0.2.0.
 
