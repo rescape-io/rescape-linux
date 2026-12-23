@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Rescape Linux — an Arch Linux desktop for laptops</title>
+<title>Rescape Linux — a beautiful desktop that needs little upkeep</title>
 <meta name="description" content="A dependable Xfce desktop on Arch Linux with Wayfire. One package of look and settings on top of official Arch packages.">
 <!-- Before the public launch. Remove this line when the page goes public. -->
 <meta name="robots" content="noindex, nofollow">
@@ -25,11 +25,12 @@
       <img class="only-light" src="/assets/wordmark-on-light.svg" alt="" width="117" height="24">
       <span>Linux</span>
     </a>
-    <nav aria-label="Page">
+    <nav aria-label="Sections">
       <a href="#desktop">Desktop</a>
-      <a href="#included">Included</a>
+      <a href="#upkeep">Upkeep</a>
+      <a href="#keys">Keys</a>
       <a href="#install">Install</a>
-      <a href="#tested">Tested</a>
+      <a href="#status">Status</a>
       <a href="/docs/install.html">Docs</a>
     </nav>
     <button type="button" class="theme" id="theme" aria-label="Switch between light and dark" hidden>
@@ -42,106 +43,124 @@
 <main id="main">
   <section class="hero" id="top">
     <div class="wrap">
-      <h1>An Arch Linux desktop for laptops.</h1>
-      <p class="lede">Xfce on Wayfire, with light and dark themes. Built to need little upkeep.</p>
+      <p class="eyebrow"><span class="dot"></span>0.2.0 pre-release · Arch Linux · Wayfire · Xfce</p>
+      <h1>A beautiful desktop<br><em>that stays out of your way.</em></h1>
+      <p class="lede">Rescape Linux is a dependable Xfce desktop on Arch Linux, with the smooth motion of Wayfire.
+        It is one package of look and settings on top of official Arch packages, so there is little to maintain.</p>
       <div class="actions">
-        <a class="button primary" href="https://git.lab.rescape.io/rescape/rescape-linux/releases/download/v0.2.0/rescape-linux-0.2.0-x86_64.iso">Download 0.2.0</a>
+        <a class="button primary" href="https://git.lab.rescape.io/rescape/rescape-linux/releases/download/v0.2.0/rescape-linux-0.2.0-x86_64.iso">Download 0.2.0 (1.9 GB)</a>
         <a class="button" href="#install">How to install</a>
       </div>
-      <p class="facts">0.2.0 pre-release · x86_64, UEFI · 1.9 GB · tested in a VM only</p>
-      <figure class="screen">
-        <img class="only-dark" src="/assets/menu-dark.webp" width="1280" height="800" alt="The dark desktop with the Start menu open above a floating taskbar.">
-          <img class="only-light" src="/assets/menu-light.webp" width="1280" height="800" alt="The light desktop with the Start menu open above a floating taskbar.">
+      <figure class="screen hero-screen">
+        <img class="only-dark" src="/assets/menu-dark.webp" width="1280" height="800" alt="The Rescape desktop in dark: the Start menu open above a floating taskbar, on a wallpaper of teal glass ribbons.">
+        <img class="only-light" src="/assets/menu-light.webp" width="1280" height="800" alt="The Rescape desktop in light: the Start menu open above a floating taskbar, on a pale wallpaper.">
+        <figcaption>Real screenshot from the test virtual machine.</figcaption>
       </figure>
     </div>
   </section>
 
   <section id="desktop">
     <div class="wrap">
-      <h2>The desktop</h2>
-      
+      <h2>One calm look, light or dark.</h2>
+      <p class="sub">Panel, windows, menu, lock screen and icons share the same colours. Switch with one button or
+        <kbd>Super</kbd> <kbd>T</kbd>. The button at the top of this page switches these screenshots too.</p>
 
-      <div class="tabs" role="tablist" aria-label="Screenshots" hidden>
-        <button type="button" role="tab" id="tab-overview" aria-controls="shot-overview">All windows</button>
-        <button type="button" role="tab" id="tab-files" aria-controls="shot-files">Files</button>
-        <button type="button" role="tab" id="tab-terminal" aria-controls="shot-terminal">Terminal</button>
-        <button type="button" role="tab" id="tab-lock" aria-controls="shot-lock">Lock screen</button>
+      <div class="tour">
+        <div class="tabs" role="tablist" aria-label="Screenshots" hidden>
+          <button type="button" role="tab" id="tab-overview" aria-controls="shot-overview">All windows</button>
+          <button type="button" role="tab" id="tab-files" aria-controls="shot-files">Files</button>
+          <button type="button" role="tab" id="tab-terminal" aria-controls="shot-terminal">Terminal</button>
+          <button type="button" role="tab" id="tab-lock" aria-controls="shot-lock">Lock screen</button>
+        </div>
+
+        <figure class="screen" id="shot-overview" data-tab="tab-overview">
+          <img class="only-dark" src="/assets/overview-dark.webp" width="1280" height="800" loading="lazy" alt="Window overview in dark, a terminal and the file manager side by side.">
+          <img class="only-light" src="/assets/overview-light.webp" width="1280" height="800" loading="lazy" alt="Window overview in light, a terminal and the file manager side by side.">
+          <figcaption><strong>All windows.</strong> <kbd>Super</kbd> <kbd>Tab</kbd> lays out everything that is open.</figcaption>
+        </figure>
+        <figure class="screen" id="shot-files" data-tab="tab-files">
+          <img class="only-dark" src="/assets/files-dark.webp" width="1280" height="800" loading="lazy" alt="The Thunar file manager in dark with teal folder icons.">
+          <img class="only-light" src="/assets/files-light.webp" width="1280" height="800" loading="lazy" alt="The Thunar file manager in light showing a home folder.">
+          <figcaption><strong>Files.</strong> Thunar, with Rescape folder icons and rounded frames.</figcaption>
+        </figure>
+        <figure class="screen" id="shot-terminal" data-tab="tab-terminal">
+          <img class="only-dark" src="/assets/terminal-dark.webp" width="1280" height="800" loading="lazy" alt="A terminal window in dark.">
+          <img class="only-light" src="/assets/terminal-light.webp" width="1280" height="800" loading="lazy" alt="A terminal window in light.">
+          <figcaption><strong>Terminal.</strong> JetBrains Mono, in the same palette as the rest.</figcaption>
+        </figure>
+        <figure class="screen" id="shot-lock" data-tab="tab-lock">
+          <img class="only-dark" src="/assets/lock-dark.webp" width="1280" height="800" loading="lazy" alt="The dark lock screen with the Rescape wordmark, a large clock, a password field and an amber Unlock button.">
+          <img class="only-light" src="/assets/lock-light.webp" width="1280" height="800" loading="lazy" alt="The light lock screen with the Rescape wordmark, a large clock, a password field and an amber Unlock button.">
+          <figcaption><strong>Lock screen.</strong> On <kbd>Super</kbd> <kbd>L</kbd>, or after five idle minutes.</figcaption>
+        </figure>
       </div>
-      <figure class="screen" id="shot-overview">
-          <img class="only-dark" src="/assets/overview-dark.webp" width="1280" height="800" loading="lazy" alt="Window overview in dark, a terminal beside the file manager.">
-          <img class="only-light" src="/assets/overview-light.webp" width="1280" height="800" loading="lazy" alt="Window overview in light, a terminal beside the file manager.">
-        <figcaption>All windows: <kbd>Super</kbd> <kbd>Tab</kbd></figcaption>
-      </figure>
-      <figure class="screen" id="shot-files">
-          <img class="only-dark" src="/assets/files-dark.webp" width="1280" height="800" loading="lazy" alt="The Thunar file manager in dark, showing a home folder.">
-          <img class="only-light" src="/assets/files-light.webp" width="1280" height="800" loading="lazy" alt="The Thunar file manager in light, showing a home folder.">
-        <figcaption>Thunar</figcaption>
-      </figure>
-      <figure class="screen" id="shot-terminal">
-          <img class="only-dark" src="/assets/terminal-dark.webp" width="1280" height="800" loading="lazy" alt="A terminal in dark showing kernel version, memory and disk use.">
-          <img class="only-light" src="/assets/terminal-light.webp" width="1280" height="800" loading="lazy" alt="A terminal in light showing kernel version, memory and disk use.">
-        <figcaption>Xfce Terminal</figcaption>
-      </figure>
-      <figure class="screen" id="shot-lock">
-          <img class="only-dark" src="/assets/lock-dark.webp" width="1280" height="800" loading="lazy" alt="The dark lock screen with a clock, a password field and an Unlock button.">
-          <img class="only-light" src="/assets/lock-light.webp" width="1280" height="800" loading="lazy" alt="The light lock screen with a clock, a password field and an Unlock button.">
-        <figcaption>Lock: <kbd>Super</kbd> <kbd>L</kbd>, or 5 minutes idle</figcaption>
-      </figure>
-
-      <h3 class="keys-title">Keyboard shortcuts</h3>
-      <dl class="keys">
-        <div><dt>Start menu</dt><dd><kbd>Super</kbd> <kbd>Space</kbd></dd></div>
-        <div><dt>All windows</dt><dd><kbd>Super</kbd> <kbd>Tab</kbd></dd></div>
-        <div><dt>Terminal</dt><dd><kbd>Super</kbd> <kbd>Enter</kbd></dd></div>
-        <div><dt>All workspaces</dt><dd><kbd>Super</kbd> <kbd>W</kbd></dd></div>
-        <div><dt>Files</dt><dd><kbd>Super</kbd> <kbd>E</kbd></dd></div>
-        <div><dt>Light or dark</dt><dd><kbd>Super</kbd> <kbd>T</kbd></dd></div>
-        <div><dt>Browser</dt><dd><kbd>Super</kbd> <kbd>B</kbd></dd></div>
-        <div><dt>Screenshot</dt><dd><kbd>Print Screen</kbd></dd></div>
-        <div><dt>Close window</dt><dd><kbd>Super</kbd> <kbd>Q</kbd></dd></div>
-        <div><dt>Lock</dt><dd><kbd>Super</kbd> <kbd>L</kbd></dd></div>
-      </dl>
     </div>
   </section>
 
-  <section id="included">
+  <section id="upkeep">
     <div class="wrap">
-      <h2>What’s included</h2>
-      
-      <dl class="spec">
-        <div><dt>Base</dt><dd>Arch Linux, LTS kernel, no AUR packages</dd></div>
-        <div><dt>Apps</dt><dd>Flatpak. Firefox and Text Editor download at first login</dd></div>
-        <div><dt>Battery</dt><dd>Power saver unplugged, suspend on lid close, warning at 10%, off at 2%</dd></div>
-        <div><dt>Graphics</dt><dd>Intel and AMD included. NVIDIA GTX 16 / RTX 20 and later downloaded</dd></div>
-        <div><dt>Updates</dt><dd>btrfs snapshot before each one, bootable from GRUB</dd></div>
-        <div><dt>Fallback</dt><dd>Labwc session at the login screen</dd></div>
-        <div><dt>Your settings</dt><dd><code>~/.config</code> overrides the defaults</dd></div>
+      <h2>Low upkeep beats features.</h2>
+      <p class="sub">A feature that needs looking after has to earn its place. Where a standard Arch package already
+        does the job, we use it.</p>
+      <ul class="cards">
+        <li><h3>One small package</h3><p>Our look and settings, on top of official Arch packages. No AUR packages on an installed system, and no third-party plugin inside the compositor.</p></li>
+        <li><h3>Apps from Flatpak</h3><p>One way to install apps, kept apart from the system. Firefox and Text Editor come with it. No Snap.</p></li>
+        <li><h3>Undo a bad update</h3><p>On btrfs, a snapshot is taken before every system update, and GRUB lists them. Undoing an update is tested in a VM; booting a snapshot is not yet.</p></li>
+        <li><h3>Made for laptops</h3><p>Power saver on battery, dimming, screen off, suspend on lid close or idle, and a warning before the battery runs out.</p></li>
+        <li><h3>Graphics drivers</h3><p>The installer adds what Intel, AMD and newer NVIDIA cards need.</p></li>
+        <li><h3>A way back in</h3><p>If an update breaks the desktop, pick the Labwc fallback at the login screen. On PCs it also adds the long-term support kernel.</p></li>
+        <li><h3>Your settings win</h3><p>Defaults live under <code>/usr/share</code>. Anything in your own <code>~/.config</code> takes priority.</p></li>
+        <li><h3>Services that come back</h3><p>Panel, wallpaper, idle lock and network services restart when they stop unexpectedly.</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="keys">
+    <div class="wrap split">
+      <div>
+        <h2>A few keys to know.</h2>
+        <p class="sub">Everything also works with a mouse. <kbd>Super</kbd> is the Windows or Command key.</p>
+      </div>
+      <dl class="keys">
+        <div><dt>Start menu</dt><dd><kbd>Super</kbd> <kbd>Space</kbd></dd></div>
+        <div><dt>Terminal</dt><dd><kbd>Super</kbd> <kbd>Enter</kbd></dd></div>
+        <div><dt>Files</dt><dd><kbd>Super</kbd> <kbd>E</kbd></dd></div>
+        <div><dt>Browser</dt><dd><kbd>Super</kbd> <kbd>B</kbd></dd></div>
+        <div><dt>All windows</dt><dd><kbd>Super</kbd> <kbd>Tab</kbd></dd></div>
+        <div><dt>All workspaces</dt><dd><kbd>Super</kbd> <kbd>W</kbd></dd></div>
+        <div><dt>Light or dark</dt><dd><kbd>Super</kbd> <kbd>T</kbd></dd></div>
+        <div><dt>Screenshot</dt><dd><kbd>Print Screen</kbd></dd></div>
+        <div><dt>Lock</dt><dd><kbd>Super</kbd> <kbd>L</kbd></dd></div>
+        <div><dt>Close window</dt><dd><kbd>Super</kbd> <kbd>Q</kbd></dd></div>
       </dl>
     </div>
   </section>
 
   <section id="install">
-    <div class="wrap">
-      <h2>Install</h2>
-      <p class="warning"><strong>Erases the whole disk by default. The disk is not encrypted.</strong></p>
-      <div class="download">
-        <div>
-          <p class="file"><a href="https://git.lab.rescape.io/rescape/rescape-linux/releases/download/v0.2.0/rescape-linux-0.2.0-x86_64.iso">rescape-linux-0.2.0-x86_64.iso</a></p>
-          <p>1.9 GB · <a href="https://git.lab.rescape.io/rescape/rescape-linux/releases/download/v0.2.0/SHA256SUMS">SHA256SUMS</a> · <a href="https://git.lab.rescape.io/rescape/rescape-linux/releases/tag/v0.2.0">release notes</a></p>
-        </div>
-        <p>Office network or Tailscale, signed in to Forgejo.</p>
+    <div class="wrap split">
+      <div>
+        <h2>Install from a USB stick.</h2>
+        <p class="sub">For a PC with UEFI and Intel, AMD or NVIDIA graphics. Not for Macs.</p>
+        <p class="note"><strong>Before you start.</strong> The default install <strong>erases the whole disk</strong>, and
+          the disk is <strong>not encrypted</strong>. Turn Secure Boot off. Back up anything you want to keep.</p>
+        <p class="note">Downloads need you to be on the office network or Tailscale, and signed in to Forgejo.</p>
       </div>
       <ol class="guide">
-        <li>Write the ISO to a USB stick (4 GB+): GNOME Disks, balenaEtcher, or Rufus in DD mode.</li>
-        <li>Turn Secure Boot off and boot from the stick.</li>
-        <li>Connect to the network.</li>
-        <li>Open the installer, the first taskbar icon.</li>
-        <li>Restart and remove the stick.</li>
+        <li><h3>Download</h3><p><a href="https://git.lab.rescape.io/rescape/rescape-linux/releases/download/v0.2.0/rescape-linux-0.2.0-x86_64.iso">rescape-linux-0.2.0-x86_64.iso</a>, then check it against <a href="https://git.lab.rescape.io/rescape/rescape-linux/releases/download/v0.2.0/SHA256SUMS">SHA256SUMS</a>.</p></li>
+        <li><h3>Write it to a USB stick</h3><p>4 GB or larger, with GNOME Disks, balenaEtcher or Rufus (DD mode). This erases the stick.</p></li>
+        <li><h3>Start from the stick</h3><p>Turn Secure Boot off, then pick the stick in the computer's boot menu. The desktop runs without installing anything.</p></li>
+        <li><h3>Connect to the network</h3><p>From the icon in the taskbar. An NVIDIA driver and your first apps need it.</p></li>
+        <li><h3>Install</h3><p>Click the first icon on the taskbar, pick your disk and name yourself. Then restart and remove the stick.</p></li>
+        <li><h3>First login</h3><p>Firefox and Text Editor download by themselves. A message tells you when they are ready.</p></li>
       </ol>
-
-      <h3>On an existing Arch Linux</h3>
-      <p class="sub">UEFI; snapshots need btrfs and GRUB. Replaces the login screen configuration.
-        <a href="/docs/install.html">Full guide</a></p>
+    </div>
+    <div class="wrap split arch">
+      <div>
+        <h3>Already on Arch?</h3>
+        <p class="sub">Needs UEFI. Snapshots need a btrfs root and GRUB. <code>rescape-setup</code> replaces the login
+          screen's configuration and keeps the old files as <code>*.before-rescape</code>.
+          <a href="/docs/install.html">Full install guide</a>.</p>
+      </div>
       <div class="terminal">
         <div class="terminal-bar"><span>Terminal</span><button type="button" id="copy" hidden>Copy</button></div>
 <pre><code id="commands">git clone git@git.lab.rescape.io:rescape/rescape-linux.git
@@ -153,36 +172,24 @@ reboot</code></pre>
     </div>
   </section>
 
-  <section id="tested">
+  <section id="status">
     <div class="wrap">
-      <h2>What has been tested</h2>
-      <p class="sub">0.2.0, 23 December 2026. <a href="/docs/testing.html">Full record</a></p>
-      <div class="two">
-        <div>
-          <h3>Works in a VM</h3>
-          <ul>
-            <li>Install (erase disk)</li>
-            <li>First login and app downloads</li>
-            <li>Log out, lock, unlock</li>
-            <li>Light, dark, reduced motion</li>
-            <li>Screen off when idle</li>
-            <li>Low battery actions (simulated)</li>
-            <li>Booting a snapshot</li>
-          </ul>
-        </div>
-        <div>
-          <h3>Not tested</h3>
-          <ul>
-            <li>Real computers</li>
-            <li>Waking from sleep (fails in the VM)</li>
-            <li>Wi-Fi, Bluetooth, sound</li>
-            <li>NVIDIA cards</li>
-            <li>Dual boot, manual partitioning</li>
-            <li>Non-US keyboards</li>
-          </ul>
-        </div>
-      </div>
-      <p class="sub">No Mac support yet (<a href="/docs/mac.html">M1 notes</a>). <a href="/docs/raspberry-pi.html">Raspberry Pi</a> comes later.</p>
+      <h2>Where it stands.</h2>
+      <p class="sub">As of 23 December 2026. Version 0.2.0 has been installed and used in a virtual machine.
+        It has <strong>not</strong> yet run on a real laptop. <a href="/docs/testing.html">What has been tested</a>.</p>
+      <ol class="steps">
+        <li class="done"><span>Done</span>Desktop proven in a VM</li>
+        <li class="done"><span>Done</span>Installer image</li>
+        <li class="done"><span>Done</span>Power and graphics support</li>
+        <li class="next"><span>Next</span>Real laptops</li>
+        <li><span>Then</span>Two weeks of daily use</li>
+      </ol>
+      <h3 class="hw">Hardware</h3>
+      <ul class="cards three">
+        <li><h3>PCs and laptops</h3><p>UEFI with Intel, AMD or NVIDIA graphics. Waking from sleep, Wi-Fi, Bluetooth, sound and NVIDIA cards are still untested on real hardware.</p></li>
+        <li><h3>MacBook Air M1</h3><p>Being looked into through Asahi Alarm. The steps are written down; nothing has been run yet.</p></li>
+        <li><h3>Raspberry Pi</h3><p>Pi 5 and 4 come after PCs. Researched, not yet run on a board.</p></li>
+      </ul>
     </div>
   </section>
 </main>
