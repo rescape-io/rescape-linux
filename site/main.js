@@ -9,34 +9,6 @@
     try { localStorage.setItem("theme", root.dataset.theme); } catch (e) { /* storage is blocked */ }
   });
 
-  // The desktop you can try: a stack of screenshots, with buttons laid over their icons.
-  var say = document.getElementById("say");
-  var chips = document.querySelector(".chips");
-  if (chips) {
-    var spots = document.querySelectorAll(".spot");
-    var show = function (name) {
-      Array.prototype.forEach.call(document.querySelectorAll(".view"), function (view) {
-        view.toggleAttribute("data-off", view.dataset.view !== name);
-      });
-      Array.prototype.forEach.call(spots, function (spot) {
-        spot.hidden = spot.dataset.on.split(" ").indexOf(name) < 0;
-      });
-      Array.prototype.forEach.call(chips.querySelectorAll("[data-say]"), function (chip) {
-        var on = chip.dataset.go === name;
-        chip.setAttribute("aria-pressed", String(on));
-        if (on) say.textContent = chip.dataset.say;
-      });
-    };
-    Array.prototype.forEach.call(document.querySelectorAll("[data-go]"), function (button) {
-      button.addEventListener("click", function () {
-        if (button.dataset.go === "theme") theme.click();
-        else show(button.dataset.go);
-      });
-    });
-    chips.hidden = false;
-    show("menu");
-  }
-
   // Each set of tabs: the screenshots, and the instructions for your operating system.
   var os = /Win/.test(navigator.userAgent) ? "tab-windows" : /Mac/.test(navigator.userAgent) ? "tab-mac" : "tab-linux";
   Array.prototype.forEach.call(document.querySelectorAll('[role="tablist"]'), function (list) {
