@@ -1,0 +1,90 @@
+#!/bin/bash
+# Lightweight OSD feedback for volume, brightness, and screenshots using libnotify.
+set -euo pipefail
+
+notify_osd() {
+  local id=$1 icon=$2 title=$3 value=$4
+  notify-send -a "Rescape" -u low -t 1500 \
+    -i "$icon" \
+    -h "string:x-canonical-private-synchronous:$id" \
+    -h "int:value:$value" \
+    "$title" "${value}%"
+}
+
+volume_notify() {
+  local info pct icon
+  info=$(wpctl get-volume @DEFAULT_AUDIO_SINK@)
+  if [[ $info == *"[MUTED]"* ]]; then
+    notify-send -a "Rescape" -u low -t 1500 \
+      -i audio-volume-muted-symbolic \
+      -h "string:x-canonical-private-synchronous:rescape-volume" \
+      -h "int:value:0" \
+      "Volume" "Muted"
+    return
+  fi
+  pct=$(awk '{ printf "%d", $2 * 100 + 0.5 }' <<<"$info")
+  if (( pct == 0 )); then
+    icon=audio-volume-muted-symbolic
+  elif (( pct < 34 )); then
+    icon=audio-volume-low-symbolic
+  elif (( pct < 67 )); then
+    icon=audio-volume-medium-symbolic
+  else
+    icon=audio-volume-high-symbolic
+  fi
+  notify_osd rescape-volume "$icon" "Volume" "$pct"
+}
+
+light_notify() {
+  local pct
+  pct=$(brightnessctl -m | awk -F, '{ gsub("%", "", $4); print $4 }')
+  notify_osd rescape-brightness display-brightness-symbolic "Brightness" "$pct"
+}
+
+take_shot() {
+  local mode=$1 dir out geom
+  dir="${XDG_PICTURES_DIR:-$HOME/Pictures}/Screenshots"
+  mkdir -p "$dir"
+  out="$dir/screenshot-$(date +%F-%H%M%S).png"
+  if [[ $mode == area ]]; then
+    geom=$(slurp) || exit 0
+    [[ -n $geom ]] || exit 0
+    grim -g "$geom" "$out"
+  else
+    grim "$out"
+  fi
+  notify-send -a "Rescape" -t 3000 -i "$out" "Screenshot saved" "${out#"$HOME"/}"
+}
+
+case ${1:-} in
+  volume-up)
+    wpctl set-volume -l 1 @DEFAULT_AUDIO_SINK@ 5%+
+    volume_notify
+    ;;
+  volume-down)
+    wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-
+    volume_notify
+    ;;
+  mute)
+    wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle
+    volume_notify
+    ;;
+  light-up)
+    brightnessctl set 5%+ >/dev/null
+    light_notify
+    ;;
+  light-down)
+    brightnessctl -n set 5%- >/dev/null
+    light_notify
+    ;;
+  shot)
+    take_shot full
+    ;;
+  shot-area)
+    take_shot area
+    ;;
+  *)
+    echo "usage: rescape-osd [volume-up|volume-down|mute|light-up|light-down|shot|shot-area]" >&2
+    exit 2
+    ;;
+esac
