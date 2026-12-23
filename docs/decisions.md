@@ -8,6 +8,7 @@ Taken 2026-12-23.
 | Wayfire | Animations and blur | A compositor crash closes every app, so Labwc stays as a fallback |
 | Live mirrors, no tested snapshot channel | A channel needs weekly work | An Arch breakage can reach a machine before we know of it |
 | Snapshots and `linux-lts` | A bad update can be undone | Needs btrfs and GRUB on PCs |
+| Keep 10 snapshots and three versions of each package; check the disk monthly | Old updates otherwise fill a small disk. Arch's own timers do it | Only about the last five updates can be undone |
 | Flatpak only | One way to install apps, separate from the system | Apps follow light and dark but not the whole theme |
 | Graphical installer (archiso + Calamares) | Easy to install | The largest upkeep job: rebuilt and sometimes fixed |
 | No `pixdecor` | It runs inside the compositor and needs rebuilding with each Wayfire release | Apps draw their own frames instead; one that cannot has none |

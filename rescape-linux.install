@@ -2,6 +2,13 @@ post_install() {
   echo "Rescape Linux is installed. Run 'sudo rescape-setup' once to finish."
 }
 
+post_upgrade() {
+  # Only where rescape-setup has run, and only if it or the files it copies have changed since.
+  grep -qs 'rescape-session' /etc/greetd/config.toml || return 0
+  sha256sum --check --status /var/lib/rescape-linux/setup.sha256 2>/dev/null && return 0
+  echo "This version changes the system setup. Run 'sudo rescape-setup' again to apply it."
+}
+
 pre_remove() {
   systemctl disable rescape-firstboot.service 2>/dev/null || true
   for name in wayfire labwc; do

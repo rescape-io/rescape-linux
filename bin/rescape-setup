@@ -99,6 +99,11 @@ if [[ ${#snapshots[@]} -gt 0 ]]; then
   "${snapper[@]}" -c root get-config >/dev/null 2>&1 || "${snapper[@]}" -c root create-config /
   # Snapshots come from snap-pac around each update, not hourly, and old ones are removed or the disk fills.
   "${snapper[@]}" -c root set-config TIMELINE_CREATE=no
+  # Each update takes two. Snapper's default of 50 keeps every replaced package on the disk for months. A limit someone
+  # chose stays.
+  if grep -qx 'NUMBER_LIMIT="50"' /etc/snapper/configs/root; then
+    "${snapper[@]}" -c root set-config NUMBER_LIMIT=10
+  fi
   systemctl disable "${now[@]}" snapper-timeline.timer
   systemctl enable "${now[@]}" snapper-cleanup.timer
   if [[ -d /boot/grub ]]; then
@@ -108,6 +113,12 @@ if [[ ${#snapshots[@]} -gt 0 ]]; then
   fi
 else
   echo "Root is not btrfs: no snapshots, so a bad update cannot be rolled back."
+fi
+
+# Weekly, keep only the last three versions of each downloaded package. Monthly, read the whole disk to find damage early.
+systemctl enable "${now[@]}" paccache.timer
+if [[ $(findmnt -no FSTYPE /) == btrfs ]]; then
+  systemctl enable "${now[@]}" btrfs-scrub@-.timer
 fi
 
 # Do not take the network away from whatever manages it now.
@@ -145,8 +156,13 @@ fi
 
 if [[ ${1:-} == --offline ]]; then
   systemctl enable rescape-firstboot.service
+elif [[ -f /var/lib/rescape-linux/apps-installed ]]; then
+  echo "The first apps were installed before; not adding them again."
 elif ! apps; then
   echo "Flatpak apps not installed yet; enabled rescape-firstboot.service to retry on next boot." >&2
   systemctl enable rescape-firstboot.service
 fi
+# What this run set up, so that a package upgrade can tell when to ask for another.
+install -d /var/lib/rescape-linux
+sha256sum /usr/bin/rescape-setup /usr/share/rescape-linux/greetd/* >/var/lib/rescape-linux/setup.sha256
 echo "Done. Reboot to reach the Rescape login screen."
