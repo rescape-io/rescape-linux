@@ -13,6 +13,7 @@ Taken 2026-12-23.
 | No `pixdecor` | It runs inside the compositor and needs rebuilding with each Wayfire release | Apps draw their own frames instead; one that cannot has none |
 | No package registry or build server | Less to run | Rescape updates are `git pull && makepkg -si` |
 | Test in a Proxmox VM, no spare PC | Nothing extra to set up | Suspend, monitor replug, real graphics and smooth motion are not tested |
+| NVIDIA's open driver, downloaded during installation | It is about 340 MB and only some computers need it. Only GTX 16, RTX 20 and later: Arch has no driver for older ones | Needs a network during installation, or `sudo rescape-setup --drivers` later |
 | Raspberry Pi later | PCs first | Pi 5 and 4 need their own image and testing |
 | Apple Silicon through Asahi Alarm, tried on one M1 Air | Same `PKGBUILD`; Fedora Asahi Remix would need a second packaging | A volunteer project with its own kernel and repository; no Mac installer image |
 

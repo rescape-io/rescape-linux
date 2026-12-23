@@ -2,9 +2,13 @@
 
 ## From the USB image
 
-UEFI, Intel or AMD graphics, **Secure Boot off**. Write the image to a USB stick, boot it, try the desktop, then click
+UEFI, **Secure Boot off**. Write the image to a USB stick, boot it, try the desktop, then click
 **Install** (the first icon on the taskbar). The disk you pick is erased unless you partition by hand. The installed
 system uses btrfs with snapshots. Firefox and Text Editor download on first boot, so that needs internet.
+The disk is **not encrypted**: anyone who has the laptop can read it.
+
+Connect to the network before installing, from the taskbar. The Wi-Fi connection is kept in the installed system, and
+an NVIDIA driver can be downloaded.
 
 Read [testing.md](testing.md) first: this is not proven on real hardware.
 
@@ -34,6 +38,18 @@ reboot
 `rescape-setup` adds `linux-lts` (x86_64) and snapshot tools, adds Flathub with Firefox and Text Editor, and replaces
 the greetd configuration (the old files are kept as `*.before-rescape`). If `systemd-networkd` manages the network it
 stays in charge; otherwise NetworkManager is enabled. To boot `linux-lts`, check the GRUB menu's default.
+
+## Graphics drivers
+
+The installer and `rescape-setup` find the graphics card and add what it needs:
+
+| Card | Driver |
+|---|---|
+| Intel, AMD | Mesa, Vulkan and video decoding, all on the image |
+| NVIDIA GTX 16, RTX 20 and later | NVIDIA's open driver, downloaded. This also updates the system, because the driver fits one kernel build |
+| Older NVIDIA | The built-in `nouveau` driver, which is slower. Arch has no NVIDIA driver for these |
+
+Installed without a network, or changed the card? Run `sudo rescape-setup --drivers` and restart.
 
 ## Update
 

@@ -1,7 +1,8 @@
 #!/bin/bash
 # One-time system setup after installing the package. Safe to run again.
 #   rescape-setup            everything, on a running system
-#   rescape-setup --offline  inside the installer: nothing is started or downloaded
+#   rescape-setup --offline  inside the installer: nothing is started; only drivers are downloaded, if there is a network
+#   rescape-setup --drivers  only the graphics drivers (updates the system if an NVIDIA driver is needed)
 #   rescape-setup --apps     only the Flatpak apps (first boot after installing)
 set -euo pipefail
 
@@ -13,6 +14,53 @@ apps() {
   install -Dm644 /dev/null /var/lib/rescape-linux/apps-installed
 }
 
+# Every GPU as vendor:device. RESCAPE_PCI is for testing.
+gpus() {
+  local dev
+  for dev in "${RESCAPE_PCI:-/sys/bus/pci/devices}"/*; do
+    [[ -f $dev/class && $(<"$dev/class") == 0x03* ]] && echo "$(<"$dev/vendor"):$(<"$dev/device")"
+  done
+  return 0
+}
+
+# Mesa and nouveau already give a picture; this adds Vulkan, video decoding and NVIDIA's driver. Never fatal: without
+# a network the computer still works, and `rescape-setup --drivers` can be run later.
+drivers() {
+  local gpu packages=() nvidia=() missing
+  [[ $(uname -m) == x86_64 ]] || return 0
+  for gpu in $(gpus); do
+    case $gpu in
+      0x8086:*) packages+=(vulkan-intel intel-media-driver libva-intel-driver) ;;
+      0x1002:*) packages+=(vulkan-radeon) ;;
+      0x10de:*)
+        # NVIDIA's open modules need Turing (GTX 16, RTX 20) or later. Arch has no driver for older ones.
+        if ((${gpu#*:} >= 0x1e00)); then
+          pacman -Qq linux-lts >/dev/null 2>&1 && nvidia+=(nvidia-open-lts)
+          pacman -Qq linux >/dev/null 2>&1 && nvidia+=(nvidia-open)
+          [[ ${#nvidia[@]} -gt 0 ]] || echo "No NVIDIA driver for this kernel; it needs linux-lts or linux." >&2
+        else
+          echo "This NVIDIA GPU is too old for Arch's driver; it stays on nouveau."
+          packages+=(vulkan-nouveau)
+        fi
+        ;;
+    esac
+  done
+  [[ $((${#packages[@]} + ${#nvidia[@]})) -gt 0 ]] || return 0
+  # Prints what is not installed, and fails if there is anything.
+  missing=$(pacman -T "${packages[@]}" "${nvidia[@]}" | sort -u || true)
+  [[ -n $missing ]] || return 0
+  # shellcheck disable=SC2086
+  echo "Installing graphics drivers:" $missing
+  # NVIDIA's modules fit one kernel build, so the kernel must be updated with them. Download first, so that a slow or
+  # missing network stops this before anything is changed.
+  # shellcheck disable=SC2086
+  if timeout 1800 pacman -Syuw --noconfirm $missing && pacman -Su --noconfirm $missing; then
+    echo "Graphics drivers installed."
+  else
+    echo "Graphics drivers not installed. Connect to the internet and run: sudo rescape-setup --drivers" >&2
+  fi
+}
+
 now=(--now)
 snapper=(snapper)
 case ${1:-} in
@@ -21,12 +69,16 @@ case ${1:-} in
     now=()
     snapper=(snapper --no-dbus)
     ;;
+  --drivers)
+    drivers
+    exit
+    ;;
   --apps)
     apps
     exit
     ;;
   *)
-    echo "usage: rescape-setup [--offline|--apps]" >&2
+    echo "usage: rescape-setup [--offline|--drivers|--apps]" >&2
     exit 2
     ;;
 esac
@@ -40,6 +92,8 @@ snapshots=()
 if [[ ${1:-} != --offline && (${#kernel[@]} -gt 0 || ${#snapshots[@]} -gt 0) ]]; then
   pacman -S --needed --noconfirm "${kernel[@]}" "${snapshots[@]}"
 fi
+
+drivers
 
 if [[ ${#snapshots[@]} -gt 0 ]]; then
   "${snapper[@]}" -c root get-config >/dev/null 2>&1 || "${snapper[@]}" -c root create-config /

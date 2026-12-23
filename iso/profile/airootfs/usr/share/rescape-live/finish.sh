@@ -33,4 +33,6 @@ echo 'Server = https://geo.mirror.pkgbuild.com/$repo/os/$arch' >/etc/pacman.d/mi
 # The boot loader is installed after this, but rescape-setup only sets up snapshot menus if GRUB is there.
 mkdir -p /boot/grub
 rescape-setup --offline
+# Checking signatures of a downloaded driver starts these again, and they would keep the disk busy.
+gpgconf --homedir /etc/pacman.d/gnupg --kill all
 rm -rf /usr/share/rescape-live
