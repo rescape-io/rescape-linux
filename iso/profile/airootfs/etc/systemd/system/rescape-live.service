@@ -1,0 +1,7 @@
+[Unit]
+Description=Create the live user
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/systemd-sysusers /etc/sysusers.d/rescape-live.conf
+ExecStart=/usr/bin/systemd-tmpfiles --create /etc/tmpfiles.d/rescape-live.conf

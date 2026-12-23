@@ -1,5 +1,26 @@
 # Install
 
+## From the USB image
+
+UEFI, Intel or AMD graphics, **Secure Boot off**. Write the image to a USB stick, boot it, try the desktop, then click
+**Install** (the first icon on the taskbar). The disk you pick is erased unless you partition by hand. The installed
+system uses btrfs with snapshots. Firefox and Text Editor download on first boot, so that needs internet.
+
+Read [testing.md](testing.md) first: this is not proven on real hardware.
+
+### Build the image
+
+On an Arch x86_64 machine with sudo and about 15 GB free:
+
+```bash
+make iso
+```
+
+The result is in `out/`. It builds Calamares from a pinned release (`iso/calamares/PKGBUILD`); to update it, change
+`pkgver` and the checksum. If a rebuild fails after an Arch library update, this is the first place to look.
+
+## On an existing Arch Linux
+
 On an Arch Linux machine with UEFI. Snapshots need a btrfs root and GRUB. Read [testing.md](testing.md) first: this
 is not proven on real hardware.
 
@@ -22,9 +43,9 @@ stays in charge; otherwise NetworkManager is enabled. To boot `linux-lts`, check
 
 - Only the desktop: pick **Rescape (Labwc fallback)** at the login screen.
 - More than that: choose a snapshot under *Arch Linux snapshots* in the GRUB menu, then `sudo snapper list` and
-  `sudo snapper undochange <number>..0` to revert the files. `undochange` has been tried in the test VM; booting a snapshot from GRUB **has not**.
+  `sudo snapper undochange <number>..0` to revert the files. Both have been tried in a test VM, not on real hardware.
 
 ## Your own settings
 
 Files in `~/.config` win over Rescape's defaults. For Wayfire, copy `/usr/share/rescape-linux/wayfire.ini` to
-`~/.config/wayfire.ini`, replace the `@...@` colours, and edit the copy.
+`~/.config/wayfire.ini` and edit the copy.

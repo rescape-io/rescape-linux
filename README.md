@@ -3,8 +3,8 @@
 A beautiful, dependable Xfce desktop on Arch Linux with Wayfire. Built to need as little upkeep as possible: one
 package of our look and settings on top of official Arch packages, and a USB image with a graphical installer.
 
-**Status (2026-12-23): package built and tried in a test VM.** It is not proven on real hardware, and there is no
-installer image yet. To install it on Arch, see [docs/install.md](docs/install.md).
+**Status (2026-12-23): package and installer image tried in test VMs.** Neither is proven on real hardware. To build
+the image or install on Arch, see [docs/install.md](docs/install.md).
 
 ## Shape
 

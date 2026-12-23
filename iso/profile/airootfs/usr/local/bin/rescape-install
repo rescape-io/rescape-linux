@@ -1,0 +1,2 @@
+#!/bin/sh
+exec sudo -E env QT_QPA_PLATFORM=wayland calamares

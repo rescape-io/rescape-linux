@@ -1,0 +1,29 @@
+---
+componentName: rescape
+welcomeStyleCalamares: false
+welcomeExpandingLogo: true
+windowExpanding: normal
+windowSize: 900px,620px
+windowPlacement: center
+sidebar: widget
+navigation: widget
+strings:
+  productName: Rescape Linux
+  shortProductName: Rescape
+  version: ""
+  shortVersion: ""
+  versionedName: Rescape Linux
+  shortVersionedName: Rescape
+  bootloaderEntryName: Rescape
+  productUrl: https://rescape.io
+images:
+  productIcon: "rescape-icon-dark.svg"
+  productLogo: "rescape-icon-dark.svg"
+  productWelcome: "rescape-wordmark-dark.svg"
+style:
+  SidebarBackground: "#060d0e"
+  SidebarText: "#c9d3d6"
+  SidebarTextCurrent: "#3fd0ba"
+  SidebarBackgroundCurrent: "#0a1f1c"
+slideshow: "show.qml"
+slideshowAPI: 2
