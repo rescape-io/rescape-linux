@@ -1,3 +1,21 @@
 #!/bin/sh
-theme=$(cat "${XDG_STATE_HOME:-$HOME/.local/state}/rescape-linux/theme" 2>/dev/null || echo dark)
-pgrep -x gtklock >/dev/null || exec gtklock -d -s "/usr/share/rescape-linux/gtklock-$theme.css"
+state_dir=${XDG_STATE_HOME:-$HOME/.local/state}/rescape-linux
+theme=$(cat "$state_dir/theme" 2>/dev/null || echo dark)
+wall=$(cat "$state_dir/wallpaper" 2>/dev/null || echo aurora)
+base="/usr/share/rescape-linux/gtklock-$theme.css"
+style=$base
+
+case $wall in
+  aurora) ;;
+  *)
+    lock_img="/usr/share/backgrounds/rescape/$wall-$theme-lock.jpg"
+    if [ -f "$lock_img" ]; then
+      cache_dir=${XDG_CACHE_HOME:-$HOME/.cache}/rescape-linux
+      mkdir -p "$cache_dir"
+      style="$cache_dir/gtklock.css"
+      printf '@import url("file://%s");\nwindow { background-image: url("file://%s"); }\n' "$base" "$lock_img" >"$style"
+    fi
+    ;;
+esac
+
+pgrep -x gtklock >/dev/null || exec gtklock -d -s "$style"
