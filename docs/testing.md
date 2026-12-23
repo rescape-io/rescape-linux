@@ -115,3 +115,15 @@ needs a new image and a fresh install before release.
 
 Still to try on a real laptop: lid close and resume, the screen after suspend, brightness keys, dimming, Wi-Fi after
 waking, Bluetooth, sound, an NVIDIA card, and battery drain while asleep and awake.
+
+### Image from merged `main` (77c8f0d), same day
+
+1,883,279,360 bytes, sha256 `7eea819c83c6111006a088d89f58833814b1a6fe47922c9e599a17a3f439e7ed`. Installed on VM 201.
+
+Work: Aurora and Horizon wallpapers, Light mode, lock screen, cursor theme setting, installer slideshow.
+
+Found, then fixed and checked by copying the changed files into the installed VM (the partition names in the live
+session): grey taskbar icons after the first app download, Print Screen not bound to the key PCs send, the volume
+message shown twice, and black partition names in the installer. **These fixes have not been through a new image.**
+The slideshow still has a thin grey outline.
+

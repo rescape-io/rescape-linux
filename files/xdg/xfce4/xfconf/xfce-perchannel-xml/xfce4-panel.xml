@@ -92,6 +92,8 @@
     <property name="plugin-7" type="string" value="pulseaudio">
       <property name="enable-keyboard-shortcuts" type="bool" value="false"/>
       <property name="mixer-command" type="string" value="pavucontrol"/>
+      <!-- rescape-osd shows the volume; without this it appears twice. -->
+      <property name="show-notifications" type="bool" value="false"/>
     </property>
     <!-- Battery, brightness and power profile -->
     <property name="plugin-10" type="string" value="power-manager-plugin"/>
