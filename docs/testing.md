@@ -135,3 +135,7 @@ name, first-boot service disabled once the apps are in, no failed units, readabl
 
 Found: the installer window was taller than a 1280x800 screen, because of how it was launched. Fixed.
 
+The image was rebuilt with that fix and the "apps are ready" timeout, then installed again on VM 201: the installer
+fits the screen with its button icons, the installation completes, first login downloads the apps and the message
+goes away by itself. This is the image in release v0.2.0.
+
