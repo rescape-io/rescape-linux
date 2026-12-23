@@ -1,0 +1,19 @@
+/* Managed by rescape-theme. Delete this line to keep your own edits. */
+@define-color window_bg_color #ffffff;
+@define-color view_bg_color #ffffff;
+@define-color headerbar_bg_color #ffffff;
+@define-color headerbar_backdrop_color #ffffff;
+@define-color dialog_bg_color #ffffff;
+@define-color popover_bg_color #ffffff;
+@define-color sidebar_bg_color #f6f9f8;
+@define-color card_bg_color #eaf1ef;
+@define-color window_fg_color #04070a;
+@define-color view_fg_color #04070a;
+@define-color headerbar_fg_color #04070a;
+@define-color dialog_fg_color #04070a;
+@define-color popover_fg_color #04070a;
+@define-color sidebar_fg_color #04070a;
+@define-color card_fg_color #04070a;
+@define-color accent_bg_color #0b7a6b;
+@define-color accent_color #0b7a6b;
+@define-color accent_fg_color #ffffff;

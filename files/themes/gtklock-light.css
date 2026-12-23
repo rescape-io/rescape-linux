@@ -126,3 +126,41 @@ entry.error {
   font-weight: 500;
   margin-top: 12px;
 }
+
+/* The field speaks for itself: hide the label and centre the action under it. */
+#input-label {
+  font-size: 0;
+  margin: 0;
+  color: transparent;
+}
+
+#input-field,
+entry {
+  border-radius: 999px;
+}
+
+#unlock-button {
+  min-width: 330px;
+  border-radius: 999px;
+}
+
+window {
+  font-family: "Plus Jakarta Sans", "Noto Sans", sans-serif;
+}
+
+#clock-label {
+  font-size: 76px;
+}
+
+/* gtklock clips soft shadows into a rectangle, so the field and button keep a ring only. */
+#input-field,
+entry,
+#unlock-button,
+#unlock-button:hover {
+  box-shadow: none;
+}
+
+#input-field:focus,
+entry:focus {
+  box-shadow: 0 0 0 3px rgba(63, 208, 186, 0.22);
+}

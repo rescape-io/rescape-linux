@@ -1,0 +1,15 @@
+/* Rescape tokens, dark (https://rescape.io/design). */
+@define-color ink #04070a;
+@define-color ink2 #060d0e;
+@define-color ink3 #0b1618;
+@define-color fg #f4f8f7;
+@define-color fg2 #c9d3d6;
+@define-color fg3 #9aa6ab;
+@define-color fg4 #6f7c80;
+@define-color aqua #3fd0ba;
+@define-color tint #0a1f1c;
+@define-color aqualine #2a6d63;
+@define-color hair rgba(255, 255, 255, 0.08);
+@define-color hair2 rgba(255, 255, 255, 0.14);
+@define-color alarm #ff8a80;
+@define-color shade rgba(0, 0, 0, 0.55);

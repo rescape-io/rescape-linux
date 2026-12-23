@@ -16,16 +16,27 @@ before anyone has signed in.
 
 ## Type
 
-Plus Jakarta Sans for the interface; JetBrains Mono for the clock, terminal and search field.
+Plus Jakarta Sans for reading; JetBrains Mono for the clock, terminal and the primary button.
 
 ## Shape and motion
 
-- Radius: 8 for controls, 10 for taskbar buttons, 16 for menus and cards. Windows drawn by Wayfire stay square.
+- Buttons and fields are pills; 16 for menus and cards, 14 for windows, 24 for the floating taskbar. Hairline borders.
+- Apps draw their own window frames, so the theme styles them. An app that cannot do that gets no frame.
 - Spacing: 4, 8, 12, 16, 24.
-- Easing: `cubic-bezier(0.22, 1, 0.36, 1)`. Window open and close about 180 ms, workspace slide about 250 ms.
+- Easing: `cubic-bezier(0.22, 1, 0.36, 1)`. Windows zoom in over 220 ms, minimise over 280 ms,
+  snap over 250 ms; workspaces slide over 260 ms. `Super+Tab` shows all windows, `Super+W` all workspaces.
 - Reduced motion turns every animation off.
 
 ## Layout
 
-A full-width taskbar at the bottom: start orb, pinned and running apps, then theme switch, tray, clock and a
-show-desktop sliver. The start menu has two columns.
+A floating glass taskbar at the bottom, 8 px from the edges: start orb, pinned and running apps, then theme switch, tray and clock. The start menu has two columns.
+
+## Where the look comes from
+
+| File | What it styles |
+|---|---|
+| `files/themes/common.css` | The GTK 3 theme, on top of Orchis |
+| `files/themes/panel.css` | Taskbar, Start menu, notifications. Installed as the user's `gtk.css`, the only way to override the theme's panel |
+| `files/themes/gtk4-*.css` | libadwaita colours, copied into each Flatpak app's own config folder |
+
+A Flatpak app installed after login gets the colours at the next login or theme switch.

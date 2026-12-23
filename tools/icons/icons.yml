@@ -24,6 +24,8 @@ folders:
 - glyph: publicshare
   names: [folder-publicshare, folder-public]
 apps:
+- glyph: browser
+  names: [org.mozilla.firefox, firefox, web-browser]
 - glyph: terminal
   names: [org.xfce.terminal, utilities-terminal, xfce4-terminal]
 - glyph: files
@@ -33,7 +35,7 @@ apps:
 - glyph: software
   names: [org.gnome.Software, system-software-install]
 - glyph: editor
-  names: [org.xfce.mousepad, accessories-text-editor]
+  names: [org.xfce.mousepad, accessories-text-editor, org.gnome.TextEditor]
 - glyph: monitor
   names: [org.xfce.taskmanager, utilities-system-monitor, btop]
 - glyph: screenshot
