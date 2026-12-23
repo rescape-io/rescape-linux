@@ -150,7 +150,11 @@
           <a href="/docs/decisions.html">Decisions</a> · <a href="/docs/design.html">Design</a> · <a href="https://git.lab.rescape.io/rescape/rescape-linux">Source code</a></p>
         <p>On an existing Arch Linux:</p>
         <div class="terminal"><div class="terminal-bar"><span>Terminal</span><button type="button" data-copy="commands" hidden>Copy</button></div>
-<pre><code id="commands">git clone https://git.lab.rescape.io/rescape/rescape-linux.git\ncd rescape-linux\nmakepkg -si\nsudo rescape-setup\nreboot</code></pre></div>
+<pre><code id="commands">git clone https://git.lab.rescape.io/rescape/rescape-linux.git
+cd rescape-linux
+makepkg -si
+sudo rescape-setup
+reboot</code></pre></div>
       </details>
       </div>
       <ol class="guide">
@@ -200,12 +204,15 @@
             <div class="terminal"><div class="terminal-bar"><span>Mac</span><button type="button" data-copy="cmd-check-mac" hidden>Copy</button></div>
 <pre><code id="cmd-check-mac">shasum -a 256 rescape-linux-0.2.0-x86_64.iso</code></pre></div>
             <div class="terminal"><div class="terminal-bar"><span>Windows PowerShell</span><button type="button" data-copy="cmd-check-win" hidden>Copy</button></div>
-<pre><code id="cmd-check-win">Get-FileHash .\\rescape-linux-0.2.0-x86_64.iso</code></pre></div>
+<pre><code id="cmd-check-win">Get-FileHash .\rescape-linux-0.2.0-x86_64.iso</code></pre></div>
             <p>Writing from a terminal erases the target you name. Check it twice.</p>
             <div class="terminal"><div class="terminal-bar"><span>Linux (replace sdX)</span><button type="button" data-copy="cmd-write-linux" hidden>Copy</button></div>
-<pre><code id="cmd-write-linux">lsblk -d -o NAME,SIZE,MODEL,TRAN\nsudo dd if=rescape-linux-0.2.0-x86_64.iso of=/dev/sdX bs=4M status=progress conv=fsync</code></pre></div>
+<pre><code id="cmd-write-linux">lsblk -d -o NAME,SIZE,MODEL,TRAN
+sudo dd if=rescape-linux-0.2.0-x86_64.iso of=/dev/sdX bs=4M status=progress conv=fsync</code></pre></div>
             <div class="terminal"><div class="terminal-bar"><span>Mac (replace N)</span><button type="button" data-copy="cmd-write-mac" hidden>Copy</button></div>
-<pre><code id="cmd-write-mac">diskutil list external physical\ndiskutil unmountDisk /dev/diskN\nsudo dd if=rescape-linux-0.2.0-x86_64.iso of=/dev/rdiskN bs=4m</code></pre></div>
+<pre><code id="cmd-write-mac">diskutil list external physical
+diskutil unmountDisk /dev/diskN
+sudo dd if=rescape-linux-0.2.0-x86_64.iso of=/dev/rdiskN bs=4m</code></pre></div>
             <p>On Windows you can also use <a href="https://rufus.ie">Rufus</a> and choose <em>DD Image mode</em> if asked.</p>
           </details>
         </li>
