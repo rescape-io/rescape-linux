@@ -1,5 +1,5 @@
 #!/bin/sh
-# Start a Rescape session: rescape-session [wayfire|labwc].
+# Start a Rescape session: rescape-session [wayfire|labwc], or the login screen: rescape-session greeter.
 compositor=${1:-wayfire}
 export XDG_CONFIG_DIRS="/usr/share/rescape-linux/xdg:${XDG_CONFIG_DIRS:-/etc/xdg}"
 export XDG_SESSION_TYPE=wayland
@@ -7,6 +7,18 @@ export XDG_SESSION_TYPE=wayland
 # pam_systemd gives logins an ambient capability (CAP_WAKE_ALARM) that children inherit. bwrap refuses to run with
 # it, so no icon or image would load. Every compositor start must drop it.
 nocaps="setpriv --inh-caps=-all --ambient-caps=-all"
+
+# Wayland compositors do not read the system keyboard layout, so pass it on.
+keyboard=/etc/X11/xorg.conf.d/00-keyboard.conf
+if [ -f "$keyboard" ]; then
+  for part in Layout Variant Model Options; do
+    value=$(sed -n "s/.*\"Xkb$part\" \"\(.*\)\".*/\1/p" "$keyboard")
+    name=XKB_DEFAULT_$(echo "$part" | tr '[:lower:]' '[:upper:]')
+    [ -z "$value" ] || export "$name=$value"
+  done
+fi
+
+[ "$compositor" != greeter ] || exec $nocaps cage -s -- regreet
 
 # The docklike taskbar reads only the user's own file, so seed it once with the default pinned apps.
 docklike="${XDG_CONFIG_HOME:-$HOME/.config}/xfce4/panel/docklike-2.rc"
