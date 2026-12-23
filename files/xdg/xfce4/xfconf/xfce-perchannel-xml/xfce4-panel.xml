@@ -52,7 +52,7 @@
       <property name="show-command-lockscreen" type="bool" value="true"/>
       <property name="command-lockscreen" type="string" value="rescape-lock"/>
       <!-- The defaults call xfce4-session-logout, which is not installed. -->
-      <property name="command-logout" type="string" value="pkill -x &quot;wayfire|labwc&quot;"/>
+      <property name="command-logout" type="string" value="sh -c 'pkill -u &quot;$(id -u)&quot; -x &quot;wayfire|labwc&quot;'"/>
       <property name="command-suspend" type="string" value="systemctl suspend"/>
       <property name="command-restart" type="string" value="systemctl reboot"/>
       <property name="command-shutdown" type="string" value="systemctl poweroff"/>
@@ -90,7 +90,7 @@
     </property>
     <property name="plugin-6" type="string" value="xfce4-clipman-plugin"/>
     <property name="plugin-7" type="string" value="pulseaudio">
-      <property name="enable-keyboard-shortcuts" type="bool" value="true"/>
+      <property name="enable-keyboard-shortcuts" type="bool" value="false"/>
       <property name="mixer-command" type="string" value="pavucontrol"/>
     </property>
     <!-- Battery, brightness and power profile -->

@@ -1,13 +1,34 @@
 #!/bin/sh
 # First login after installing: Firefox and Text Editor are still being downloaded, so their icons do nothing yet.
-say() { notify-send -a "Rescape" -i system-software-install "$@"; }
+marker=/var/lib/rescape-linux/apps-installed
+[ -f "$marker" ] && exit 0
 
-if [ "$(nmcli -g CONNECTIVITY general)" = full ]; then
-  say -t 15000 "Welcome to Rescape" "Firefox and Text Editor are downloading. You will be told when they are ready."
-else
-  say -t 0 "Welcome to Rescape" "Connect to the internet from the network icon in the taskbar. Firefox and Text Editor will then download."
-fi
-until [ -f /var/lib/rescape-linux/apps-installed ]; do sleep 5; done
+say() {
+  notify-send -a "Rescape" -i system-software-install \
+    -h "string:x-canonical-private-synchronous:rescape-welcome" "$@"
+}
+
+conn=$(nmcli -g CONNECTIVITY general 2>/dev/null || echo unknown)
+case $conn in
+  none | portal)
+    say -t 0 "Welcome to Rescape" "Connect to the internet from the network icon in the taskbar. Firefox and Text Editor will then download."
+    ;;
+  *)
+    say -t 15000 "Welcome to Rescape" "Firefox and Text Editor are downloading. You will be told when they are ready."
+    ;;
+esac
+
+# Wait up to 30 minutes (360 x 5s) and exit cleanly if firstboot is no longer enabled.
+i=0
+until [ -f "$marker" ]; do
+  i=$((i + 1))
+  if [ "$i" -ge 360 ]; then exit 0; fi
+  if ! systemctl is-enabled --quiet rescape-firstboot.service 2>/dev/null && [ ! -f "$marker" ]; then
+    exit 0
+  fi
+  sleep 5
+done
+
 # The apps' own colours follow the theme only once they exist.
-rescape-theme apply
+rescape-theme apply || true
 say -t 0 "Your apps are ready" "Firefox and Text Editor are in the taskbar."

@@ -1,6 +1,14 @@
 #!/bin/sh
 # Start a Rescape session: rescape-session [wayfire|labwc], or the login screen: rescape-session greeter.
 compositor=${1:-wayfire}
+case $compositor in
+  greeter | wayfire | labwc) ;;
+  *)
+    echo "usage: rescape-session [wayfire|labwc]" >&2
+    exit 2
+    ;;
+esac
+
 export XDG_CONFIG_DIRS="/usr/share/rescape-linux/xdg:${XDG_CONFIG_DIRS:-/etc/xdg}"
 export XDG_SESSION_TYPE=wayland
 export XCURSOR_THEME=capitaine-cursors
@@ -14,7 +22,7 @@ nocaps="setpriv --inh-caps=-all --ambient-caps=-all"
 keyboard=/etc/X11/xorg.conf.d/00-keyboard.conf
 if [ -f "$keyboard" ]; then
   for part in Layout Variant Model Options; do
-    value=$(sed -n "s/.*\"Xkb$part\" \"\(.*\)\".*/\1/p" "$keyboard")
+    value=$(sed -n "/^[[:space:]]*Option[[:space:]][[:space:]]*\"Xkb$part\"[[:space:]][[:space:]]*\"/{s/.*\"Xkb$part\"[[:space:]][[:space:]]*\"\([^\"]*\)\".*/\1/p;q;}" "$keyboard")
     name=XKB_DEFAULT_$(echo "$part" | tr '[:lower:]' '[:upper:]')
     [ -z "$value" ] || export "$name=$value"
   done
@@ -38,22 +46,21 @@ xdg-user-dirs-update
 case $compositor in
   wayfire)
     export XDG_CURRENT_DESKTOP=Wayfire
-    rescape-theme apply
+    rescape-theme apply || echo "rescape-theme apply failed; continuing with defaults" >&2
     config="${XDG_CONFIG_HOME:-$HOME/.config}/rescape-linux/wayfire.ini"
     # A user's own wayfire.ini wins; theme switching then leaves window titlebars alone.
     [ -f "${XDG_CONFIG_HOME:-$HOME/.config}/wayfire.ini" ] && config="${XDG_CONFIG_HOME:-$HOME/.config}/wayfire.ini"
+    [ -f "$config" ] || config=/usr/share/rescape-linux/wayfire.ini
     $nocaps wayfire -c "$config"
     ;;
   labwc)
     export XDG_CURRENT_DESKTOP=labwc:wlroots
-    rescape-theme apply
+    rescape-theme apply || echo "rescape-theme apply failed; continuing with defaults" >&2
     $nocaps labwc
-    ;;
-  *)
-    echo "usage: rescape-session [wayfire|labwc]" >&2
-    exit 2
     ;;
 esac
 status=$?
-systemctl --user stop rescape-session.target xfconfd.service
+# Stop graphical-session.target so every unit with PartOf=graphical-session.target shuts down cleanly on logout.
+systemctl --user stop graphical-session.target xfconfd.service 2>/dev/null || true
+systemctl --user unset-environment WAYLAND_DISPLAY DISPLAY XDG_CURRENT_DESKTOP 2>/dev/null || true
 exit $status

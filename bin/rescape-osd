@@ -13,7 +13,7 @@ notify_osd() {
 
 volume_notify() {
   local info pct icon
-  info=$(wpctl get-volume @DEFAULT_AUDIO_SINK@)
+  info=$(wpctl get-volume @DEFAULT_AUDIO_SINK@ 2>/dev/null) || return 0
   if [[ $info == *"[MUTED]"* ]]; then
     notify-send -a "Rescape" -u low -t 1500 \
       -i audio-volume-muted-symbolic \
@@ -22,7 +22,7 @@ volume_notify() {
       "Volume" "Muted"
     return
   fi
-  pct=$(awk '{ printf "%d", $2 * 100 + 0.5 }' <<<"$info")
+  pct=$(LC_ALL=C awk '{ printf "%d", $2 * 100 + 0.5 }' <<<"$info")
   if (( pct == 0 )); then
     icon=audio-volume-muted-symbolic
   elif (( pct < 34 )); then
@@ -37,44 +37,57 @@ volume_notify() {
 
 light_notify() {
   local pct
-  pct=$(brightnessctl -m | awk -F, '{ gsub("%", "", $4); print $4 }')
+  pct=$(brightnessctl -c backlight -m 2>/dev/null | LC_ALL=C awk -F, '{ gsub("%", "", $4); print $4 }') || return 0
+  [[ $pct =~ ^[0-9]+$ ]] || return 0
   notify_osd rescape-brightness display-brightness-symbolic "Brightness" "$pct"
 }
 
 take_shot() {
-  local mode=$1 dir out geom
-  dir="${XDG_PICTURES_DIR:-$HOME/Pictures}/Screenshots"
+  local mode=$1 base dir stem out n=1 geom
+  base=$(xdg-user-dir PICTURES 2>/dev/null || echo "$HOME/Pictures")
+  dir="$base/Screenshots"
   mkdir -p "$dir"
-  out="$dir/screenshot-$(date +%F-%H%M%S).png"
+  stem="$dir/screenshot-$(date +%F-%H%M%S)"
+  out="${stem}.png"
+  while [[ -e $out ]]; do
+    out="${stem}-${n}.png"
+    n=$((n + 1))
+  done
   if [[ $mode == area ]]; then
     geom=$(slurp) || exit 0
     [[ -n $geom ]] || exit 0
-    grim -g "$geom" "$out"
+    if ! grim -g "$geom" "$out"; then
+      notify-send -a "Rescape" -u critical "Screenshot failed" "Could not capture the selected area."
+      exit 1
+    fi
   else
-    grim "$out"
+    if ! grim "$out"; then
+      notify-send -a "Rescape" -u critical "Screenshot failed" "Could not capture the screen."
+      exit 1
+    fi
   fi
   notify-send -a "Rescape" -t 3000 -i "$out" "Screenshot saved" "${out#"$HOME"/}"
 }
 
 case ${1:-} in
   volume-up)
-    wpctl set-volume -l 1 @DEFAULT_AUDIO_SINK@ 5%+
+    wpctl set-volume -l 1 @DEFAULT_AUDIO_SINK@ 5%+ || exit 0
     volume_notify
     ;;
   volume-down)
-    wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-
+    wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%- || exit 0
     volume_notify
     ;;
   mute)
-    wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle
+    wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle || exit 0
     volume_notify
     ;;
   light-up)
-    brightnessctl set 5%+ >/dev/null
+    brightnessctl -c backlight set 5%+ >/dev/null 2>&1 || exit 0
     light_notify
     ;;
   light-down)
-    brightnessctl -n set 5%- >/dev/null
+    brightnessctl -c backlight -n set 5%- >/dev/null 2>&1 || exit 0
     light_notify
     ;;
   shot)

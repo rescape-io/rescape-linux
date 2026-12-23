@@ -1,5 +1,6 @@
 <?xml version="1.0"?>
 <labwc_config>
+  <desktops number="4" />
   <keyboard>
     <default />
     <keybind key="W-Space"><action name="Execute" command="xfce4-popup-whiskermenu" /></keybind>
@@ -9,6 +10,9 @@
     <keybind key="W-t"><action name="Execute" command="rescape-theme toggle" /></keybind>
     <keybind key="W-b"><action name="Execute" command="flatpak run org.mozilla.firefox" /></keybind>
     <keybind key="Print"><action name="Execute" command="rescape-osd shot" /></keybind>
+    <keybind key="W-S-s"><action name="Execute" command="rescape-osd shot-area" /></keybind>
+    <keybind key="C-W-Left"><action name="GoToDesktop" to="left" wrap="yes" /></keybind>
+    <keybind key="C-W-Right"><action name="GoToDesktop" to="right" wrap="yes" /></keybind>
     <keybind key="XF86MonBrightnessUp"><action name="Execute" command="rescape-osd light-up" /></keybind>
     <keybind key="XF86MonBrightnessDown"><action name="Execute" command="rescape-osd light-down" /></keybind>
     <keybind key="XF86AudioRaiseVolume"><action name="Execute" command="rescape-osd volume-up" /></keybind>
