@@ -8,7 +8,7 @@ macOS and Windows are on the [front page](https://linux.rescape.io/#install).
 
 UEFI, **Secure Boot off**. Write the image to a USB stick, boot it, try the desktop, then click
 **Install** (the first icon on the taskbar). The disk you pick is erased unless you partition by hand. The installed
-system uses btrfs with snapshots. Firefox and Text Editor download on first boot, so that needs internet.
+system uses btrfs with snapshots. Firefox is on the image and works without a network; Text Editor downloads on first boot.
 The disk is **not encrypted**: anyone who has the laptop can read it.
 
 Connect to the network before installing, from the taskbar. The Wi-Fi connection is kept in the installed system, and
@@ -39,7 +39,7 @@ sudo rescape-setup
 reboot
 ```
 
-`rescape-setup` adds `linux-lts` (x86_64) and snapshot tools, adds Flathub with Firefox and Text Editor, and replaces
+`rescape-setup` adds `linux-lts` (x86_64) and snapshot tools, adds Flathub with Firefox (unless Arch's is installed) and Text Editor, and replaces
 the greetd configuration (the old files are kept as `*.before-rescape`). If `systemd-networkd` manages the network it
 stays in charge; otherwise NetworkManager is enabled. To boot `linux-lts`, check the GRUB menu's default.
 

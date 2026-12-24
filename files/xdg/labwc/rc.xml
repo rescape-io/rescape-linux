@@ -8,7 +8,7 @@
     <keybind key="W-e"><action name="Execute" command="thunar" /></keybind>
     <keybind key="W-l"><action name="Execute" command="rescape-lock" /></keybind>
     <keybind key="W-t"><action name="Execute" command="rescape-theme toggle" /></keybind>
-    <keybind key="W-b"><action name="Execute" command="flatpak run org.mozilla.firefox" /></keybind>
+    <keybind key="W-b"><action name="Execute" command="sh -c 'command -v firefox &gt;/dev/null &amp;&amp; exec firefox; exec flatpak run org.mozilla.firefox'" /></keybind>
     <keybind key="Print"><action name="Execute" command="rescape-osd shot" /></keybind>
     <keybind key="W-S-s"><action name="Execute" command="rescape-osd shot-area" /></keybind>
     <keybind key="C-W-Left"><action name="GoToDesktop" to="left" wrap="yes" /></keybind>

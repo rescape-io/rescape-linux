@@ -61,6 +61,7 @@
       <property name="launcher-icon-size" type="int" value="3"/>
       <property name="hover-switch-category" type="bool" value="true"/>
       <property name="favorites" type="array">
+        <value type="string" value="firefox.desktop"/>
         <value type="string" value="org.mozilla.firefox.desktop"/>
         <value type="string" value="thunar.desktop"/>
         <value type="string" value="xfce4-terminal.desktop"/>

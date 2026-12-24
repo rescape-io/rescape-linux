@@ -22,6 +22,8 @@ grub-btrfs
 inotify-tools
 sudo
 nano
+# The browser, so that there is one before and without a network. Other apps come from Flatpak.
+firefox
 noto-fonts
 noto-fonts-emoji
 rescape-linux
