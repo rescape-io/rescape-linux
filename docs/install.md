@@ -9,7 +9,14 @@ macOS and Windows are on the [front page](https://linux.rescape.io/#install).
 UEFI, **Secure Boot off**. Write the image to a USB stick, boot it, try the desktop, then click
 **Install** (the first icon on the taskbar). The disk you pick is erased unless you partition by hand. The installed
 system uses btrfs with snapshots. Firefox and Text Editor download on first boot, so that needs internet.
-The disk is **not encrypted**: anyone who has the laptop can read it.
+Tick **Encrypt system** on the disk page to protect your files if the laptop is lost. You then type that password
+at every start, before the login screen:
+
+- The boot prompt uses a **US keyboard layout**, so choose a password you can type on it.
+- Unlocking takes a few seconds.
+- A forgotten disk password **cannot be recovered**.
+
+Without it, anyone who has the laptop can read the disk. An installed system cannot be encrypted later.
 
 Connect to the network before installing, from the taskbar. The Wi-Fi connection is kept in the installed system, and
 an NVIDIA driver can be downloaded.
