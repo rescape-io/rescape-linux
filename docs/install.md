@@ -20,7 +20,8 @@ at every start, before the login screen:
 Without it, anyone who has the laptop can read the disk. An installed system cannot be encrypted later.
 
 Connect to the network before installing, from the taskbar. The Wi-Fi connection is kept in the installed system, and
-an NVIDIA driver can be downloaded.
+an NVIDIA driver can be downloaded. If you connect while the installer is open, its first page notices within a few
+seconds.
 
 Read [testing.md](testing.md) first: this is not proven on real hardware.
 
