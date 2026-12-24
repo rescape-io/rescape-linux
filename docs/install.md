@@ -104,7 +104,7 @@ else too.
 
 ## When an update breaks something
 
-- Only the desktop: pick **Rescape (Labwc fallback)** at the login screen.
+- Only the desktop: at the login screen, click **Cancel** and pick **Rescape (Labwc fallback)**.
 - More than that: choose a snapshot under *Arch Linux snapshots* in the GRUB menu, then `sudo snapper list` and
   `sudo snapper undochange <number>..0` to revert the files. Both have been tried in a test VM, not on real hardware.
 - If `pacman` then says it cannot lock the database, the undo brought back the lock of the update it reverted. With no
