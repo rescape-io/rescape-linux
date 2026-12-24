@@ -107,6 +107,8 @@ else too.
 - Only the desktop: pick **Rescape (Labwc fallback)** at the login screen.
 - More than that: choose a snapshot under *Arch Linux snapshots* in the GRUB menu, then `sudo snapper list` and
   `sudo snapper undochange <number>..0` to revert the files. Both have been tried in a test VM, not on real hardware.
+- If `pacman` then says it cannot lock the database, the undo brought back the lock of the update it reverted. With no
+  `pacman` running, remove it: `sudo rm /var/lib/pacman/db.lck`.
 
 ## Your own settings
 
