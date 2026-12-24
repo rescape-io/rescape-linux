@@ -81,7 +81,7 @@ presentation. The rest is in Settings, Power Manager. Leave its lid and button a
 
 ## Wallpaper
 
-Right-click the desktop and choose **Desktop Settings**, or open Settings, then Desktop. Our wallpapers switch between
+Open **Settings** from the taskbar, then **Desktop**. Our wallpapers switch between
 their light and dark versions with the theme; a picture of your own stays as it is, and the lock screen then shows the
 default.
 
