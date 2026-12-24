@@ -263,5 +263,5 @@ details .terminal { margin-top: 10px; }
   .art img { width: 44px; height: 44px; }
 }
 @media (max-width: 360px) {
-  .masthead nav a + a { display: none; }
+  .masthead nav a:last-child { display: none; }
 }
