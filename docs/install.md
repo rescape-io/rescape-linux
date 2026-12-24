@@ -4,7 +4,7 @@
 
 Download the `.iso` from the [newest release](https://github.com/rescape-io/rescape-linux/releases) and check it
 against `SHA256SUMS`. Steps for making the USB stick on Linux,
-macOS and Windows are on the [front page](https://linux.lab.rescape.io/#install).
+macOS and Windows are on the [front page](https://linux.rescape.io/#install).
 
 UEFI, **Secure Boot off**. Write the image to a USB stick, boot it, try the desktop, then click
 **Install** (the first icon on the taskbar). The disk you pick is erased unless you partition by hand. The installed
