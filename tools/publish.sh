@@ -13,7 +13,10 @@ version=$(sed -n 's/^pkgver=//p' PKGBUILD)-$(sed -n 's/^pkgrel=//p' PKGBUILD)
 package=rescape-linux-$version-any.pkg.tar.zst
 [[ -f $dir/$package && -f $dir/rescape.db ]] || die "$dir needs $package and rescape.db: run tools/build-repo.sh on Arch"
 tar -tf "$dir/rescape.db" | grep -qx "rescape-linux-$version/desc" || die "rescape.db does not list $version"
-hash=$(shasum -a 256 "$dir/$package" | cut -d' ' -f1)
+# sha256sum is in coreutils; an older Mac only has shasum.
+sha256=(sha256sum)
+command -v sha256sum >/dev/null || sha256=(shasum -a 256)
+hash=$("${sha256[@]}" "$dir/$package" | cut -d' ' -f1)
 tar -xOf "$dir/rescape.db" "rescape-linux-$version/desc" | grep -qx "$hash" || die "rescape.db lists a different $package"
 gpg --list-secret-keys "$key" >/dev/null 2>&1 || die "the signing key $key is not on this computer"
 
