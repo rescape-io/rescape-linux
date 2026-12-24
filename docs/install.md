@@ -23,7 +23,7 @@ Connect to the network before installing, from the taskbar. The Wi-Fi connection
 an NVIDIA driver can be downloaded. If you connect while the installer is open, its first page notices within a few
 seconds.
 
-Read [testing.md](testing.md) first: this is not proven on real hardware.
+Read [testing.md](testing.md) first: little of this has been checked on real hardware.
 
 ### Build the image
 
@@ -38,8 +38,8 @@ The result is in `out/`. It builds Calamares from a pinned release (`iso/calamar
 
 ## On an existing Arch Linux
 
-On an Arch Linux machine with UEFI. Snapshots need a btrfs root and GRUB. Read [testing.md](testing.md) first: this
-is not proven on real hardware.
+On an Arch Linux machine with UEFI. Snapshots need a btrfs root and GRUB. Read [testing.md](testing.md) first: little
+of this has been checked on real hardware.
 
 ```bash
 git clone https://github.com/rescape-io/rescape-linux.git && cd rescape-linux

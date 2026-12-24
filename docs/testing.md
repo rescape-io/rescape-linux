@@ -15,7 +15,8 @@ The VM is temporary. It is not in the backup job's guest list and can be deleted
 
 ## What it cannot show
 
-These stay **unverified** until Rescape runs on real hardware:
+Version 0.3.0 ran on a real laptop and worked (reported by the maintainer, 2026-12-24), without saying which of these
+were tried. They stay **unverified** on real hardware:
 
 - Lock screen through suspend and resume, and monitor unplug and replug.
 - Intel or AMD graphics behaviour, and how smooth blur and animations are.
@@ -168,7 +169,8 @@ failed unit. The next run finishes the job.
 | Updates | The package repository is added to `pacman.conf` and our key is trusted |
 | Login screen | Rescape preselected on four boots. An earlier build picked the Labwc fallback: ReGreet's order is random |
 | Signed updates | Rehearsed in containers with a throwaway key. **Not yet tried from GitHub** |
-| Not tried | Manual partitioning, install next to another system, Wi-Fi, real hardware |
+| Not tried | Manual partitioning, install next to another system, Wi-Fi |
+| Real hardware | Run on a real laptop by the maintainer, who reports it worked |
 
 ## Wallpaper chooser trial, 2026-12-24
 
