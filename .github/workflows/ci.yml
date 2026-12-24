@@ -3,22 +3,26 @@ on:
   pull_request:
   push:
     branches: [main]
+permissions:
+  contents: read
 jobs:
   shellcheck:
-    runs-on: ci
+    runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - run: shellcheck bin/* iso/build.sh site/build.sh tools/*.sh iso/profile/airootfs/usr/share/rescape-live/finish.sh iso/profile/airootfs/usr/local/bin/*
       - run: shellcheck -s bash -e SC2034,SC2154,SC2164 PKGBUILD rescape-linux.install iso/calamares/PKGBUILD iso/profile/profiledef.sh
   consistency:
-    runs-on: ci
+    runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Same version everywhere
         run: tools/check-versions.sh
       - name: Committed icons match tools/icons
-        # The runner's Ansible environment has jinja2 and pyyaml. A few icons are drawn by hand and stay as they are.
+        # A few icons are drawn by hand and stay as they are.
         run: |
-          /opt/homelab-venv/bin/python tools/render-icons.py
+          python3 -m venv "$RUNNER_TEMP/venv"
+          "$RUNNER_TEMP/venv/bin/pip" install --quiet --require-hashes --only-binary :all: -r tools/requirements-ci.txt
+          "$RUNNER_TEMP/venv/bin/python" tools/render-icons.py
           git add -A files/icons
           git diff --cached --exit-code --stat -- files/icons
