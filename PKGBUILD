@@ -1,7 +1,7 @@
 # shellcheck shell=bash
 # Built from this checkout: run `makepkg -si` in the repository root.
 pkgname=rescape-linux
-pkgver=0.3.0
+pkgver=0.4.0
 pkgrel=1
 pkgdesc="Rescape Linux: an Xfce desktop on Wayfire"
 arch=(any)
