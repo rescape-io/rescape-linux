@@ -185,3 +185,25 @@ Arch's `xfdesktop` 4.20.3 on VM 200 (package 0.3.0, Wayfire 0.11.0), with `swayb
 | First start without our settings | Shows Xfce's picture and desktop icons, so defaults must be shipped |
 | Memory | About 50 MB |
 | Choosing a picture by clicking, right-click menu, two monitors, Labwc | **Not tried** |
+
+## Release 0.4.0, 2026-12-24 (pull request 11)
+
+`iso/build.sh` on VM 200 from the release branch with the wallpaper chooser (pull request 13) merged in, installed on
+VM 201 (UEFI, 32 GB, virtio graphics without 3D, "Erase disk"). The image is 1,725,298,688 bytes; 0.3.0 was
+1,884,022,784.
+
+The encrypted install used a first build. The unencrypted one used a second build with the taskbar icon and boot menu
+fixes.
+
+| Check | Result |
+|---|---|
+| Live session | Boots to the desktop without a network; the installer is first on the taskbar |
+| Installer and the network | The "not connected" warning cleared within 30 seconds of connecting, with the installer open |
+| Encrypted install | One passphrase at boot, then the login screen with its password box |
+| Encrypted: update and undo | The update takes snapshots; `snapper undochange` brings back a removed program |
+| Encrypted: snapshot boot | Starts from the boot menu and reaches the login screen |
+| Unencrypted install | Login, update and undo work; no failed units; the boot menu says "Rescape Linux" |
+| Light and dark switch | An open terminal stays open |
+| Hung taskbar | `xfce4-panel` ignored the stop on 2 of about 5 switches, for 90 seconds each. The unit now stops waiting after 3. With that limit set by hand, 7 switches did not hang, so it was not seen to act |
+| Screenshots | Taken on the first build, with the taskbar settings of the release applied by hand |
+| Not tried | An image built from the final commit, the volume message (the VM has no sound device), manual partitioning, install next to another system, an offline install, Wi-Fi, Steam, real hardware |
