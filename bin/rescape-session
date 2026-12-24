@@ -29,12 +29,16 @@ if [ -f "$keyboard" ]; then
 fi
 
 # ReGreet preselects a session at random for someone who never logged in, and could pick the fallback. Before the
-# first login, note Rescape as everyone's last one. ReGreet keeps the file from then on.
+# first login, note Rescape as everyone's last one. It also shows the password box only for a user it saw last, so
+# name the only user there is. ReGreet keeps the file from then on.
 state=/var/lib/regreet/state.toml
 if [ "$compositor" = greeter ] && [ ! -e "$state" ] && [ -w "${state%/*}" ]; then
+  users=$(getent passwd | awk -F: '$3 >= 1000 && $3 < 60000 { print $1 }')
   {
+    # Keys outside a table must come first.
+    [ "$(echo "$users" | grep -c .)" -ne 1 ] || echo "last_user = \"$users\""
     echo '[user_to_last_sess]'
-    getent passwd | awk -F: '$3 >= 1000 && $3 < 60000 { printf "\"%s\" = \"Rescape\"\n", $1 }'
+    echo "$users" | sed '/./!d; s/.*/"&" = "Rescape"/'
   } >"$state"
 fi
 
