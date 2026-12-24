@@ -39,7 +39,7 @@ The decisions behind this are in [docs/decisions.md](docs/decisions.md); the loo
 - `tools/`: renders the icon themes (`python3 tools/render-icons.py`); the output is committed.
   `tools/check-versions.sh` and `tools/check-packages.sh` are what CI runs: one version everywhere, and Arch still has
   every package we need (weekly).
-- `docs/`: install, testing, decisions and design. Also published on the website.
+- `docs/`: install, testing, releases, decisions and design. Also published on the website.
 - `site/`: the landing page. `site/build.sh <folder>` builds it with the docs (needs `pandoc`).
 
 ## Origin

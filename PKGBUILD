@@ -23,7 +23,7 @@ package() {
   local share="$pkgdir/usr/share" f t
   install -Dm755 -t "$pkgdir/usr/bin" bin/*
   install -d "$share"/{rescape-linux,themes,icons,backgrounds/rescape,fonts/rescape,applications,wayland-sessions}
-  cp -R files/xdg files/brand files/greetd "$share/rescape-linux/"
+  cp -R files/xdg files/brand files/greetd files/pacman "$share/rescape-linux/"
   install -m644 files/wayfire/wayfire.ini files/themes/gtklock-*.css files/themes/gtk4-*.css "$share/rescape-linux/"
   for t in Dark Light; do
     f="$share/themes/Rescape-$t/gtk-3.0/gtk.css"
@@ -40,6 +40,7 @@ package() {
   install -m644 -t "$share/backgrounds/rescape" files/wallpapers/*.jpg
   install -m644 -t "$share/fonts/rescape" files/fonts/*.ttf
   install -Dm644 files/fonts/OFL.txt "$share/licenses/rescape-linux/PlusJakartaSans-OFL.txt"
+  install -Dm644 -t "$share/pacman/keyrings" files/keyring/*
   install -m644 -t "$share/applications" files/session/rescape-theme-toggle.desktop
   install -m644 -t "$share/wayland-sessions" files/session/rescape.desktop files/session/rescape_labwc.desktop
   install -Dm644 -t "$share/rescape-linux/data/applications" files/hidden/*

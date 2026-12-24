@@ -72,8 +72,19 @@ presentation. The rest is in Settings, Power Manager. Leave its lid and button a
 
 ## Update
 
-`sudo pacman -Syu` for the system, `flatpak update` for apps, and for Rescape either `git pull && makepkg -si` in a
-clone, or `sudo pacman -U <file>` with the package from a release.
+`sudo pacman -Syu` for the system and Rescape Linux, and `flatpak update` for apps.
+
+New versions of Rescape Linux come from our own signed package repository on GitHub, which `rescape-setup` adds. It holds
+only this package. If GitHub cannot be reached, `pacman -Syu` stops before changing anything; try again later. To stop
+using it, so that the system updates without Rescape Linux:
+
+```bash
+sudo rescape-setup --no-updates
+```
+
+`sudo rescape-setup --updates` turns it on again. Version 0.2.0 and older do not have it: install a newer package by hand
+once with `sudo pacman -U <file>`, then run `sudo rescape-setup`. Download only the package for this, not the `.sig` file
+beside it: `pacman` refuses the pair until it knows our key.
 
 If the Rescape Linux package then asks for it, run `sudo rescape-setup` again. It does not bring back Firefox or Text
 Editor if you removed them, but it does replace the login screen's files in `/etc/greetd`, so copy any edits of your own

@@ -3,6 +3,10 @@ post_install() {
 }
 
 post_upgrade() {
+  # A new signing key must be trusted before the next update is signed with it.
+  if grep -qs '^Include = /usr/share/rescape-linux/pacman/' /etc/pacman.conf; then
+    pacman-key --populate rescape >/dev/null 2>&1 || echo "Could not refresh the Rescape Linux signing key."
+  fi
   # Only where rescape-setup has run, and only if it or the files it copies have changed since.
   grep -qs 'rescape-session' /etc/greetd/config.toml || return 0
   sha256sum --check --status /var/lib/rescape-linux/setup.sha256 2>/dev/null && return 0
@@ -10,6 +14,8 @@ post_upgrade() {
 }
 
 pre_remove() {
+  # pacman stops working if a file it includes is gone.
+  sed -i '\|^Include = /usr/share/rescape-linux/pacman/|d' /etc/pacman.conf
   systemctl disable rescape-firstboot.service 2>/dev/null || true
   for name in wayfire labwc; do
     f="/usr/local/share/wayland-sessions/$name.desktop"
