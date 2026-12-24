@@ -9,20 +9,18 @@ esac
 # Scope check to the current user so another user's lock on a different VT never blocks locking this session.
 pgrep -u "$(id -u)" -x gtklock >/dev/null && exit 0
 
-wall=$(cat "$state_dir/wallpaper" 2>/dev/null || echo aurora)
 base="/usr/share/rescape-linux/gtklock-$theme.css"
 style=$base
 
-case $wall in
-  horizon | prism | classic)
-    lock_img="/usr/share/backgrounds/rescape/$wall-$theme-lock.jpg"
-    if [ -f "$lock_img" ]; then
-      cache_dir=${XDG_CACHE_HOME:-$HOME/.cache}/rescape-linux
-      mkdir -p "$cache_dir"
-      style="$cache_dir/gtklock.css"
-      printf '@import url("file://%s");\nwindow { background-image: url("file://%s"); }\n' "$base" "$lock_img" >"$style"
-    fi
-    ;;
-esac
+# One of our pictures on the desktop has a blurred twin. With the user's own, the lock screen shows the default.
+picture=$(xfconf-query -c xfce4-desktop -lv 2>/dev/null |
+  sed -n 's|^/backdrop/.*/last-image  *\(/usr/share/backgrounds/rescape/.*\)\.jpg$|\1|p' | head -n 1)
+lock_img="/usr/share/rescape-linux/lock/${picture##*/}-lock.jpg"
+if [ -n "$picture" ] && [ -f "$lock_img" ]; then
+  cache_dir=${XDG_CACHE_HOME:-$HOME/.cache}/rescape-linux
+  mkdir -p "$cache_dir"
+  style="$cache_dir/gtklock.css"
+  printf '@import url("file://%s");\nwindow { background-image: url("file://%s"); }\n' "$base" "$lock_img" >"$style"
+fi
 
 exec gtklock -d -s "$style"

@@ -3,6 +3,11 @@ post_install() {
 }
 
 post_upgrade() {
+  # The blurred pictures moved; the login screen's settings are a copy in /etc.
+  if [ -f /etc/greetd/regreet.toml ]; then
+    sed -i 's|/usr/share/backgrounds/rescape/\(wallpaper-[a-z]*-lock\.jpg\)|/usr/share/rescape-linux/lock/\1|' \
+      /etc/greetd/regreet.toml
+  fi
   # A new signing key must be trusted before the next update is signed with it.
   if grep -qs '^Include = /usr/share/rescape-linux/pacman/' /etc/pacman.conf; then
     pacman-key --populate rescape >/dev/null 2>&1 || echo "Could not refresh the Rescape Linux signing key."

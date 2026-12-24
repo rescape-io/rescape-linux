@@ -8,7 +8,7 @@ arch=(any)
 license=('custom')
 depends=(wayfire labwc xfce4-panel xfce4-docklike-plugin xfce4-whiskermenu-plugin xfce4-clipman-plugin
   xfce4-pulseaudio-plugin pavucontrol xfce4-notifyd xfce4-settings xfce4-terminal thunar
-  greetd greetd-regreet cage gtklock swayidle swaybg kanshi grim slurp brightnessctl
+  greetd greetd-regreet cage gtklock swayidle xfdesktop kanshi grim slurp brightnessctl
   networkmanager network-manager-applet polkit-gnome pipewire pipewire-pulse wireplumber rtkit
   libnotify xfce4-power-manager power-profiles-daemon upower bluez blueman
   gnome-keyring gvfs thunar-volman tumbler xdg-user-dirs xorg-xwayland
@@ -37,7 +37,13 @@ package() {
     } >"$share/rescape-linux/gtk3-${t,,}.css"
   done
   cp -R files/icons/Rescape-Dark files/icons/Rescape-Light "$share/icons/"
-  install -m644 -t "$share/backgrounds/rescape" files/wallpapers/*.jpg
+  # The blurred lock screen pictures are kept apart, so that they are not offered as wallpapers.
+  for f in files/wallpapers/*.jpg; do
+    case $f in
+      *-lock.jpg) install -Dm644 -t "$share/rescape-linux/lock" "$f" ;;
+      *) install -m644 -t "$share/backgrounds/rescape" "$f" ;;
+    esac
+  done
   install -m644 -t "$share/fonts/rescape" files/fonts/*.ttf
   install -Dm644 files/fonts/OFL.txt "$share/licenses/rescape-linux/PlusJakartaSans-OFL.txt"
   install -Dm644 -t "$share/pacman/keyrings" files/keyring/*

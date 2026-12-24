@@ -2,7 +2,7 @@
 skip_selection = true
 
 [background]
-path = "/usr/share/backgrounds/rescape/wallpaper-dark-lock.jpg"
+path = "/usr/share/rescape-linux/lock/wallpaper-dark-lock.jpg"
 fit = "Cover"
 
 [GTK]
