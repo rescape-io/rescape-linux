@@ -1,5 +1,5 @@
 -- Links written for the repository, made to work on the published pages.
-local repo = "https://git.lab.rescape.io/rescape/rescape-linux/src/branch/main/"
+local repo = "https://github.com/rescape-io/rescape-linux/blob/main/"
 function Link(link)
   local target = link.target
   if target:match("^%a+:") or target:match("^#") then return nil end

@@ -18,6 +18,7 @@ Taken 2026-12-23.
 | Power off at 2% battery, no hibernation | Hibernation needs a resume setup that snapshots and a swap file make fragile | Sleep still uses battery; a laptop left asleep for days shuts down |
 | NVIDIA's open driver, downloaded during installation | It is about 340 MB and only some computers need it. Only GTX 16, RTX 20 and later: Arch has no driver for older ones | Needs a network during installation, or `sudo rescape-setup --drivers` later |
 | The website (`site/` and `docs/`) lives here; `rescape-lab` publishes a tag of it | The page changes in the same pull request as the feature | A change reaches the site only after a new tag |
+| The code, pull requests, CI and releases are on public GitHub, on GitHub's own runners | Anyone can read, download and report. A runner on our network would run a stranger's pull request there | Depends on GitHub |
 | Raspberry Pi later | PCs first | Pi 5 and 4 need their own image and testing |
 | Apple Silicon through Asahi Alarm, tried on one M1 Air | Same `PKGBUILD`; Fedora Asahi Remix would need a second packaging | A volunteer project with its own kernel and repository; no Mac installer image |
 
