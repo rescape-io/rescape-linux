@@ -18,6 +18,6 @@ Guidance for AI agents working on or reviewing this repository. Read [docs/decis
 - No secrets, tokens or keys in the repository or the installer image.
 - Unpinned downloads are not allowed.
 - The repository is public and lives on GitHub. Never run its workflows on a self-hosted runner.
-- A change to what users see or do updates `site/index.html` and `docs/` in the same pull request. Do not edit the
-  published copy in `rescape-lab`.
+- A change to what users see or do updates `site/index.html` and `docs/` in the same pull request. GitHub Pages publishes
+  the site when a version is released.
 - Commits: imperative subject, a body that says why, one concern per change.
