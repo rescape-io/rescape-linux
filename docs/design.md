@@ -30,6 +30,14 @@ Plus Jakarta Sans for reading; JetBrains Mono for the clock, terminal and the pr
 
 A floating glass taskbar at the bottom, 8 px from the edges: start orb, pinned apps (with Settings) and running apps, then theme switch, tray and clock. The start menu has two columns.
 
+## Icons
+
+`tools/icons/icons.yml` names every icon; `python3 tools/render-icons.py` writes them into `files/icons`. Apps, menu
+categories, power buttons, settings windows and drives are bright tiles with a dark symbol (deep tiles with a white
+symbol in light mode). File types are pages. Tray icons are flat shapes in the panel's text colour, drawn with fills
+only so that GTK can recolour them. Anything not listed comes from Papirus, including the connecting and VPN states of
+the network icon.
+
 ## Wallpapers, cursor and feedback
 
 - **Default wallpaper:** **Aurora** (`files/wallpapers/wallpaper-{dark,light}.jpg`, 3440×1440) with blurred lock-screen variants (`wallpaper-{dark,light}-lock.jpg`, `gblur=sigma=28`).

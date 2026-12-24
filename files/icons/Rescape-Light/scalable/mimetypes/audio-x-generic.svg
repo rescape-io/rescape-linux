@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <style>
+    .d { fill: #08594e; }
+    .a { fill: #9a5800; }
+    .ds { fill: none; stroke: #08594e; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+    .as { fill: none; stroke: #9a5800; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+  </style>
+  <path d="M16 4h22l16 16v36a4 4 0 0 1-4 4H16a4 4 0 0 1-4-4V8a4 4 0 0 1 4-4z" fill="#ffffff" stroke="#0e9482" stroke-width="1.5"/>
+  <path d="M38 4l16 16H42a4 4 0 0 1-4-4z" fill="#0e9482"/>
+  <path class="ds" d="M29 45V29l12-3v16"/>
+  <circle class="d" cx="25" cy="45" r="4"/>
+  <circle class="d" cx="37" cy="42" r="4"/>
+</svg>

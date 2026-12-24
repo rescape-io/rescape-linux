@@ -20,7 +20,12 @@ def main():
         loader=jinja2.FileSystemLoader(TOOLS / "icons"), trim_blocks=True, keep_trailing_newline=True
     )
     for theme, palette in config["palette"].items():
-        for kind, template, subdir in (("folders", "folder", "places"), ("apps", "app", "apps")):
+        for kind, template, subdir in (
+            ("folders", "folder", "places"),
+            ("apps", "app", "apps"),
+            ("files", "file", "mimetypes"),
+            ("status", "status", "status"),
+        ):
             out = ICONS / f"Rescape-{theme}" / "scalable" / subdir
             out.mkdir(parents=True, exist_ok=True)
             for entry in config[kind]:
