@@ -90,6 +90,11 @@ If the Rescape Linux package then asks for it, run `sudo rescape-setup` again. I
 Editor if you removed them, but it does replace the login screen's files in `/etc/greetd`, so copy any edits of your own
 first.
 
+## Light and dark
+
+Switch with the button in the taskbar or `Super+T`. Your open apps stay open; one already running may keep its old
+colours until you open it again.
+
 ## Disk space and health
 
 This runs by itself:
