@@ -40,8 +40,12 @@ the network icon.
 
 ## Wallpapers, cursor and feedback
 
-- **Default wallpaper:** **Aurora** (`files/wallpapers/wallpaper-{dark,light}.jpg`, 3440×1440) with blurred lock-screen variants (`wallpaper-{dark,light}-lock.jpg`, `gblur=sigma=28`).
-- **Selectable wallpapers:** `horizon`, `prism`, and `classic` (previous glass-ribbon default), each with matching blurred `*-lock.jpg` variants (`gblur=sigma=28`). Switch with `rescape-theme wallpaper [aurora|horizon|prism|classic|list]`; the choice is saved in `~/.local/state/rescape-linux/wallpaper`, tracks Light ↔ Dark switches, and `bin/rescape-lock` applies the matching lock-screen blur.
+- **Wallpapers:** **Aurora** (`files/wallpapers/wallpaper-{dark,light}.jpg`, 3440×1440) by default, and `horizon`,
+  `prism` and `classic`. `xfdesktop` draws them, so they are chosen in its settings window, or with
+  `rescape-theme wallpaper [aurora|horizon|prism|classic|list]`. `rescape-theme` swaps our pictures between light and
+  dark and leaves any other alone.
+- **Lock screen:** each has a blurred `*-lock.jpg` (`gblur=sigma=28`), installed apart so that it is not offered as a
+  wallpaper.
 - **Cursor:** `capitaine-cursors` at size `24` (official Arch `extra` package), set consistently in `xsettings.xml`, `wayfire.ini` (`[input]`), and `rescape-session` (`XCURSOR_THEME`, `XCURSOR_SIZE`).
 - **Feedback:** `bin/rescape-osd` sends synchronous `notify-send` progress toasts for volume, mute, and brightness, and saves screenshots to `~/Pictures/Screenshots/` with a preview toast.
 

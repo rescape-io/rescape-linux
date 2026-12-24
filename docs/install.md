@@ -79,6 +79,12 @@ Click the battery in the taskbar to change brightness and profile, or to stop th
 presentation. The rest is in Settings, Power Manager. Leave its lid and button actions alone: systemd does those
 (`/usr/lib/systemd/logind.conf.d/50-rescape.conf`).
 
+## Wallpaper
+
+Right-click the desktop and choose **Desktop Settings**, or open Settings, then Desktop. Our wallpapers switch between
+their light and dark versions with the theme; a picture of your own stays as it is, and the lock screen then shows the
+default.
+
 ## Update
 
 Choose **Update** in the Start menu. It runs `sudo pacman -Syu` for the system and Rescape Linux, and `flatpak update`

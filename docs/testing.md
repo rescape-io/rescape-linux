@@ -186,6 +186,17 @@ Arch's `xfdesktop` 4.20.3 on VM 200 (package 0.3.0, Wayfire 0.11.0), with `swayb
 | Memory | About 50 MB |
 | Choosing a picture by clicking, right-click menu, two monitors, Labwc | **Not tried** |
 
+## Wallpaper chooser in the package, 2026-12-24
+
+Package 0.4.0 built on VM 200 and installed over 0.3.0; `rescape-setup` was not run again.
+
+Works: our picture on first login, the light and dark swap, `rescape-theme wallpaper`, the blurred picture of the
+chosen wallpaper on the lock screen, a picture from another folder left alone by a theme switch and a restart, the
+settings window opening in our folder, and the login screen's picture path moved by the upgrade.
+
+**Not tried:** choosing by clicking, the desktop's right-click menu, plugging in a second screen, Labwc, and the login
+screen itself.
+
 ## Release 0.4.0, 2026-12-24 (pull request 11)
 
 `iso/build.sh` on VM 200 from the release branch with the wallpaper chooser (pull request 13) merged in, installed on

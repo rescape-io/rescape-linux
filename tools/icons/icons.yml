@@ -91,7 +91,7 @@ apps:
 - glyph: display
   names: [org.xfce.settings.display]
 - glyph: appearance
-  names: [org.xfce.settings.appearance]
+  names: [org.xfce.settings.appearance, org.xfce.xfdesktop]
 - glyph: default-apps
   names: [org.xfce.settings.default-applications]
 - glyph: sliders
