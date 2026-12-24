@@ -21,6 +21,8 @@ repo-add "$work/repo/rescape.db.tar.gz" "$work"/repo/*.pkg.tar.*
 cp -a "$root/iso/profile/." "$work/profile/"
 # pacman.conf for the build only: the installed system keeps Arch's own.
 cp /usr/share/archiso/configs/releng/pacman.conf "$work/profile/pacman.conf"
+# Leave manuals for programmers off the image.
+sed -i '/^\[options\]/a NoExtract = usr/share/doc/* usr/share/gtk-doc/*' "$work/profile/pacman.conf"
 printf '\n[rescape]\nSigLevel = Optional TrustAll\nServer = file://%s\n' "$work/repo" >>"$work/profile/pacman.conf"
 branding=$work/profile/airootfs/etc/calamares/branding/rescape
 cp "$root"/files/brand/rescape-icon-dark.svg "$root"/files/brand/rescape-wordmark-dark.svg "$branding/"
