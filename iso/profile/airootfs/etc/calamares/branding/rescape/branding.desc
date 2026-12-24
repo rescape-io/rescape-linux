@@ -9,11 +9,11 @@ sidebar: widget
 navigation: widget
 strings:
   productName: Rescape Linux
-  shortProductName: Rescape
+  shortProductName: Rescape Linux
   version: "0.3.0"
   shortVersion: "0.3.0"
   versionedName: Rescape Linux
-  shortVersionedName: Rescape
+  shortVersionedName: Rescape Linux
   bootloaderEntryName: Rescape
   productUrl: https://rescape.io
 images:
