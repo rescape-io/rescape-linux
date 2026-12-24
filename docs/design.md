@@ -22,8 +22,8 @@ Plus Jakarta Sans for reading; JetBrains Mono for the clock, terminal and the pr
 - Buttons and fields are pills; 16 for menus and cards, 14 for windows, 24 for the floating taskbar. Hairline borders.
 - Apps draw their own window frames, so the theme styles them. An app that cannot do that gets no frame.
 - Spacing: 4, 8, 12, 16, 24.
-- Easing: `cubic-bezier(0.22, 1, 0.36, 1)`. Windows zoom in over 220 ms, minimise over 280 ms,
-  snap over 250 ms; workspaces slide over 260 ms. `Super+Tab` shows all windows, `Super+W` all workspaces.
+- Easing: `cubic-bezier(0.22, 1, 0.36, 1)`. Windows open, close, minimise and
+  snap over 180 ms; workspaces slide over 260 ms. `Super+Tab` shows all windows, `Super+W` all workspaces.
 - Reduced motion turns every animation off (`rescape-theme motion [full|reduced|toggle|status]`, saved in `~/.local/state/rescape-linux/reduced-motion`).
 
 ## Layout
