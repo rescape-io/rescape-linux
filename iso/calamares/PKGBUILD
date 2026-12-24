@@ -20,6 +20,32 @@ prepare() {
   sed -i -E 's/partition\["fs"\] (==|!=|in) /partition["fs"].lower() \1 /g' "${py[@]}"
   # Stop the build if an update changes this code, so the patch is looked at again.
   grep -q 'partition\["fs"\].lower() == "btrfs"' "${py[1]}"
+
+  # 3.4.3 repeats its checks only while a required one fails, so connecting to the internet after the installer
+  # opened went unnoticed. Repeat while the first page is open too. Fails the build if this code changes.
+  python - "calamares-$pkgver/src/libcalamaresui/modulesystem/ModuleManager.cpp" <<'PY'
+import pathlib, re, sys
+
+path = pathlib.Path(sys.argv[1])
+code, count = re.subn(
+    r"( +)this->requirementsComplete\( false \);\n +QTimer::singleShot\( std::chrono::seconds\( 5 \), this, "
+    r"&ModuleManager::checkRequirements \);\n +\}\n",
+    lambda m: (
+        f"{m[1]}this->requirementsComplete( false );\n"
+        f"{m[1][:-4]}}}\n"
+        f"{m[1][:-4]}if ( !m_requirementsModel->satisfiedMandatory()\n"
+        f"{m[1][:-4]}     || ( !m_requirementsModel->satisfiedRequirements()\n"
+        f"{m[1][:-4]}          && ViewManager::instance()->currentStepIndex() == 0 ) )\n"
+        f"{m[1][:-4]}{{\n"
+        f"{m[1]}QTimer::singleShot( std::chrono::seconds( 5 ), this, &ModuleManager::checkRequirements );\n"
+        f"{m[1][:-4]}}}\n"
+    ),
+    path.read_text(),
+)
+if count != 1:
+    sys.exit("ModuleManager.cpp changed: look at this patch again")
+path.write_text(code)
+PY
 }
 build() {
   cmake -S "calamares-$pkgver" -B build -G Ninja -Wno-dev \
