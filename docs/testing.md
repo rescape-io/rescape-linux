@@ -155,3 +155,17 @@ On VM 200, already set up with package 0.2.0: the new package was installed over
 
 If Snapper is busy with something else, such as an update, the hourly cleanup stops with "Config is locked" and shows as a
 failed unit. The next run finishes the job.
+
+## Release 0.3.0, 2026-12-24 (pull request 3)
+
+`make iso` on VM 200, installed by clicking through Calamares on VM 201 (UEFI, 32 GB, virtio graphics without 3D,
+"Erase disk").
+
+| Check | Result |
+|---|---|
+| Live session and install | Boots to the desktop; the installation completes and names the product Rescape Linux |
+| First login | Password login gives the desktop; Firefox and Text Editor download; no failed units |
+| Updates | The package repository is added to `pacman.conf` and our key is trusted |
+| Login screen | Rescape preselected on four boots. An earlier build picked the Labwc fallback: ReGreet's order is random |
+| Signed updates | Rehearsed in containers with a throwaway key. **Not yet tried from GitHub** |
+| Not tried | Manual partitioning, install next to another system, Wi-Fi, real hardware |
