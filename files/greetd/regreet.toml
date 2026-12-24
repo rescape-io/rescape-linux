@@ -1,5 +1,8 @@
+# Ask for the last user's password straight away. Cancel goes back to the choice of user and session.
+skip_selection = true
+
 [background]
-path = "/usr/share/backgrounds/rescape/wallpaper-dark-lock.jpg"
+path = "/usr/share/rescape-linux/lock/wallpaper-dark-lock.jpg"
 fit = "Cover"
 
 [GTK]

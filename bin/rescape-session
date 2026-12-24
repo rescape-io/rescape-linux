@@ -29,12 +29,20 @@ if [ -f "$keyboard" ]; then
 fi
 
 # ReGreet preselects a session at random for someone who never logged in, and could pick the fallback. Before the
-# first login, note Rescape as everyone's last one. ReGreet keeps the file from then on.
+# first login, note Rescape as everyone's last one. It also shows the password box only for a user it saw last, so
+# name the only user there is. ReGreet keeps the file from then on.
 state=/var/lib/regreet/state.toml
+# A session was renamed. Without this ReGreet would not find the saved one, and pick at random.
+if [ "$compositor" = greeter ] && [ -w "$state" ]; then
+  sed -i 's/= "Rescape\(\( (Labwc fallback)\)\{0,1\}\)"$/= "Rescape Linux\1"/' "$state"
+fi
 if [ "$compositor" = greeter ] && [ ! -e "$state" ] && [ -w "${state%/*}" ]; then
+  users=$(getent passwd | awk -F: '$3 >= 1000 && $3 < 60000 { print $1 }')
   {
+    # Keys outside a table must come first.
+    [ "$(echo "$users" | grep -c .)" -ne 1 ] || echo "last_user = \"$users\""
     echo '[user_to_last_sess]'
-    getent passwd | awk -F: '$3 >= 1000 && $3 < 60000 { printf "\"%s\" = \"Rescape\"\n", $1 }'
+    echo "$users" | sed '/./!d; s/.*/"&" = "Rescape Linux"/'
   } >"$state"
 fi
 
@@ -45,7 +53,21 @@ fi
 
 # The docklike taskbar reads only the user's own file, so seed it once with the default pinned apps.
 docklike="${XDG_CONFIG_HOME:-$HOME/.config}/xfce4/panel/docklike-2.rc"
-[ -f "$docklike" ] || install -Dm644 /usr/share/rescape-linux/xdg/xfce4/panel/docklike-2.rc "$docklike"
+if [ ! -f "$docklike" ]; then
+  install -Dm644 /usr/share/rescape-linux/xdg/xfce4/panel/docklike-2.rc "$docklike"
+  seeded=1
+fi
+# Where Firefox is Arch's and not Flatpak's, pin that one. Only in a taskbar seeded just now.
+if [ -n "${seeded:-}" ] && [ -f /usr/share/applications/firefox.desktop ]; then
+  sed -i '/^pinned=/s/org\.mozilla\.firefox;/firefox;/' "$docklike"
+fi
+# Add Settings once to a taskbar that still has the earlier default apps.
+marker="${XDG_STATE_HOME:-$HOME/.local/state}/rescape-linux/settings-pinned"
+if [ ! -e "$marker" ]; then
+  old='pinned=org.mozilla.firefox;thunar;xfce4-terminal;org.gnome.TextEditor;org.gnome.Software;'
+  sed -i "s/^$old\$/${old}xfce-settings-manager;/" "$docklike"
+  mkdir -p "${marker%/*}" && : >"$marker"
+fi
 # The same for the panel's light/dark button: a launcher reads only its own folder.
 toggle="${XDG_CONFIG_HOME:-$HOME/.config}/xfce4/panel/launcher-4/rescape-theme-toggle.desktop"
 [ -f "$toggle" ] || install -Dm644 /usr/share/applications/rescape-theme-toggle.desktop "$toggle"
@@ -70,6 +92,8 @@ case $compositor in
     ;;
 esac
 status=$?
+# A panel restart leaves its apps running; a logout ends them.
+systemctl --user kill --kill-whom=all rescape-panel.service 2>/dev/null || true
 # Stop graphical-session.target so every unit with PartOf=graphical-session.target shuts down cleanly on logout.
 systemctl --user stop graphical-session.target xfconfd.service 2>/dev/null || true
 systemctl --user unset-environment WAYLAND_DISPLAY DISPLAY XDG_CURRENT_DESKTOP 2>/dev/null || true

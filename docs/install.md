@@ -8,13 +8,22 @@ macOS and Windows are on the [front page](https://linux.rescape.io/#install).
 
 UEFI, **Secure Boot off**. Write the image to a USB stick, boot it, try the desktop, then click
 **Install** (the first icon on the taskbar). The disk you pick is erased unless you partition by hand. The installed
-system uses btrfs with snapshots. Firefox and Text Editor download on first boot, so that needs internet.
-The disk is **not encrypted**: anyone who has the laptop can read it.
+system uses btrfs with snapshots. Firefox is on the image and works without a network; Text Editor downloads on first boot.
+
+Tick **Encrypt system** on the disk page to protect your files if the laptop is lost. You then type that password
+at every start, before the login screen:
+
+- The boot prompt uses a **US keyboard layout**, so choose a password you can type on it.
+- Unlocking takes a few seconds.
+- A forgotten disk password **cannot be recovered**.
+
+Without it, anyone who has the laptop can read the disk. An installed system cannot be encrypted later.
 
 Connect to the network before installing, from the taskbar. The Wi-Fi connection is kept in the installed system, and
-an NVIDIA driver can be downloaded.
+an NVIDIA driver can be downloaded. If you connect while the installer is open, its first page notices within a few
+seconds.
 
-Read [testing.md](testing.md) first: this is not proven on real hardware.
+Read [testing.md](testing.md) first: little of this has been checked on real hardware.
 
 ### Build the image
 
@@ -29,8 +38,8 @@ The result is in `out/`. It builds Calamares from a pinned release (`iso/calamar
 
 ## On an existing Arch Linux
 
-On an Arch Linux machine with UEFI. Snapshots need a btrfs root and GRUB. Read [testing.md](testing.md) first: this
-is not proven on real hardware.
+On an Arch Linux machine with UEFI. Snapshots need a btrfs root and GRUB. Read [testing.md](testing.md) first: little
+of this has been checked on real hardware.
 
 ```bash
 git clone https://github.com/rescape-io/rescape-linux.git && cd rescape-linux
@@ -39,7 +48,7 @@ sudo rescape-setup
 reboot
 ```
 
-`rescape-setup` adds `linux-lts` (x86_64) and snapshot tools, adds Flathub with Firefox and Text Editor, and replaces
+`rescape-setup` adds `linux-lts` (x86_64) and snapshot tools, adds Flathub with Firefox (unless Arch's is installed) and Text Editor, and replaces
 the greetd configuration (the old files are kept as `*.before-rescape`). If `systemd-networkd` manages the network it
 stays in charge; otherwise NetworkManager is enabled. To boot `linux-lts`, check the GRUB menu's default.
 
@@ -70,9 +79,16 @@ Click the battery in the taskbar to change brightness and profile, or to stop th
 presentation. The rest is in Settings, Power Manager. Leave its lid and button actions alone: systemd does those
 (`/usr/lib/systemd/logind.conf.d/50-rescape.conf`).
 
+## Wallpaper
+
+Right-click the desktop and choose **Desktop Settings**, or open Settings, then Desktop. Our wallpapers switch between
+their light and dark versions with the theme; a picture of your own stays as it is, and the lock screen then shows the
+default.
+
 ## Update
 
-`sudo pacman -Syu` for the system and Rescape Linux, and `flatpak update` for apps.
+Choose **Update** in the Start menu. It runs `sudo pacman -Syu` for the system and Rescape Linux, and `flatpak update`
+for apps.
 
 New versions of Rescape Linux come from our own signed package repository on GitHub, which `rescape-setup` adds. It holds
 only this package. If GitHub cannot be reached, `pacman -Syu` stops before changing anything; try again later. To stop
@@ -90,6 +106,11 @@ If the Rescape Linux package then asks for it, run `sudo rescape-setup` again. I
 Editor if you removed them, but it does replace the login screen's files in `/etc/greetd`, so copy any edits of your own
 first.
 
+## Light and dark
+
+Switch with the button in the taskbar or `Super+T`. Your open apps stay open; one already running may keep its old
+colours until you open it again.
+
 ## Disk space and health
 
 This runs by itself:
@@ -104,7 +125,7 @@ else too.
 
 ## When an update breaks something
 
-- Only the desktop: pick **Rescape (Labwc fallback)** at the login screen.
+- Only the desktop: at the login screen, click **Cancel** and pick **Rescape Linux (Labwc fallback)**.
 - More than that: choose a snapshot under *Arch Linux snapshots* in the GRUB menu, then `sudo snapper list` and
   `sudo snapper undochange <number>..0` to revert the files. Both have been tried in a test VM, not on real hardware.
 - If `pacman` then says it cannot lock the database, the undo brought back the lock of the update it reverted. With no

@@ -26,29 +26,75 @@ apply_motion() {
   mkdir -p "$config" "$state_dir"
   echo "$mode" >"$motion_state"
   set_gsettings org.gnome.desktop.interface enable-animations "$anim"
-  # Written in place so that a running Wayfire reloads it.
+  local ini
   if [[ $mode == reduced ]]; then
-    sed -E \
+    ini=$(sed -E \
       -e '/^plugins = /s/(^| )animate( |$)/\1\2/g' \
       -e '/^plugins = /s/  +/ /g' \
       -e '/^\[grid\]$/,/^\[/{s/^duration = .*/duration = 0ms/;}' \
       -e '/^\[vswitch\]$/,/^\[/{s/^duration = .*/duration = 0ms/;}' \
       -e '/^\[scale\]$/,/^\[/{s/^duration = .*/duration = 0ms/;}' \
       -e '/^\[expo\]$/,/^\[/{s/^duration = .*/duration = 0ms/;}' \
-      "$share/wayfire.ini" >"$config/wayfire.ini"
+      "$share/wayfire.ini")
   else
-    cat "$share/wayfire.ini" >"$config/wayfire.ini"
+    ini=$(cat "$share/wayfire.ini")
+  fi
+  # Written in place so that a running Wayfire reloads it, and only on a change: every write is a reload.
+  if [[ ! -f $config/wayfire.ini || $ini != "$(cat "$config/wayfire.ini")" ]]; then
+    printf '%s\n' "$ini" >"$config/wayfire.ini"
   fi
   [[ -z ${WAYLAND_DISPLAY:-} ]] || xfconf-query -c xsettings -p /Gtk/EnableAnimations -n -t bool -s "$anim"
 }
 
 wallpaper_file() {
   local name=$1
-  if [[ $name == aurora ]]; then
-    echo "$backgrounds/wallpaper-$theme.jpg"
-  else
-    echo "$backgrounds/$name-$theme.jpg"
-  fi
+  [[ $name == aurora ]] && name=wallpaper
+  echo "$backgrounds/$name-$theme.jpg"
+}
+
+# Connector names (eDP-1, HDMI-A-1) of the screens, including any that xfdesktop has already seen.
+monitors() {
+  local f c
+  {
+    for f in /sys/class/drm/card*-*/status; do
+      [[ $(cat "$f" 2>/dev/null) == connected ]] || continue
+      c=${f%/status}
+      c=${c##*/}
+      echo "${c#card*-}"
+    done
+    xfconf-query -c xfce4-desktop -l 2>/dev/null | sed -n 's|^/backdrop/screen0/monitor\([^/]*\)/.*|\1|p'
+  } | sort -u
+}
+
+picture_property() { echo "/backdrop/screen0/monitor$1/workspace0/last-image"; }
+
+current_picture() {
+  local m
+  while IFS= read -r m; do
+    xfconf-query -c xfce4-desktop -p "$(picture_property "$m")" 2>/dev/null && return 0
+  done < <(monitors)
+  return 0
+}
+
+set_picture() {
+  xfconf-query -c xfce4-desktop -p "$(picture_property "$1")" -n -t string -s "$2"
+}
+
+# Give a new screen our picture, and swap ours between light and dark. A picture the user chose stays.
+apply_wallpaper() {
+  local m now name first
+  # What another screen shows, or the choice saved by an older version.
+  first=$(current_picture)
+  [[ -n $first ]] || first=$(wallpaper_file "$(cat "$wall_state" 2>/dev/null || echo aurora)")
+  while IFS= read -r m; do
+    now=$(xfconf-query -c xfce4-desktop -p "$(picture_property "$m")" 2>/dev/null || true)
+    [[ -n $now ]] || now=$first
+    if [[ $now == "$backgrounds"/*-dark.jpg || $now == "$backgrounds"/*-light.jpg ]]; then
+      name=${now##*/}
+      now=$backgrounds/${name%-*}-$theme.jpg
+    fi
+    set_picture "$m" "$now"
+  done < <(monitors)
 }
 
 case ${1:-apply} in
@@ -58,15 +104,18 @@ case ${1:-apply} in
   wallpaper)
     case ${2:-} in
       "")
-        wall=$(cat "$wall_state" 2>/dev/null || echo aurora)
-        img=$(wallpaper_file "$wall")
-        [[ -f $img ]] || img="$backgrounds/wallpaper-$theme.jpg"
-        exec swaybg -m fill -i "$img"
+        apply_wallpaper
+        # A screen plugged in later needs a picture too.
+        udevadm monitor --udev --subsystem-match=drm 2>/dev/null | while read -r _; do
+          sleep 1
+          apply_wallpaper || true
+        done &
+        exec xfdesktop
         ;;
       list)
-        current=$(cat "$wall_state" 2>/dev/null || echo aurora)
+        current=$(current_picture)
         for name in aurora horizon prism classic; do
-          if [[ $name == "$current" ]]; then echo "$name (active)"; else echo "$name"; fi
+          if [[ $current == "$(wallpaper_file "$name")" ]]; then echo "$name (active)"; else echo "$name"; fi
         done
         exit 0
         ;;
@@ -78,7 +127,7 @@ case ${1:-apply} in
         fi
         mkdir -p "$state_dir"
         echo "$2" >"$wall_state"
-        [[ -z ${WAYLAND_DISPLAY:-} ]] || systemctl --user try-restart rescape-wallpaper.service
+        while IFS= read -r m; do set_picture "$m" "$img"; done < <(monitors)
         exit 0
         ;;
       *)
@@ -121,6 +170,8 @@ name=Dark
 scheme=prefer-dark
 [[ $theme == light ]] && scheme=prefer-light
 set_gsettings org.gnome.desktop.interface color-scheme "$scheme"
+# libadwaita apps show only a close button unless told otherwise.
+set_gsettings org.gnome.desktop.wm.preferences button-layout 'menu:minimize,maximize,close'
 
 # GTK 3 reads these for the panel and menu; libadwaita apps take their colours from the GTK 4 one. A Flatpak app
 # only sees its own config folder, so each gets a copy. A file without our marker is the user's own.
@@ -130,6 +181,9 @@ put() {
 for gtk in 3 4; do
   put "$share/gtk$gtk-$theme.css" "${XDG_CONFIG_HOME:-$HOME/.config}/gtk-$gtk.0/gtk.css"
 done
+# The Labwc fallback's window frames.
+put "$share/rescape-$theme-themerc" "${XDG_CONFIG_HOME:-$HOME/.config}/labwc/themerc-override"
+[[ ${XDG_CURRENT_DESKTOP:-} != labwc* || -z ${WAYLAND_DISPLAY:-} ]] || labwc --reconfigure || true
 apps=$(flatpak list --app --columns=application 2>/dev/null || true)
 while IFS= read -r app; do
   [[ -n $app ]] || continue
@@ -143,6 +197,10 @@ apply_motion "$motion"
 [[ ${1:-} == sync && $(xfconf-query -c xsettings -p /Net/ThemeName 2>/dev/null) == "Rescape-$name" ]] && exit 0
 xfconf-query -c xsettings -p /Net/ThemeName -n -t string -s "Rescape-$name"
 xfconf-query -c xsettings -p /Net/IconThemeName -n -t string -s "Rescape-$name"
+# Tells the panel which of an icon's light or dark versions to draw.
+dark=true
+[[ $theme == light ]] && dark=false
+xfconf-query -c xfce4-panel -p /panels/dark-mode -n -t bool -s "$dark"
 if [[ $theme == dark ]]; then
   term=('#04070a' '#f4f8f7' '#3fd0ba' '#0a1f1c' '#0b1618;#ff8a80;#5fd99a;#ffb547;#3fd0ba;#9fd3c9;#6ce5d3;#c9d3d6;#6f7c80;#ff9f96;#7ce4ae;#ffc469;#5fe0cb;#b8e0d8;#8beee0;#f4f8f7')
 else
@@ -153,5 +211,6 @@ for i in 0 1 2 3; do
   xfconf-query -c xfce4-terminal -p "/color-${keys[i]}" -n -t string -s "${term[i]}"
 done
 xfconf-query -c xfce4-terminal -p /color-palette -n -t string -s "${term[4]}"
-systemctl --user try-restart rescape-wallpaper.service rescape-panel.service
+apply_wallpaper
+systemctl --user try-restart rescape-panel.service
 pkill -u "$(id -u)" -x xfce4-notifyd 2>/dev/null || true

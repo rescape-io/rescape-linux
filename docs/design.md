@@ -22,18 +22,30 @@ Plus Jakarta Sans for reading; JetBrains Mono for the clock, terminal and the pr
 - Buttons and fields are pills; 16 for menus and cards, 14 for windows, 24 for the floating taskbar. Hairline borders.
 - Apps draw their own window frames, so the theme styles them. An app that cannot do that gets no frame.
 - Spacing: 4, 8, 12, 16, 24.
-- Easing: `cubic-bezier(0.22, 1, 0.36, 1)`. Windows zoom in over 220 ms, minimise over 280 ms,
-  snap over 250 ms; workspaces slide over 260 ms. `Super+Tab` shows all windows, `Super+W` all workspaces.
+- Easing: `cubic-bezier(0.22, 1, 0.36, 1)`. Windows open, close, minimise and
+  snap over 180 ms; workspaces slide over 260 ms. `Super+Tab` shows all windows, `Super+W` all workspaces.
 - Reduced motion turns every animation off (`rescape-theme motion [full|reduced|toggle|status]`, saved in `~/.local/state/rescape-linux/reduced-motion`).
 
 ## Layout
 
-A floating glass taskbar at the bottom, 8 px from the edges: start orb, pinned and running apps, then theme switch, tray and clock. The start menu has two columns.
+A floating glass taskbar at the bottom, 8 px from the edges: start orb, pinned apps (with Settings) and running apps, then theme switch, tray and clock. The start menu has two columns.
+
+## Icons
+
+`tools/icons/icons.yml` names every icon; `python3 tools/render-icons.py` writes them into `files/icons`. Apps, menu
+categories, power buttons, settings windows and drives are bright tiles with a dark symbol (deep tiles with a white
+symbol in light mode). File types are pages. Tray icons are flat shapes in the panel's text colour, drawn with fills
+only so that GTK can recolour them. Anything not listed comes from Papirus, including the connecting and VPN states of
+the network icon.
 
 ## Wallpapers, cursor and feedback
 
-- **Default wallpaper:** **Aurora** (`files/wallpapers/wallpaper-{dark,light}.jpg`, 3440×1440) with blurred lock-screen variants (`wallpaper-{dark,light}-lock.jpg`, `gblur=sigma=28`).
-- **Selectable wallpapers:** `horizon`, `prism`, and `classic` (previous glass-ribbon default), each with matching blurred `*-lock.jpg` variants (`gblur=sigma=28`). Switch with `rescape-theme wallpaper [aurora|horizon|prism|classic|list]`; the choice is saved in `~/.local/state/rescape-linux/wallpaper`, tracks Light ↔ Dark switches, and `bin/rescape-lock` applies the matching lock-screen blur.
+- **Wallpapers:** **Aurora** (`files/wallpapers/wallpaper-{dark,light}.jpg`, 3440×1440) by default, and `horizon`,
+  `prism` and `classic`. `xfdesktop` draws them, so they are chosen in its settings window, or with
+  `rescape-theme wallpaper [aurora|horizon|prism|classic|list]`. `rescape-theme` swaps our pictures between light and
+  dark and leaves any other alone.
+- **Lock screen:** each has a blurred `*-lock.jpg` (`gblur=sigma=28`), installed apart so that it is not offered as a
+  wallpaper.
 - **Cursor:** `capitaine-cursors` at size `24` (official Arch `extra` package), set consistently in `xsettings.xml`, `wayfire.ini` (`[input]`), and `rescape-session` (`XCURSOR_THEME`, `XCURSOR_SIZE`).
 - **Feedback:** `bin/rescape-osd` sends synchronous `notify-send` progress toasts for volume, mute, and brightness, and saves screenshots to `~/Pictures/Screenshots/` with a preview toast.
 

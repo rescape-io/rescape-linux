@@ -3,7 +3,7 @@
 A beautiful, dependable Xfce desktop on Arch Linux with Wayfire. Built to need as little upkeep as possible: one
 package of our look and settings on top of official Arch packages, and a USB image with a graphical installer.
 
-**Status (2026-12-23): package and installer image tried in test VMs.** Neither is proven on real hardware. To build
+**Status (2026-12-24): version 0.3.0 has run on a real laptop.** Later changes have been tried in test VMs only. To build
 the image or install on Arch, see [docs/install.md](docs/install.md).
 
 ## Shape
@@ -12,7 +12,7 @@ the image or install on Arch, see [docs/install.md](docs/install.md).
 |---|---|
 | Base | Arch Linux, live mirrors, `linux-lts` |
 | Desktop | Wayfire; Xfce panel, docklike taskbar, Whisker Menu, Thunar, terminal. Labwc as a fallback session |
-| Apps | Flatpak only. No Snap, no AUR packages on an installed system |
+| Apps | Flatpak, and Arch's Firefox on the image. No Snap, no AUR packages on an installed system |
 | Laptops | Power saver on battery, dimming, screen off, suspend on lid close or idle, low battery warning ([details](docs/install.md#power)) |
 | Undo | btrfs snapshot before every system update, selectable at boot |
 | Hardware | PCs with UEFI and Intel, AMD or NVIDIA graphics. Raspberry Pi 5 and 4 later. MacBook Air M1: [being tried](docs/mac.md) |

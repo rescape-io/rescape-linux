@@ -41,5 +41,7 @@ EOF
 
 # The boot loader is installed after this, but rescape-setup only sets up snapshot menus if GRUB is there.
 mkdir -p /boot/grub
+# The boot menu reads "Rescape Linux": GRUB adds the second word itself.
+sed -i 's/^GRUB_DISTRIBUTOR=.*/GRUB_DISTRIBUTOR="Rescape"/' /etc/default/grub
 rescape-setup --offline
 rm -rf /usr/share/rescape-live

@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Settings
+Comment=Change how your computer looks and works
+Keywords=control;panel;center;system;settings;personalize;hardware;
+Exec=xfce4-settings-manager
+Icon=org.xfce.settings.manager
+Categories=Settings;DesktopSettings;
+X-XfceSettingsManagerHidden=true

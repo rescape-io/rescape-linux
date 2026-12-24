@@ -1,5 +1,5 @@
 [Desktop Entry]
-Name=Rescape (Labwc fallback)
+Name=Rescape Linux (Labwc fallback)
 Comment=Use this if a Wayfire update breaks the desktop
 Exec=rescape-session labwc
 Type=Application

@@ -1,5 +1,5 @@
 [user]
-pinned=calamares;thunar;xfce4-terminal;
+pinned=calamares;firefox;thunar;xfce4-terminal;xfce-settings-manager;
 showPreviews=true
 showWindowCount=false
 indicatorStyle=3
@@ -8,5 +8,5 @@ inactiveIndicatorColor=#2a6d63
 indicatorOrientation=0
 onlyDisplayVisible=false
 onlyDisplayScreen=false
-forceIconsSize=true
-iconSize=28
+forceIconSize=true
+iconSize=32

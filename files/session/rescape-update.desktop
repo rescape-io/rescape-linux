@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Update
+Comment=Update Rescape Linux and your apps
+Exec=xfce4-terminal -T Update -x rescape-update
+Icon=system-software-update
+Categories=System;Settings;

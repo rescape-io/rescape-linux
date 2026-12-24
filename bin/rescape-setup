@@ -12,7 +12,10 @@ set -euo pipefail
 
 apps() {
   flatpak remote-add --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
-  flatpak install --system --noninteractive flathub org.mozilla.firefox org.gnome.TextEditor
+  local ids=(org.gnome.TextEditor)
+  # The installer image carries Arch's Firefox. Elsewhere it comes from Flatpak.
+  pacman -Qq firefox >/dev/null 2>&1 || ids+=(org.mozilla.firefox)
+  flatpak install --system --noninteractive flathub "${ids[@]}"
   install -Dm644 /dev/null /var/lib/rescape-linux/apps-installed
   systemctl disable rescape-firstboot.service 2>/dev/null || true
 }
@@ -194,4 +197,4 @@ fi
 # What this run set up, so that a package upgrade can tell when to ask for another.
 install -d /var/lib/rescape-linux
 sha256sum /usr/bin/rescape-setup /usr/share/rescape-linux/greetd/* >/var/lib/rescape-linux/setup.sha256
-echo "Done. Reboot to reach the Rescape login screen."
+echo "Done. Reboot to reach the Rescape Linux login screen."

@@ -1,0 +1,4 @@
+<rect class="ps" x="25" y="14" width="14" height="11" rx="2"/>
+<rect class="ps" x="13" y="39" width="14" height="11" rx="2"/>
+<rect class="ps" x="37" y="39" width="14" height="11" rx="2"/>
+<path class="as" d="M32 25v7M20 39v-7h24v7"/>
