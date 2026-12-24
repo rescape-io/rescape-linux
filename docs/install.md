@@ -80,7 +80,8 @@ presentation. The rest is in Settings, Power Manager. Leave its lid and button a
 
 ## Update
 
-`sudo pacman -Syu` for the system and Rescape Linux, and `flatpak update` for apps.
+Choose **Update** in the Start menu. It runs `sudo pacman -Syu` for the system and Rescape Linux, and `flatpak update`
+for apps.
 
 New versions of Rescape Linux come from our own signed package repository on GitHub, which `rescape-setup` adds. It holds
 only this package. If GitHub cannot be reached, `pacman -Syu` stops before changing anything; try again later. To stop
@@ -112,7 +113,7 @@ else too.
 
 ## When an update breaks something
 
-- Only the desktop: at the login screen, click **Cancel** and pick **Rescape (Labwc fallback)**.
+- Only the desktop: at the login screen, click **Cancel** and pick **Rescape Linux (Labwc fallback)**.
 - More than that: choose a snapshot under *Arch Linux snapshots* in the GRUB menu, then `sudo snapper list` and
   `sudo snapper undochange <number>..0` to revert the files. Both have been tried in a test VM, not on real hardware.
 - If `pacman` then says it cannot lock the database, the undo brought back the lock of the update it reverted. With no

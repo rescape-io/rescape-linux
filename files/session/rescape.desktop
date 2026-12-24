@@ -1,5 +1,5 @@
 [Desktop Entry]
-Name=Rescape
+Name=Rescape Linux
 Comment=Rescape Linux on Wayfire
 Exec=rescape-session wayfire
 Type=Application

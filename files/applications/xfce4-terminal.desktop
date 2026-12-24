@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Terminal
+Comment=Type commands
+Exec=xfce4-terminal
+Icon=org.xfce.terminal
+Categories=GTK;System;TerminalEmulator;
+StartupNotify=true

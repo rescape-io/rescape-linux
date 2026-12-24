@@ -125,6 +125,8 @@ name=Dark
 scheme=prefer-dark
 [[ $theme == light ]] && scheme=prefer-light
 set_gsettings org.gnome.desktop.interface color-scheme "$scheme"
+# libadwaita apps show only a close button unless told otherwise.
+set_gsettings org.gnome.desktop.wm.preferences button-layout 'menu:minimize,maximize,close'
 
 # GTK 3 reads these for the panel and menu; libadwaita apps take their colours from the GTK 4 one. A Flatpak app
 # only sees its own config folder, so each gets a copy. A file without our marker is the user's own.
@@ -134,6 +136,9 @@ put() {
 for gtk in 3 4; do
   put "$share/gtk$gtk-$theme.css" "${XDG_CONFIG_HOME:-$HOME/.config}/gtk-$gtk.0/gtk.css"
 done
+# The Labwc fallback's window frames.
+put "$share/rescape-$theme-themerc" "${XDG_CONFIG_HOME:-$HOME/.config}/labwc/themerc-override"
+[[ ${XDG_CURRENT_DESKTOP:-} != labwc* || -z ${WAYLAND_DISPLAY:-} ]] || labwc --reconfigure || true
 apps=$(flatpak list --app --columns=application 2>/dev/null || true)
 while IFS= read -r app; do
   [[ -n $app ]] || continue
@@ -147,6 +152,10 @@ apply_motion "$motion"
 [[ ${1:-} == sync && $(xfconf-query -c xsettings -p /Net/ThemeName 2>/dev/null) == "Rescape-$name" ]] && exit 0
 xfconf-query -c xsettings -p /Net/ThemeName -n -t string -s "Rescape-$name"
 xfconf-query -c xsettings -p /Net/IconThemeName -n -t string -s "Rescape-$name"
+# Tells the panel which of an icon's light or dark versions to draw.
+dark=true
+[[ $theme == light ]] && dark=false
+xfconf-query -c xfce4-panel -p /panels/dark-mode -n -t bool -s "$dark"
 if [[ $theme == dark ]]; then
   term=('#04070a' '#f4f8f7' '#3fd0ba' '#0a1f1c' '#0b1618;#ff8a80;#5fd99a;#ffb547;#3fd0ba;#9fd3c9;#6ce5d3;#c9d3d6;#6f7c80;#ff9f96;#7ce4ae;#ffc469;#5fe0cb;#b8e0d8;#8beee0;#f4f8f7')
 else

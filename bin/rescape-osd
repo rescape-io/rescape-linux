@@ -23,7 +23,7 @@ notify_replace() {
 
 notify_osd() {
   local id=$1 icon=$2 title=$3 value=$4
-  notify_replace "$id" -a "Rescape" -u low -t 1500 \
+  notify_replace "$id" -a "Rescape Linux" -u low -t 1500 \
     -i "$icon" \
     -h "int:value:$value" \
     "$title" "${value}%"
@@ -33,7 +33,7 @@ volume_notify() {
   local info pct icon
   info=$(wpctl get-volume @DEFAULT_AUDIO_SINK@ 2>/dev/null) || return 0
   if [[ $info == *"[MUTED]"* ]]; then
-    notify_replace volume -a "Rescape" -u low -t 1500 \
+    notify_replace volume -a "Rescape Linux" -u low -t 1500 \
       -i audio-volume-muted-symbolic \
       -h "int:value:0" \
       "Volume" "Muted"
@@ -74,16 +74,16 @@ take_shot() {
     geom=$(slurp) || exit 0
     [[ -n $geom ]] || exit 0
     if ! grim -g "$geom" "$out"; then
-      notify-send -a "Rescape" -u critical "Screenshot failed" "Could not capture the selected area."
+      notify-send -a "Rescape Linux" -u critical "Screenshot failed" "Could not capture the selected area."
       exit 1
     fi
   else
     if ! grim "$out"; then
-      notify-send -a "Rescape" -u critical "Screenshot failed" "Could not capture the screen."
+      notify-send -a "Rescape Linux" -u critical "Screenshot failed" "Could not capture the screen."
       exit 1
     fi
   fi
-  notify-send -a "Rescape" -t 3000 -i "$out" "Screenshot saved" "${out#"$HOME"/}"
+  notify-send -a "Rescape Linux" -t 3000 -i "$out" "Screenshot saved" "${out#"$HOME"/}"
 }
 
 case ${1:-} in

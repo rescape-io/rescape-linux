@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Files
+Comment=Browse your files
+Exec=thunar %U
+Icon=org.xfce.thunar
+Categories=System;FileManager;GTK;
+MimeType=inode/directory;
+StartupNotify=true

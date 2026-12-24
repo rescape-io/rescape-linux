@@ -197,4 +197,4 @@ fi
 # What this run set up, so that a package upgrade can tell when to ask for another.
 install -d /var/lib/rescape-linux
 sha256sum /usr/bin/rescape-setup /usr/share/rescape-linux/greetd/* >/var/lib/rescape-linux/setup.sha256
-echo "Done. Reboot to reach the Rescape login screen."
+echo "Done. Reboot to reach the Rescape Linux login screen."

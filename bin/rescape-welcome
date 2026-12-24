@@ -4,7 +4,7 @@ marker=/var/lib/rescape-linux/apps-installed
 [ -f "$marker" ] && exit 0
 
 say() {
-  notify-send -a "Rescape" -i system-software-install "$@"
+  notify-send -a "Rescape Linux" -i system-software-install "$@"
 }
 
 # The installer image has Firefox already.
@@ -17,10 +17,10 @@ fi
 conn=$(nmcli -g CONNECTIVITY general 2>/dev/null || echo unknown)
 case $conn in
   none | portal)
-    id=$(say -p -t 0 "Welcome to Rescape" "Connect to the internet from the network icon in the taskbar. $later will then download.")
+    id=$(say -p -t 0 "Welcome to Rescape Linux" "Connect to the internet from the network icon in the taskbar. $later will then download.")
     ;;
   *)
-    id=$(say -p -t 15000 "Welcome to Rescape" "$missing downloading. You will be told when ready.")
+    id=$(say -p -t 15000 "Welcome to Rescape Linux" "$missing downloading. You will be told when ready.")
     ;;
 esac
 
