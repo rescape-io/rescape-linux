@@ -12,3 +12,5 @@ RestartSec=1
 # Apps started from the taskbar and Start menu belong to this service. Restarting it must not close them.
 KillMode=process
 OOMPolicy=continue
+# xfce4-panel can hang when told to stop. Without a limit the old bar stays for 90 seconds after a light/dark switch.
+TimeoutStopSec=3
