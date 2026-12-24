@@ -20,9 +20,10 @@ at every start, before the login screen:
 Without it, anyone who has the laptop can read the disk. An installed system cannot be encrypted later.
 
 Connect to the network before installing, from the taskbar. The Wi-Fi connection is kept in the installed system, and
-an NVIDIA driver can be downloaded.
+an NVIDIA driver can be downloaded. If you connect while the installer is open, its first page notices within a few
+seconds.
 
-Read [testing.md](testing.md) first: this is not proven on real hardware.
+Read [testing.md](testing.md) first: little of this has been checked on real hardware.
 
 ### Build the image
 
@@ -37,8 +38,8 @@ The result is in `out/`. It builds Calamares from a pinned release (`iso/calamar
 
 ## On an existing Arch Linux
 
-On an Arch Linux machine with UEFI. Snapshots need a btrfs root and GRUB. Read [testing.md](testing.md) first: this
-is not proven on real hardware.
+On an Arch Linux machine with UEFI. Snapshots need a btrfs root and GRUB. Read [testing.md](testing.md) first: little
+of this has been checked on real hardware.
 
 ```bash
 git clone https://github.com/rescape-io/rescape-linux.git && cd rescape-linux
@@ -104,6 +105,11 @@ beside it: `pacman` refuses the pair until it knows our key.
 If the Rescape Linux package then asks for it, run `sudo rescape-setup` again. It does not bring back Firefox or Text
 Editor if you removed them, but it does replace the login screen's files in `/etc/greetd`, so copy any edits of your own
 first.
+
+## Light and dark
+
+Switch with the button in the taskbar or `Super+T`. Your open apps stay open; one already running may keep its old
+colours until you open it again.
 
 ## Disk space and health
 

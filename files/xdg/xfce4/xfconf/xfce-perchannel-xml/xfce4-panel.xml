@@ -12,7 +12,7 @@
       <property name="length" type="uint" value="100"/>
       <property name="length-adjust" type="bool" value="true"/>
       <property name="position-locked" type="bool" value="true"/>
-      <property name="icon-size" type="uint" value="28"/>
+      <property name="icon-size" type="uint" value="24"/>
       <property name="size" type="uint" value="62"/>
       <property name="background-style" type="uint" value="0"/>
       <property name="plugin-ids" type="array">
