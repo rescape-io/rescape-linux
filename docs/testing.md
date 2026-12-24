@@ -169,3 +169,17 @@ failed unit. The next run finishes the job.
 | Login screen | Rescape preselected on four boots. An earlier build picked the Labwc fallback: ReGreet's order is random |
 | Signed updates | Rehearsed in containers with a throwaway key. **Not yet tried from GitHub** |
 | Not tried | Manual partitioning, install next to another system, Wi-Fi, real hardware |
+
+## Wallpaper chooser trial, 2026-12-24
+
+Arch's `xfdesktop` 4.20.3 on VM 200 (package 0.3.0, Wayfire 0.11.0), with `swaybg` stopped.
+
+| Check | Result |
+|---|---|
+| Draws on Wayfire, under the taskbar | Works |
+| Settings window (`xfdesktop-settings`) | Opens and lists pictures; opens in Xfce's picture folder, not ours |
+| Our wallpaper set through `xfconf`, desktop icons off | Applied at once, and kept after `xfdesktop` restarted |
+| Light and dark switch | Picture stays as chosen; swapping our light and dark versions is still to be written |
+| First start without our settings | Shows Xfce's picture and desktop icons, so defaults must be shipped |
+| Memory | About 50 MB |
+| Choosing a picture by clicking, right-click menu, two monitors, Labwc | **Not tried** |
