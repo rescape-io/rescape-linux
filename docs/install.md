@@ -2,7 +2,7 @@
 
 ## From the USB image
 
-Download the `.iso` from the [newest release](https://git.lab.rescape.io/rescape/rescape-linux/releases) and check it
+Download the `.iso` from the [newest release](https://github.com/rescape-io/rescape-linux/releases) and check it
 against `SHA256SUMS`. Steps for making the USB stick on Linux,
 macOS and Windows are on the [front page](https://linux.lab.rescape.io/#install).
 
@@ -33,7 +33,7 @@ On an Arch Linux machine with UEFI. Snapshots need a btrfs root and GRUB. Read [
 is not proven on real hardware.
 
 ```bash
-git clone https://git.lab.rescape.io/rescape/rescape-linux.git && cd rescape-linux
+git clone https://github.com/rescape-io/rescape-linux.git && cd rescape-linux
 makepkg -si
 sudo rescape-setup
 reboot
