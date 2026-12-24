@@ -4,17 +4,16 @@ marker=/var/lib/rescape-linux/apps-installed
 [ -f "$marker" ] && exit 0
 
 say() {
-  notify-send -a "Rescape" -i system-software-install \
-    -h "string:x-canonical-private-synchronous:rescape-welcome" "$@"
+  notify-send -a "Rescape" -i system-software-install "$@"
 }
 
 conn=$(nmcli -g CONNECTIVITY general 2>/dev/null || echo unknown)
 case $conn in
   none | portal)
-    say -t 0 "Welcome to Rescape" "Connect to the internet from the network icon in the taskbar. Firefox and Text Editor will then download."
+    id=$(say -p -t 0 "Welcome to Rescape" "Connect to the internet from the network icon in the taskbar. Firefox and Text Editor will then download.")
     ;;
   *)
-    say -t 15000 "Welcome to Rescape" "Firefox and Text Editor are downloading. You will be told when they are ready."
+    id=$(say -p -t 15000 "Welcome to Rescape" "Firefox and Text Editor are downloading. You will be told when they are ready.")
     ;;
 esac
 
@@ -33,4 +32,5 @@ done
 rescape-theme apply || true
 # The panel only finds the new apps' icons when it starts again.
 systemctl --user try-restart rescape-panel.service || true
-say -t 20000 "Your apps are ready" "Firefox and Text Editor are in the taskbar."
+# Replaces the first message if it is still up.
+say -r "${id:-0}" -t 20000 "Your apps are ready" "Firefox and Text Editor are in the taskbar."

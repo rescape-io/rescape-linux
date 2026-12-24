@@ -26,18 +26,22 @@ apply_motion() {
   mkdir -p "$config" "$state_dir"
   echo "$mode" >"$motion_state"
   set_gsettings org.gnome.desktop.interface enable-animations "$anim"
-  # Written in place so that a running Wayfire reloads it.
+  local ini
   if [[ $mode == reduced ]]; then
-    sed -E \
+    ini=$(sed -E \
       -e '/^plugins = /s/(^| )animate( |$)/\1\2/g' \
       -e '/^plugins = /s/  +/ /g' \
       -e '/^\[grid\]$/,/^\[/{s/^duration = .*/duration = 0ms/;}' \
       -e '/^\[vswitch\]$/,/^\[/{s/^duration = .*/duration = 0ms/;}' \
       -e '/^\[scale\]$/,/^\[/{s/^duration = .*/duration = 0ms/;}' \
       -e '/^\[expo\]$/,/^\[/{s/^duration = .*/duration = 0ms/;}' \
-      "$share/wayfire.ini" >"$config/wayfire.ini"
+      "$share/wayfire.ini")
   else
-    cat "$share/wayfire.ini" >"$config/wayfire.ini"
+    ini=$(cat "$share/wayfire.ini")
+  fi
+  # Written in place so that a running Wayfire reloads it, and only on a change: every write is a reload.
+  if [[ ! -f $config/wayfire.ini || $ini != "$(cat "$config/wayfire.ini")" ]]; then
+    printf '%s\n' "$ini" >"$config/wayfire.ini"
   fi
   [[ -z ${WAYLAND_DISPLAY:-} ]] || xfconf-query -c xsettings -p /Gtk/EnableAnimations -n -t bool -s "$anim"
 }

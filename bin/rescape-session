@@ -70,6 +70,8 @@ case $compositor in
     ;;
 esac
 status=$?
+# A panel restart leaves its apps running; a logout ends them.
+systemctl --user kill --kill-whom=all rescape-panel.service 2>/dev/null || true
 # Stop graphical-session.target so every unit with PartOf=graphical-session.target shuts down cleanly on logout.
 systemctl --user stop graphical-session.target xfconfd.service 2>/dev/null || true
 systemctl --user unset-environment WAYLAND_DISPLAY DISPLAY XDG_CURRENT_DESKTOP 2>/dev/null || true

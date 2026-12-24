@@ -2,11 +2,29 @@
 # Lightweight OSD feedback for volume, brightness, and screenshots using libnotify.
 set -euo pipefail
 
+# xfce4-notifyd has no hint to replace the last message, so replace it by number, or every key press stacks another.
+notify_replace() {
+  local file=${XDG_RUNTIME_DIR:-}/rescape-$1.id last=0 id=0 now
+  shift
+  if [[ -z ${XDG_RUNTIME_DIR:-} ]]; then
+    notify-send "$@"
+    return
+  fi
+  # A held key runs this many times at once.
+  exec 9>>"$file.lock"
+  flock 9
+  now=$(date +%s)
+  if [[ -f $file ]]; then read -r last id <"$file" || true; fi
+  # Only while it can still be on screen: a restarted notification service gives its numbers to other messages.
+  ((now - last <= 2)) || id=0
+  id=$(notify-send -p -r "$id" "$@") || return 0
+  echo "$now $id" >"$file"
+}
+
 notify_osd() {
   local id=$1 icon=$2 title=$3 value=$4
-  notify-send -a "Rescape" -u low -t 1500 \
+  notify_replace "$id" -a "Rescape" -u low -t 1500 \
     -i "$icon" \
-    -h "string:x-canonical-private-synchronous:$id" \
     -h "int:value:$value" \
     "$title" "${value}%"
 }
@@ -15,9 +33,8 @@ volume_notify() {
   local info pct icon
   info=$(wpctl get-volume @DEFAULT_AUDIO_SINK@ 2>/dev/null) || return 0
   if [[ $info == *"[MUTED]"* ]]; then
-    notify-send -a "Rescape" -u low -t 1500 \
+    notify_replace volume -a "Rescape" -u low -t 1500 \
       -i audio-volume-muted-symbolic \
-      -h "string:x-canonical-private-synchronous:rescape-volume" \
       -h "int:value:0" \
       "Volume" "Muted"
     return
@@ -32,14 +49,14 @@ volume_notify() {
   else
     icon=audio-volume-high-symbolic
   fi
-  notify_osd rescape-volume "$icon" "Volume" "$pct"
+  notify_osd volume "$icon" "Volume" "$pct"
 }
 
 light_notify() {
   local pct
   pct=$(brightnessctl -c backlight -m 2>/dev/null | LC_ALL=C awk -F, '{ gsub("%", "", $4); print $4 }') || return 0
   [[ $pct =~ ^[0-9]+$ ]] || return 0
-  notify_osd rescape-brightness display-brightness-symbolic "Brightness" "$pct"
+  notify_osd brightness display-brightness-symbolic "Brightness" "$pct"
 }
 
 take_shot() {
