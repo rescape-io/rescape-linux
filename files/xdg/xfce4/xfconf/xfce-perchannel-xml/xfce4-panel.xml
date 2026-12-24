@@ -43,7 +43,7 @@
       <property name="position-categories-alternate" type="bool" value="false"/>
       <property name="position-commands-alternate" type="bool" value="true"/>
       <property name="launcher-show-description" type="bool" value="false"/>
-      <property name="show-command-settings" type="bool" value="false"/>
+      <property name="show-command-settings" type="bool" value="true"/>
       <property name="show-command-logoutuser" type="bool" value="false"/>
       <property name="show-command-logout" type="bool" value="true"/>
       <property name="show-command-suspend" type="bool" value="true"/>

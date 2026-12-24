@@ -1,5 +1,5 @@
 [user]
-pinned=calamares;thunar;xfce4-terminal;
+pinned=calamares;thunar;xfce4-terminal;xfce-settings-manager;
 showPreviews=true
 showWindowCount=false
 indicatorStyle=3

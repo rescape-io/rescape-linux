@@ -1,5 +1,5 @@
 [user]
-pinned=org.mozilla.firefox;thunar;xfce4-terminal;org.gnome.TextEditor;org.gnome.Software;
+pinned=org.mozilla.firefox;thunar;xfce4-terminal;org.gnome.TextEditor;org.gnome.Software;xfce-settings-manager;
 showPreviews=true
 showWindowCount=false
 indicatorStyle=3

@@ -28,7 +28,7 @@ Plus Jakarta Sans for reading; JetBrains Mono for the clock, terminal and the pr
 
 ## Layout
 
-A floating glass taskbar at the bottom, 8 px from the edges: start orb, pinned and running apps, then theme switch, tray and clock. The start menu has two columns.
+A floating glass taskbar at the bottom, 8 px from the edges: start orb, pinned apps (with Settings) and running apps, then theme switch, tray and clock. The start menu has two columns.
 
 ## Wallpapers, cursor and feedback
 

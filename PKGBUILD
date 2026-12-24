@@ -43,7 +43,7 @@ package() {
   install -Dm644 -t "$share/pacman/keyrings" files/keyring/*
   install -m644 -t "$share/applications" files/session/rescape-theme-toggle.desktop
   install -m644 -t "$share/wayland-sessions" files/session/rescape.desktop files/session/rescape_labwc.desktop
-  install -Dm644 -t "$share/rescape-linux/data/applications" files/hidden/*
+  install -Dm644 -t "$share/rescape-linux/data/applications" files/hidden/* files/applications/*
   install -Dm644 -t "$pkgdir/usr/lib/systemd/user" files/units/*
   install -Dm644 -t "$pkgdir/usr/lib/systemd/system" files/system/*
   install -Dm644 -t "$pkgdir/usr/lib/systemd/logind.conf.d" files/logind/*
