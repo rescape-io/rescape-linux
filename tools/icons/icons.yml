@@ -1,11 +1,13 @@
 # Icon colours and names. After a change run: python3 tools/render-icons.py (needs jinja2 and pyyaml).
 palette:
   Dark: {folder_tab: '#1b5e54', folder_body: '#3fd0ba', folder_highlight: '#8be8d7', folder_highlight_opacity: '0.55',
-    folder_emblem: '#04070a', folder_emblem_opacity: '0.72', tile_top: '#0f2a26', tile_bottom: '#060d0e', tile_border: '#2a6d63',
-    glyph: '#3fd0ba', accent: '#ffb547'}
+    folder_emblem: '#04070a', folder_emblem_opacity: '0.72', tile_top: '#5fe0cb', tile_bottom: '#27a894', tile_border: '#8beee0',
+    glyph: '#04110f', accent: '#ffffff',
+    page: '#dfeeea', page_fold: '#3fd0ba', ink: '#0b5c50', mark: '#b26a00', tray: '#f4f8f7'}
   Light: {folder_tab: '#08594e', folder_body: '#0e9482', folder_highlight: '#9fd3c9', folder_highlight_opacity: '0.65',
-    folder_emblem: '#f6f9f8', folder_emblem_opacity: '0.90', tile_top: '#ffffff', tile_bottom: '#e0efeb', tile_border: '#7fc4b7',
-    glyph: '#0b7a6b', accent: '#9a5800'}
+    folder_emblem: '#f6f9f8', folder_emblem_opacity: '0.90', tile_top: '#12a08d', tile_bottom: '#08594e', tile_border: '#08594e',
+    glyph: '#ffffff', accent: '#ffd28a',
+    page: '#ffffff', page_fold: '#0e9482', ink: '#08594e', mark: '#9a5800', tray: '#04070a'}
 folders:
 - glyph: documents
   names: [folder-documents]
@@ -23,6 +25,8 @@ folders:
   names: [folder-templates]
 - glyph: publicshare
   names: [folder-publicshare, folder-public]
+- glyph: remote
+  names: [folder-remote]
 apps:
 - glyph: browser
   names: [org.mozilla.firefox, firefox, web-browser]
@@ -44,3 +48,208 @@ apps:
   names: [multimedia-volume-control]
 - glyph: search
   names: [org.xfce.appfinder, system-search]
+- glyph: cat-accessories
+  names: [applications-accessories, applications-utilities]
+- glyph: cat-development
+  names: [applications-development]
+- glyph: cat-games
+  names: [applications-games]
+- glyph: cat-graphics
+  names: [applications-graphics]
+- glyph: cat-internet
+  names: [applications-internet]
+- glyph: cat-multimedia
+  names: [applications-multimedia]
+- glyph: cat-office
+  names: [applications-office]
+- glyph: cat-other
+  names: [applications-other]
+- glyph: cat-science
+  names: [applications-science]
+- glyph: cat-system
+  names: [applications-system]
+- glyph: cat-education
+  names: [applications-education]
+- glyph: cat-favorites
+  names: [user-bookmarks, emblem-favorite]
+- glyph: cat-recent
+  names: [document-open-recent]
+- glyph: lock
+  names: [system-lock-screen, xfsm-lock]
+- glyph: logout
+  names: [system-log-out, xfsm-logout]
+- glyph: restart
+  names: [system-reboot, xfsm-reboot]
+- glyph: shutdown
+  names: [system-shutdown, xfsm-shutdown]
+- glyph: suspend
+  names: [system-suspend, xfsm-suspend]
+- glyph: hibernate
+  names: [system-hibernate, xfsm-hibernate]
+- glyph: users
+  names: [system-users, xfsm-switch-user]
+- glyph: display
+  names: [org.xfce.settings.display]
+- glyph: appearance
+  names: [org.xfce.settings.appearance]
+- glyph: default-apps
+  names: [org.xfce.settings.default-applications]
+- glyph: sliders
+  names: [org.xfce.settings.editor]
+- glyph: color
+  names: [org.xfce.settings.color]
+- glyph: power
+  names: [org.xfce.powermanager]
+- glyph: bell
+  names: [org.xfce.notification]
+- glyph: panel
+  names: [org.xfce.panel]
+- glyph: session
+  names: [org.xfce.session]
+- glyph: keyboard
+  names: [org.xfce.settings.keyboard]
+- glyph: mouse
+  names: [org.xfce.settings.mouse]
+- glyph: accessibility
+  names: [org.xfce.settings.accessibility]
+- glyph: volman
+  names: [org.xfce.volman]
+- glyph: network
+  names: [preferences-system-network]
+- glyph: bluetooth
+  names: [blueman]
+- glyph: clipboard
+  names: [org.xfce.clipman]
+- glyph: update
+  names: [system-software-update]
+- glyph: harddisk
+  names: [drive-harddisk]
+- glyph: removable
+  names: [drive-removable-media, media-removable, media-flash]
+- glyph: optical
+  names: [drive-optical, media-optical]
+- glyph: trash
+  names: [user-trash]
+- glyph: trash-full
+  names: [user-trash-full]
+- glyph: workgroup
+  names: [network-workgroup, network-server]
+- glyph: computer
+  names: [computer]
+files:
+- glyph: text
+  names: [text-x-generic, text-plain]
+- glyph: image
+  names: [image-x-generic]
+- glyph: audio
+  names: [audio-x-generic]
+- glyph: video
+  names: [video-x-generic]
+- glyph: pdf
+  names: [application-pdf]
+- glyph: archive
+  names: [package-x-generic, application-zip, application-x-compressed-tar]
+- glyph: script
+  names: [text-x-script, application-x-shellscript]
+- glyph: html
+  names: [text-html]
+- glyph: executable
+  names: [application-x-executable]
+- glyph: sheet
+  names: [x-office-spreadsheet]
+- glyph: slides
+  names: [x-office-presentation]
+- glyph: document
+  names: [x-office-document]
+- glyph: unknown
+  names: [unknown, application-octet-stream]
+# Panel tray icons, drawn in the panel's text colour.
+status:
+- glyph: wifi-0
+  names: [network-wireless-signal-none, network-wireless-signal-none-symbolic, nm-signal-00, nm-signal-00-secure]
+- glyph: wifi-1
+  names: [network-wireless-signal-weak, network-wireless-signal-weak-symbolic, nm-signal-25, nm-signal-25-secure]
+- glyph: wifi-2
+  names: [network-wireless-signal-ok, network-wireless-signal-ok-symbolic, nm-signal-50, nm-signal-50-secure]
+- glyph: wifi-3
+  names: [network-wireless-signal-good, network-wireless-signal-good-symbolic, nm-signal-75, nm-signal-75-secure]
+- glyph: wifi-4
+  names: [network-wireless-signal-excellent, network-wireless-signal-excellent-symbolic, network-wireless-connected, network-wireless-connected-symbolic, nm-signal-100, nm-signal-100-secure, nm-device-wireless]
+- glyph: wifi-off
+  names: [network-wireless-offline, network-wireless-offline-symbolic, network-wireless-disabled, network-wireless-disabled-symbolic]
+- glyph: wired
+  names: [network-wired, network-wired-symbolic, network-transmit-receive, network-transmit-receive-symbolic, nm-device-wired]
+- glyph: offline
+  names: [network-offline, network-offline-symbolic, network-wired-offline, network-wired-offline-symbolic, nm-no-connection]
+- glyph: volume-muted
+  names: [audio-volume-muted, audio-volume-muted-symbolic]
+- glyph: volume-low
+  names: [audio-volume-low, audio-volume-low-symbolic]
+- glyph: volume-medium
+  names: [audio-volume-medium, audio-volume-medium-symbolic]
+- glyph: volume-high
+  names: [audio-volume-high, audio-volume-high-symbolic]
+- glyph: battery-0
+  names: [battery-level-0-symbolic]
+- glyph: battery-10
+  names: [battery-level-10-symbolic]
+- glyph: battery-20
+  names: [battery-level-20-symbolic]
+- glyph: battery-30
+  names: [battery-level-30-symbolic]
+- glyph: battery-40
+  names: [battery-level-40-symbolic]
+- glyph: battery-50
+  names: [battery-level-50-symbolic]
+- glyph: battery-60
+  names: [battery-level-60-symbolic]
+- glyph: battery-70
+  names: [battery-level-70-symbolic]
+- glyph: battery-80
+  names: [battery-level-80-symbolic]
+- glyph: battery-90
+  names: [battery-level-90-symbolic]
+- glyph: battery-100
+  names: [battery-level-100-symbolic]
+- glyph: battery-0-charging
+  names: [battery-level-0-charging-symbolic]
+- glyph: battery-10-charging
+  names: [battery-level-10-charging-symbolic]
+- glyph: battery-20-charging
+  names: [battery-level-20-charging-symbolic]
+- glyph: battery-30-charging
+  names: [battery-level-30-charging-symbolic]
+- glyph: battery-40-charging
+  names: [battery-level-40-charging-symbolic]
+- glyph: battery-50-charging
+  names: [battery-level-50-charging-symbolic]
+- glyph: battery-60-charging
+  names: [battery-level-60-charging-symbolic]
+- glyph: battery-70-charging
+  names: [battery-level-70-charging-symbolic]
+- glyph: battery-80-charging
+  names: [battery-level-80-charging-symbolic]
+- glyph: battery-90-charging
+  names: [battery-level-90-charging-symbolic]
+- glyph: battery-100-charging
+  names: [battery-level-100-charging-symbolic]
+- glyph: battery-charged
+  names: [battery-level-100-charged-symbolic, battery-full-charged, battery-full-charged-symbolic]
+- glyph: battery-missing
+  names: [battery-missing, battery-missing-symbolic]
+- glyph: ac-adapter
+  names: [ac-adapter, ac-adapter-symbolic]
+- glyph: bluetooth
+  names: [bluetooth, bluetooth-symbolic, bluetooth-active, bluetooth-active-symbolic, blueman-tray, blueman-active]
+- glyph: bluetooth-off
+  names: [bluetooth-disabled, bluetooth-disabled-symbolic, blueman-disabled]
+- glyph: bell
+  names: [notification, notification-symbolic, notifications, notifications-symbolic]
+- glyph: bell-new
+  names: [notification-new, notification-new-symbolic, notifications-new, notifications-new-symbolic]
+- glyph: bell-off
+  names: [notification-disabled, notification-disabled-symbolic, notifications-disabled, notifications-disabled-symbolic]
+- glyph: bell-off-new
+  names: [notification-disabled-new, notification-disabled-new-symbolic, notification-new-disabled, notification-new-disabled-symbolic, notifications-disabled-new, notifications-disabled-new-symbolic, notifications-new-disabled, notifications-new-disabled-symbolic]
+- glyph: clipboard
+  names: [org.xfce.clipman-symbolic, edit-paste-symbolic, clipman-symbolic]

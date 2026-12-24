@@ -1,0 +1,13 @@
+{# File type: a page with a folded corner; colors from the palette in icons.yml. #}
+{% set c = palette %}
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <style>
+    .d { fill: {{ c.ink }}; }
+    .a { fill: {{ c.mark }}; }
+    .ds { fill: none; stroke: {{ c.ink }}; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+    .as { fill: none; stroke: {{ c.mark }}; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+  </style>
+  <path d="M16 4h22l16 16v36a4 4 0 0 1-4 4H16a4 4 0 0 1-4-4V8a4 4 0 0 1 4-4z" fill="{{ c.page }}" stroke="{{ c.page_fold }}" stroke-width="1.5"/>
+  <path d="M38 4l16 16H42a4 4 0 0 1-4-4z" fill="{{ c.page_fold }}"/>
+{{ glyph | indent(2, first=true) }}
+</svg>
