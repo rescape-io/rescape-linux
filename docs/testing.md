@@ -218,3 +218,17 @@ fixes.
 | Hung taskbar | `xfce4-panel` ignored the stop on 2 of about 5 switches, for 90 seconds each. The unit now stops waiting after 3. With that limit set by hand, 7 switches did not hang, so it was not seen to act |
 | Screenshots | Taken on the first build, with the taskbar settings of the release applied by hand |
 | Not tried | An image built from the final commit, the volume message (the VM has no sound device), manual partitioning, install next to another system, an offline install, Wi-Fi, Steam, real hardware |
+
+### Image from `main` at ee49f1b, 2026-12-25
+
+Built with `iso/build.sh` on VM 200 and installed twice on VM 201. The image is 1,725,298,688 bytes.
+
+| Check | Result |
+|---|---|
+| Encrypted install | One passphrase at boot; the boot menu says "Rescape Linux"; login works |
+| Wallpaper | Choosing by clicking in Settings, then Desktop, works and follows light and dark and the lock screen |
+| Desktop right-click menu | Lists applications only, with no way to change the wallpaper |
+| Update and undo | The update succeeds; `snapper undochange` brings back a removed program |
+| Light and dark switch | 7 taskbar restarts took about a second or less; an open terminal stayed open; no failed units |
+| Offline, unencrypted install | Installs without a network and has Firefox; Text Editor downloads after connecting |
+| Not tried | A snapshot boot on this image, the volume message, manual partitioning, install next to another system, Wi-Fi, Steam, real hardware |
