@@ -39,6 +39,7 @@ package() {
   cp -R files/icons/Rescape-Dark files/icons/Rescape-Light "$share/icons/"
   install -m644 -t "$share/backgrounds/rescape" files/wallpapers/*.jpg
   install -m644 -t "$share/fonts/rescape" files/fonts/*.ttf
+  install -Dm644 files/fonts/OFL.txt "$share/licenses/rescape-linux/PlusJakartaSans-OFL.txt"
   install -m644 -t "$share/applications" files/session/rescape-theme-toggle.desktop
   install -m644 -t "$share/wayland-sessions" files/session/rescape.desktop files/session/rescape_labwc.desktop
   install -Dm644 -t "$share/rescape-linux/data/applications" files/hidden/*

@@ -4,4 +4,4 @@ Copyright 2020 The Plus Jakarta Sans Project Authors (https://github.com/tokotyp
 
 Licensed under the SIL Open Font License, Version 1.1: https://openfontlicense.org
 
-Before this repository is made public or the fonts are given to anyone else, add the full licence text beside them.
+The full text is in [OFL.txt](OFL.txt) and is installed with the package.
