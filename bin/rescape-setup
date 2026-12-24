@@ -4,6 +4,8 @@
 #   rescape-setup --offline  inside the installer: nothing is started; downloads and installs drivers if online
 #   rescape-setup --drivers  only the graphics drivers (updates the system if an NVIDIA driver is needed)
 #   rescape-setup --apps     only the Flatpak apps (first boot after installing)
+#   rescape-setup --updates | --no-updates
+#                            get new versions of Rescape Linux with `pacman -Syu`, or not
 set -euo pipefail
 
 [[ $EUID -eq 0 ]] || { echo "run with sudo" >&2; exit 1; }
@@ -61,6 +63,18 @@ drivers() {
   fi
 }
 
+# Our package repository, for this package only. One line in pacman.conf, so that its address can change with an update.
+# It must be last: pacman takes a package from the first repository that has it.
+include='Include = /usr/share/rescape-linux/pacman/rescape.conf'
+updates_off() {
+  sed -i "\\|^$include\$|d" /etc/pacman.conf
+}
+updates_on() {
+  pacman-key --populate rescape
+  updates_off
+  printf '%s\n' "$include" >>/etc/pacman.conf
+}
+
 now=(--now)
 snapper=(snapper)
 case ${1:-} in
@@ -77,8 +91,21 @@ case ${1:-} in
     apps
     exit
     ;;
+  --updates)
+    rm -f /var/lib/rescape-linux/no-updates
+    updates_on
+    echo "Rescape Linux now updates with: sudo pacman -Syu"
+    exit
+    ;;
+  --no-updates)
+    updates_off
+    # So that the next full run does not turn them on again.
+    install -Dm644 /dev/null /var/lib/rescape-linux/no-updates
+    echo "Rescape Linux no longer updates with the system. Turn it on again with: sudo rescape-setup --updates"
+    exit
+    ;;
   *)
-    echo "usage: rescape-setup [--offline|--drivers|--apps]" >&2
+    echo "usage: rescape-setup [--offline|--drivers|--apps|--updates|--no-updates]" >&2
     exit 2
     ;;
 esac
@@ -162,6 +189,8 @@ elif ! apps; then
   echo "Flatpak apps not installed yet; enabled rescape-firstboot.service to retry on next boot." >&2
   systemctl enable rescape-firstboot.service
 fi
+[[ -f /var/lib/rescape-linux/no-updates ]] || updates_on
+
 # What this run set up, so that a package upgrade can tell when to ask for another.
 install -d /var/lib/rescape-linux
 sha256sum /usr/bin/rescape-setup /usr/share/rescape-linux/greetd/* >/var/lib/rescape-linux/setup.sha256

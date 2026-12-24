@@ -26,6 +26,7 @@
     </a>
     <nav aria-label="Elsewhere">
       <a href="/docs/install.html">Docs</a>
+      <a href="https://github.com/rescape-io/rescape-linux">GitHub</a>
       <a href="https://rescape.io">rescape.io</a>
     </nav>
   </div>
@@ -51,7 +52,7 @@
 <main id="main">
   <section class="hero" id="top">
     <div class="wrap">
-      <p><a class="eyebrow" href="#status">Early preview · version 0.2.0</a></p>
+      <p><a class="eyebrow" href="#status">Early preview · version 0.3.0</a></p>
       <h1>Open the lid.<br><em>Begin.</em></h1>
       <p class="lede">Some computers greet you with a list of chores. This one greets you with a quiet desktop and the
         few things you reach for. Rescape Linux is a new system for your PC laptop, made to be enjoyed often and
@@ -174,7 +175,7 @@
       <ol class="guide">
         <li>
           <h3>Download Rescape Linux</h3>
-          <p><a class="button primary" href="https://github.com/rescape-io/rescape-linux/releases/download/v0.2.0/rescape-linux-0.2.0-x86_64.iso">Download (1.9&nbsp;GB)</a></p>
+          <p><a class="button primary" href="https://github.com/rescape-io/rescape-linux/releases/download/v0.3.0/rescape-linux-0.3.0-x86_64.iso">Download (1.9&nbsp;GB)</a></p>
         </li>
         <li>
           <h3>Put it on a USB stick</h3>
@@ -212,21 +213,21 @@
           </div>
           <details>
             <summary>Advanced: check the download, or use a terminal</summary>
-            <p>Compare the file with <a href="https://github.com/rescape-io/rescape-linux/releases/download/v0.2.0/SHA256SUMS">SHA256SUMS</a>.</p>
+            <p>Compare the file with <a href="https://github.com/rescape-io/rescape-linux/releases/download/v0.3.0/SHA256SUMS">SHA256SUMS</a>.</p>
             <div class="terminal"><div class="terminal-bar"><span>Linux</span><button type="button" data-copy="cmd-check-linux" hidden>Copy</button></div>
 <pre><code id="cmd-check-linux">sha256sum -c --ignore-missing SHA256SUMS</code></pre></div>
             <div class="terminal"><div class="terminal-bar"><span>Mac</span><button type="button" data-copy="cmd-check-mac" hidden>Copy</button></div>
-<pre><code id="cmd-check-mac">shasum -a 256 rescape-linux-0.2.0-x86_64.iso</code></pre></div>
+<pre><code id="cmd-check-mac">shasum -a 256 rescape-linux-0.3.0-x86_64.iso</code></pre></div>
             <div class="terminal"><div class="terminal-bar"><span>Windows PowerShell</span><button type="button" data-copy="cmd-check-win" hidden>Copy</button></div>
-<pre><code id="cmd-check-win">Get-FileHash .\rescape-linux-0.2.0-x86_64.iso</code></pre></div>
+<pre><code id="cmd-check-win">Get-FileHash .\rescape-linux-0.3.0-x86_64.iso</code></pre></div>
             <p>Writing from a terminal erases the target you name. Check it twice.</p>
             <div class="terminal"><div class="terminal-bar"><span>Linux (replace sdX)</span><button type="button" data-copy="cmd-write-linux" hidden>Copy</button></div>
 <pre><code id="cmd-write-linux">lsblk -d -o NAME,SIZE,MODEL,TRAN
-sudo dd if=rescape-linux-0.2.0-x86_64.iso of=/dev/sdX bs=4M status=progress conv=fsync</code></pre></div>
+sudo dd if=rescape-linux-0.3.0-x86_64.iso of=/dev/sdX bs=4M status=progress conv=fsync</code></pre></div>
             <div class="terminal"><div class="terminal-bar"><span>Mac (replace N)</span><button type="button" data-copy="cmd-write-mac" hidden>Copy</button></div>
 <pre><code id="cmd-write-mac">diskutil list external physical
 diskutil unmountDisk /dev/diskN
-sudo dd if=rescape-linux-0.2.0-x86_64.iso of=/dev/rdiskN bs=4m</code></pre></div>
+sudo dd if=rescape-linux-0.3.0-x86_64.iso of=/dev/rdiskN bs=4m</code></pre></div>
             <p>On Windows you can also use <a href="https://rufus.ie">Rufus</a> and choose <em>DD Image mode</em> if asked.</p>
           </details>
         </li>
@@ -260,7 +261,7 @@ sudo dd if=rescape-linux-0.2.0-x86_64.iso of=/dev/rdiskN bs=4m</code></pre></div
       <details class="tech">
         <summary>For technical readers</summary>
         <p>Rescape Linux is one package of theme and settings on Arch Linux, with Xfce on Wayfire and a Labwc fallback. Apps come
-          from Flatpak. It needs UEFI; updates take btrfs snapshots, and old ones are cleared.</p>
+          from Flatpak. It needs UEFI; updates are signed and take btrfs snapshots, and old ones are cleared.</p>
         <p><a href="/docs/install.html">Install guide</a> · <a href="/docs/testing.html">Test record</a> ·
           <a href="/docs/decisions.html">Decisions</a> · <a href="/docs/design.html">Design</a> · <a href="https://github.com/rescape-io/rescape-linux">Source code</a></p>
         <p>On an existing Arch Linux:</p>

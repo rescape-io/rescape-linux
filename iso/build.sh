@@ -1,5 +1,5 @@
 #!/bin/bash
-# Build the installer image: out/rescape-linux-<date>-x86_64.iso
+# Build the installer image: out/rescape-linux-<version>-x86_64.iso
 set -euo pipefail
 
 [[ $EUID -ne 0 ]] || { echo "run as a normal user; sudo is used where needed" >&2; exit 1; }
@@ -26,10 +26,10 @@ branding=$work/profile/airootfs/etc/calamares/branding/rescape
 cp "$root"/files/brand/rescape-icon-dark.svg "$root"/files/brand/rescape-wordmark-dark.svg "$branding/"
 
 sudo mkarchiso -v -r -w "$work/mkarchiso" -o "$work/out" "$work/profile"
-for iso in "$work"/out/*.iso; do
-  sudo chown "$(id -u):$(id -g)" "$iso"
-  mv "$iso" "$out/"
-done
+# Named after the version, as the website links it.
+version=$(sed -n 's/^pkgver=//p' "$root/PKGBUILD")
+sudo chown "$(id -u):$(id -g)" "$work"/out/*.iso
+mv "$work"/out/*.iso "$out/rescape-linux-$version-x86_64.iso"
 # For updating an installed system: sudo pacman -U <file>.
 cp "$work"/repo/rescape-linux-*.pkg.tar.* "$out/"
 (cd "$out" && sha256sum rescape-linux-*.iso rescape-linux-*.pkg.tar.* >SHA256SUMS)

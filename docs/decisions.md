@@ -12,7 +12,7 @@ Taken 2026-12-23.
 | Flatpak only | One way to install apps, separate from the system | Apps follow light and dark but not the whole theme |
 | Graphical installer (archiso + Calamares) | Easy to install | The largest upkeep job: rebuilt and sometimes fixed |
 | No `pixdecor` | It runs inside the compositor and needs rebuilding with each Wayfire release | Apps draw their own frames instead; one that cannot has none |
-| No package registry or build server | Less to run | Rescape updates are `git pull && makepkg -si` |
+| Updates from a signed package repository, as files on a GitHub release; no build server | Fixes reach installed computers with `pacman -Syu`. Anyone can download from GitHub, and it is one less server of ours to keep up: `pacman` updates nothing if one repository cannot be reached | A signing key to keep safe ([release.md](release.md)); while GitHub is down, nothing updates |
 | Test in a Proxmox VM, no spare PC | Nothing extra to set up | Suspend, monitor replug, real graphics and smooth motion are not tested |
 | Laptops from the first release: `power-profiles-daemon` and `xfce4-power-manager` | Official packages with a settings window; TLP conflicts with the first and needs tuning per model | systemd must keep the lid and buttons, or closing the lid only locks |
 | Power off at 2% battery, no hibernation | Hibernation needs a resume setup that snapshots and a swap file make fragile | Sleep still uses battery; a laptop left asleep for days shuts down |
