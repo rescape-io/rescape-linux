@@ -6,7 +6,7 @@ Taken 2026-12-23.
 |---|---|---|
 | Arch Linux | Current Wayfire is an official package. Debian 13 ships 0.9.0 and Ubuntu 26.04 ships 0.10.0, both without later crash fixes; Ubuntu 26.10 removed Wayfire | Arch is not stable in the Debian sense |
 | Wayfire | Animations and blur | A compositor crash closes every app, so Labwc stays as a fallback |
-| Live mirrors, no tested snapshot channel | A channel needs weekly work | An Arch breakage can reach a machine before we know of it |
+| A tried date of Arch, being proven (2026-12-25): a lab rehearses each day of Arch's archive on VMs, and computers take the approved day from Arch. We do not mirror Arch. Until it works, live mirrors | An Arch breakage can reach a machine before we know of it. A machine does the weekly work that ruled out a channel before | Waits when the archive is down; real hardware is not tried until the lab has a laptop |
 | Snapshots and `linux-lts` | A bad update can be undone | Needs btrfs and GRUB on PCs |
 | Keep 10 snapshots and three versions of each package; check the disk monthly | Old updates otherwise fill a small disk. Arch's own timers do it | Only about the last five updates can be undone |
 | `firewalld`, on for everyone, with its own `public` zone | Company and public networks are not trusted. An official package that works with NetworkManager, and no rules of ours to keep | Printer discovery and receiving files need a service allowed by hand |
@@ -31,5 +31,9 @@ Taken 2026-12-23.
 Disk encryption is an option in the installer, off by default: LUKS1 with `/boot` inside, so that GRUB can boot a
 snapshot with its own kernel.
 Planned: encryption will later be the only choice. No date is set, and computers installed without it stay as they are.
+
+The promise, for people leaving Windows who never want a terminal: **every system update is tried before it reaches
+yours**. It is not made in public until the rehearsal has run for 30 days. System updates are Arch's packages, not Flatpak
+apps or packages a user adds. [testing.md](testing.md) says how far the proof is.
 
 Not decided: the Raspberry Pi base (Raspberry Pi OS with our look, or Arch Linux ARM).
