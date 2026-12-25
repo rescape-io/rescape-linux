@@ -12,13 +12,13 @@ StateDirectoryMode=0755
 Nice=10
 IOSchedulingClass=idle
 TimeoutStartSec=30min
-# It only reads the system. Its own notes are all it writes.
+# It only reads the system. Its own notes are all it writes. ProtectKernelModules would hide /usr/lib/modules,
+# which the restart check looks at.
 ProtectSystem=strict
 ProtectHome=yes
 PrivateTmp=yes
 PrivateDevices=no
 ProtectKernelTunables=yes
-ProtectKernelModules=yes
 ProtectControlGroups=yes
 NoNewPrivileges=yes
 RestrictSUIDSGID=yes
