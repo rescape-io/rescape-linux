@@ -5,5 +5,9 @@
   become: true
   # A later failure must not drop a waiting reload, such as the audit rules.
   force_handlers: true
+  vars:
+    # Without pipelining, newer systemd adds terminal codes to module output and Ansible warns on every task.
+    ansible_pipelining: true
+    ansible_python_interpreter: /usr/bin/python
   roles:
     - role: rescape

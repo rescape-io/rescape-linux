@@ -6,6 +6,9 @@
   serial: [1, "100%"]
   any_errors_fatal: true
   vars:
+    # Without pipelining, newer systemd adds terminal codes to module output and Ansible warns on every task.
+    ansible_pipelining: true
+    ansible_python_interpreter: /usr/bin/python
     rescape_reboot: false
   tasks:
     - name: Update the system and Rescape Linux
