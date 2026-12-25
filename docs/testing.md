@@ -218,3 +218,18 @@ fixes.
 | Hung taskbar | `xfce4-panel` ignored the stop on 2 of about 5 switches, for 90 seconds each. The unit now stops waiting after 3. With that limit set by hand, 7 switches did not hang, so it was not seen to act |
 | Screenshots | Taken on the first build, with the taskbar settings of the release applied by hand |
 | Not tried | An image built from the final commit, the volume message (the VM has no sound device), manual partitioning, install next to another system, an offline install, Wi-Fi, Steam, real hardware |
+
+## Raspberry Pi image, 2026-12-25
+
+`make pi-image` in a privileged Arch Linux ARM container on an M4 Mac, twice in a row; no mounts were left behind.
+The image is 1.4 GB. **It has not run on a Raspberry Pi.**
+
+| Check | Result |
+|---|---|
+| Contents | No passwords, SSH host keys, package keyring or machine ID; root is locked; Pi 4 boot files and Wi-Fi firmware present |
+| First start, under `systemd-nspawn` | The questions work; wrong entries are asked again. Stopped at the password, it asks again and finishes. The next start asks nothing |
+| Settings | Keyboard (also for the desktop), time zone, computer name, user in `wheel` and the package keys are set |
+| Filling a card | The growing step, run on its own, took a 7 GB image to 14 GB |
+| Failed in the container | The login screen (`greetd` cannot lock memory there), remounting `/`, and the app download (the image cannot grow there, so it ran out of space) |
+| Not tried | Booting on a Pi: kernel, graphics, login screen, desktop, Wi-Fi, Bluetooth, sound, updates and undo |
+

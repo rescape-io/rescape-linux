@@ -15,7 +15,7 @@ the image or install on Arch, see [docs/install.md](docs/install.md).
 | Apps | Flatpak, and Arch's Firefox on the image. No Snap, no AUR packages on an installed system |
 | Laptops | Power saver on battery, dimming, screen off, suspend on lid close or idle, low battery warning ([details](docs/install.md#power)) |
 | Undo | btrfs snapshot before every system update, selectable at boot |
-| Hardware | PCs with UEFI and Intel, AMD or NVIDIA graphics. Raspberry Pi 5 and 4 later. MacBook Air M1: [being tried](docs/mac.md) |
+| Hardware | PCs with UEFI and Intel, AMD or NVIDIA graphics. Raspberry Pi 4: [being tried](docs/raspberry-pi.md). MacBook Air M1: [being tried](docs/mac.md) |
 
 ## Order of work
 

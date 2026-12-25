@@ -64,6 +64,12 @@ gh release create v0.3.0 --repo rescape-io/rescape-linux --title 'Rescape Linux 
 
 Publishing it also publishes the website, whose download links name the new version. GitHub takes files up to 2 GiB.
 
+## The Raspberry Pi image
+
+On Arch Linux ARM (aarch64), with the same commit checked out, run `make pi-image`. Copy the `.img.xz` and its
+`.sha256` from `out/` and add them to the version's release. Publish it only once that image has passed the trial in
+[raspberry-pi.md](raspberry-pi.md) on a real Pi 4.
+
 ## If the key leaks
 
 Sign a last release that brings a new key and names the old one in `files/keyring/rescape-revoked`, then tell people to

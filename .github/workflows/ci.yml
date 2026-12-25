@@ -10,7 +10,7 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - run: shellcheck bin/* iso/build.sh site/build.sh tools/*.sh iso/profile/airootfs/usr/share/rescape-live/finish.sh iso/profile/airootfs/usr/local/bin/*
+      - run: shellcheck bin/* iso/build.sh pi/build.sh pi/rootfs/usr/local/lib/rescape-pi/first-start site/build.sh tools/*.sh iso/profile/airootfs/usr/share/rescape-live/finish.sh iso/profile/airootfs/usr/local/bin/*
       - run: shellcheck -s bash -e SC2034,SC2154,SC2164 PKGBUILD rescape-linux.install iso/calamares/PKGBUILD iso/profile/profiledef.sh
   consistency:
     runs-on: ubuntu-24.04
