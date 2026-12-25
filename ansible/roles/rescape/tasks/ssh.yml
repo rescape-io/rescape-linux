@@ -39,3 +39,7 @@
     state: absent
   notify: Reload sshd
   when: not rescape_ssh_keys_only
+
+# Reload now: if a later task fails, a waiting reload is dropped, and the next run sees no change to make.
+- name: Reload sshd now
+  ansible.builtin.meta: flush_handlers

@@ -3,5 +3,7 @@
 - name: Set up managed Rescape Linux PCs
   hosts: rescape_pcs
   become: true
+  # A later failure must not drop a waiting reload, such as the audit rules.
+  force_handlers: true
   roles:
     - role: rescape
