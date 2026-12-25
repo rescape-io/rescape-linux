@@ -8,10 +8,12 @@ mirror=${MIRROR:-https://geo.mirror.pkgbuild.com}
 
 # rescape-setup, iso/build.sh and the Ansible role install these by name; the rest of theirs is in packages.x86_64.
 # The Ansible role (ansible/) installs audit, libpwquality, openssh and python.
-wanted='archiso audit base-devel libpwquality nvidia-open nvidia-open-lts openssh python vulkan-nouveau'
+# Rescape Guard installs clamav when someone asks for the scan.
+wanted='archiso audit base-devel clamav libpwquality nvidia-open nvidia-open-lts openssh python vulkan-nouveau'
 for file in PKGBUILD iso/calamares/PKGBUILD; do
   # shellcheck disable=SC2016
-  deps=$(bash -euc 'makedepends=(); source "$1"; echo "${depends[@]}" "${makedepends[@]}"' _ "./$file")
+  deps=$(bash -euc 'depends=(); makedepends=(); _desktop=(); _guard=(); source "$1"
+    echo "${depends[@]}" "${makedepends[@]}" "${_desktop[@]}" "${_guard[@]}"' _ "./$file")
   wanted+=" $deps"
 done
 wanted+=" $(grep -vE '^(#|$)' iso/profile/packages.x86_64 | paste -sd' ')"
@@ -25,7 +27,7 @@ for repo in core extra; do
 done
 sort -u "$dir/names" >"$dir/have"
 # Built here, not by Arch.
-printf '%s\n' calamares rescape-linux >"$dir/ours"
+printf '%s\n' calamares rescape-guard rescape-linux >"$dir/ours"
 missing=$(comm -23 <(echo "$wanted") "$dir/have" | comm -23 - "$dir/ours")
 if [[ -n $missing ]]; then
   printf 'Not in Arch any more, or renamed:\n%s\n' "$missing" >&2

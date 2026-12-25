@@ -338,3 +338,42 @@ What it needed:
 | Restart | The login screen starts a sign-in for the last Entra user by itself, with an empty user name field |
 | Disabled user | Microsoft refuses the code and no session starts. The login screen keeps waiting, and the name still resolves |
 | Not tried | Wi-Fi and a captive portal, groups, `sshd`, the offline login screen itself, Conditional Access (the tenant has none) |
+
+## Rescape Guard, 2026-12-25 (branch `feat/guard`)
+
+VM 202: Arch cloud image, updated, with both packages built by `makepkg -si`.
+
+Seen to work:
+
+- `rescape-setup` enables the daily check and the firewall. Both are on after a restart.
+- Turning the firewall off, opening a port, adding an account with full control, an empty password and a package from
+  outside the repositories each changed the matching check. Remote login's button and **Undo** worked. A masked firewall
+  was left alone. Without a network, updates showed **Not checked**.
+- A normal user could not write the results or run a fix without a password.
+- The malware scan installed ClamAV, updated its signatures, found the EICAR test file in a folder, counted an unreadable
+  file, could be cancelled and left no process behind.
+- The window by keyboard: a confirmation defaults to **No**, and Escape at the password prompt changes nothing.
+- Updating from the published 0.3.0 through a local repository brought in `rescape-guard`.
+- A masked timer stays masked after `rescape-setup`. Removing the packages left no units, settings or results.
+- `make iso` builds an image with both packages.
+
+Fixed after the first run: a restart wrongly reported as due, the window not opening on a real system, the Flatpak update
+check failing once its cache was old, and two **Open** buttons on a notification.
+
+Not tested: a fix approved with a password typed into the window's prompt, a scan of a
+USB stick, a failed signature update, the window's **Trash** button, the Scan and Hidden pages in light, and real
+hardware. `systemd-analyze security` rates the check's service 7.3 (medium).
+
+### Install from that image
+
+VM 203: a new 32 GB disk, "Erase disk", unencrypted, UEFI without Secure Boot. The session was started with
+`systemd-run` from a debug shell, because no password was typed at the login screen.
+
+Both packages were installed, the timer and the firewall were on, the first check ran about two minutes after boot, and
+the window opened. The kernel settings were in effect.
+
+Found: **Software sources** listed 585 packages as coming from outside the repositories, because a new installation has
+no package lists yet. Fixed, and checked by copying the changed file into the installed system; **no image has been
+built with the fix**.
+
+On a new installation, installing ClamAV from the Scan page fails until the system has been updated once, and says so.

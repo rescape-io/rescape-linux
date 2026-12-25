@@ -74,6 +74,10 @@ apps:
   names: [user-bookmarks, emblem-favorite]
 - glyph: cat-recent
   names: [document-open-recent]
+- glyph: security
+  names: [security-high]
+- glyph: security-alert
+  names: [security-medium, security-low]
 - glyph: lock
   names: [system-lock-screen, xfsm-lock]
 - glyph: logout
