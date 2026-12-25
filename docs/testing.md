@@ -305,3 +305,36 @@ with Rescape Linux's own default file moved aside.
 
 VM 201 hung once in its virtual graphics driver (`virtio_gpu` updating the mouse cursor, `linux-lts` 6.18.71) at the
 login screen, while the pointer was being driven from the host, and had to be powered off. The cause is not known.
+
+## Entra ID sign-in trial, 2026-12-25
+
+VM 200 with the 0.4.0 package and `sssd` 2.13.3, using its `idp` provider with `idp_type = entra_id`. Nothing from the
+trial is in the package.
+
+**Recommendation: do not use it on Rescape's computers yet.** Signing in works, unlocking did not, and there is no
+offline sign-in. Every computer would also hold a secret that can read all users and groups.
+
+What it needed:
+
+- An app registration with the Microsoft Graph application permissions `User.Read.All` and `GroupMember.Read.All`,
+  delegated `User.Read`, admin consent and a client secret.
+- "Allow public client flows" turned on. With it off, no sign-in finished.
+- `idp_request_timeout` above its default of 10 seconds. It was raised to 60 and then 300. It was changed in the same
+  round as the setting above, so which of the two the first sign-in needed is not isolated.
+- `pam_localuser.so` skipping `pam_sss.so` in the account rules of `system-auth`. Without it, local accounts could not
+  use `sudo` while SSSD was stopped.
+- `fallback_homedir = /home/%f`. With `%u`, an Entra user got the same home folder as a local user of that name.
+
+| Check | Result |
+|---|---|
+| Looking up a user | Works |
+| First login | Works: the desktop starts and the home folder is private to the user. A new user's forced password change interrupts the code sign-in, which then has to be repeated |
+| The code on the login screen | Shows for a few seconds and disappears |
+| Unlock | Never completed. The lock screen starts waiting as soon as it shows the code, so the time limit runs while the user is still signing in. Once Microsoft had issued the token, the screen stayed locked and nothing logged why |
+| Codes on the lock screen | Each attempt adds a message with its code, and old ones stay |
+| Offline, locked screen | No new code; the screen stays locked |
+| Offline, sign-in through PAM | No code; still waiting when stopped after 100 seconds. The user's name still resolves |
+| Local account | Signs in offline and with SSSD stopped |
+| Restart | The login screen starts a sign-in for the last Entra user by itself, with an empty user name field |
+| Disabled user | Microsoft refuses the code and no session starts. The login screen keeps waiting, and the name still resolves |
+| Not tried | Wi-Fi and a captive portal, groups, `sshd`, the offline login screen itself, Conditional Access (the tenant has none) |
