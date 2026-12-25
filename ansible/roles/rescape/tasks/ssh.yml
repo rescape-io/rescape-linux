@@ -1,0 +1,41 @@
+---
+- name: Find the administrator's home
+  ansible.builtin.getent:
+    database: passwd
+    key: "{{ ansible_facts['env']['SUDO_USER'] | default(ansible_user) }}"
+  when: rescape_ssh_keys_only
+
+- name: Look for the administrator's key
+  ansible.builtin.stat:
+    path: "{{ (ansible_facts['getent_passwd'].values() | first)[4] }}/.ssh/authorized_keys"
+  register: rescape_key
+  when: rescape_ssh_keys_only
+
+- name: Refuse to turn off password login without a key
+  ansible.builtin.assert:
+    that:
+      - rescape_key.stat.exists and rescape_key.stat.size > 0
+      - ansible_facts['env']['SUDO_USER'] | default('root') != 'root'
+    fail_msg: Connect as an administrator who has an SSH key in ~/.ssh/authorized_keys, and use sudo.
+    quiet: true
+  when: rescape_ssh_keys_only
+
+- name: Allow only SSH keys, and no root login
+  ansible.builtin.copy:
+    dest: /etc/ssh/sshd_config.d/10-rescape.conf
+    mode: "0644"
+    content: |
+      # Managed by Ansible (Rescape Linux).
+      PermitRootLogin no
+      PasswordAuthentication no
+      KbdInteractiveAuthentication no
+    validate: sshd -t -f %s
+  notify: Reload sshd
+  when: rescape_ssh_keys_only
+
+- name: Allow SSH passwords again
+  ansible.builtin.file:
+    path: /etc/ssh/sshd_config.d/10-rescape.conf
+    state: absent
+  notify: Reload sshd
+  when: not rescape_ssh_keys_only

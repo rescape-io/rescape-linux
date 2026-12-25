@@ -1,0 +1,7 @@
+---
+# Set up managed PCs: ansible-playbook -i <inventory> ansible/site.yml (docs/managed.md)
+- name: Set up managed Rescape Linux PCs
+  hosts: rescape_pcs
+  become: true
+  roles:
+    - role: rescape

@@ -1,0 +1,58 @@
+---
+- name: Make the folder for the lock time
+  ansible.builtin.file:
+    path: /etc/systemd/user/rescape-idle.service.d
+    state: directory
+    mode: "0755"
+
+# Applies from each person's next login.
+- name: Set the lock time
+  ansible.builtin.copy:
+    dest: /etc/systemd/user/rescape-idle.service.d/50-rescape.conf
+    mode: "0644"
+    content: |
+      # Managed by Ansible (Rescape Linux).
+      [Service]
+      ExecStart=
+      ExecStart=/usr/bin/swayidle -w timeout {{ rescape_lock_after_seconds | int }} rescape-lock before-sleep rescape-lock lock rescape-lock
+  when: rescape_lock_after_seconds | int > 0
+
+- name: Leave the lock time to Rescape Linux
+  ansible.builtin.file:
+    path: /etc/systemd/user/rescape-idle.service.d/50-rescape.conf
+    state: absent
+  when: rescape_lock_after_seconds | int == 0
+
+# A locked Xfce channel is read from this file alone, so it is a copy of the whole default file of the installed version.
+- name: Read the default power settings
+  ansible.builtin.slurp:
+    src: /usr/share/rescape-linux/xdg/xfce4/xfconf/xfce-perchannel-xml/xfce4-power-manager.xml
+  register: rescape_power
+  when: rescape_lock_power_settings
+
+- name: Make the folder for locked settings
+  ansible.builtin.file:
+    path: /etc/xdg/xfce4/xfconf/xfce-perchannel-xml
+    state: directory
+    mode: "0755"
+  when: rescape_lock_power_settings
+
+- name: Lock the power settings
+  ansible.builtin.copy:
+    dest: /etc/xdg/xfce4/xfconf/xfce-perchannel-xml/xfce4-power-manager.xml
+    mode: "0644"
+    content: "{{ rescape_power.content | b64decode | replace(rescape_channel, rescape_channel[:-1] ~ ' locked=\"*\">') }}"
+  vars:
+    rescape_channel: '<channel name="xfce4-power-manager" version="1.0">'
+  when: rescape_lock_power_settings
+
+- name: Check that the file is locked
+  ansible.builtin.command: grep -q 'locked="\*"' /etc/xdg/xfce4/xfconf/xfce-perchannel-xml/xfce4-power-manager.xml
+  changed_when: false
+  when: rescape_lock_power_settings and not ansible_check_mode
+
+- name: Unlock the power settings
+  ansible.builtin.file:
+    path: /etc/xdg/xfce4/xfconf/xfce-perchannel-xml/xfce4-power-manager.xml
+    state: absent
+  when: not rescape_lock_power_settings

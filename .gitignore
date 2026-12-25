@@ -14,3 +14,9 @@ SHA256SUMS
 *.key
 *.pem
 .env
+
+# Real Ansible inventories name computers and people.
+ansible/inventory*
+!ansible/inventory.example.yml
+ansible/group_vars/
+ansible/host_vars/

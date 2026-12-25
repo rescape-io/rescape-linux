@@ -232,3 +232,9 @@ Built with `iso/build.sh` on VM 200 and installed twice on VM 201. The image is 
 | Light and dark switch | 7 taskbar restarts took about a second or less; an open terminal stayed open; no failed units |
 | Offline, unencrypted install | Installs without a network and has Firefox; Text Editor downloads after connecting |
 | Not tried | A snapshot boot on this image, the volume message, manual partitioning, install next to another system, Wi-Fi, Steam, real hardware |
+
+## Firewall and managed computers, 2026-12-25
+
+**Not tried on any Rescape Linux computer.** The playbooks pass `ansible-lint` and a syntax check, and a two-host trial
+showed that a failure on the first one stops `update.yml`'s way of running before the second. The firewall, every task
+of the role and the update itself are untested.

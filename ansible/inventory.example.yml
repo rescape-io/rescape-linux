@@ -1,0 +1,19 @@
+---
+# Copy this to a private repository: it names your computers and people. See docs/managed.md.
+rescape_pcs:
+  hosts:
+    pc-one:
+      ansible_host: 192.0.2.11
+    pc-two:
+      ansible_host: 192.0.2.12
+  vars:
+    ansible_user: admin
+    # People who log in. None of them may use sudo. Keep each hash in Ansible Vault:
+    #   openssl passwd -6 | ansible-vault encrypt_string --stdin-name password
+    rescape_users:
+      - name: asha
+        comment: Asha Example
+        password: "{{ vault_asha_password }}"
+    # People who left. Their accounts are locked and their files stay.
+    rescape_leavers:
+      - ravi

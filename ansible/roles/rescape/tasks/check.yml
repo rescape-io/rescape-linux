@@ -1,0 +1,32 @@
+---
+- name: Find Rescape Linux
+  ansible.builtin.command: pacman -Q rescape-linux
+  register: rescape_version
+  changed_when: false
+  check_mode: false
+
+- name: Find the administrators
+  ansible.builtin.command: id -nG -- {{ item | quote }}
+  loop: "{{ (rescape_users | map(attribute='name') | list) + rescape_leavers }}"
+  register: rescape_groups
+  changed_when: false
+  check_mode: false
+  # A person who has no account yet is in no group.
+  failed_when: false
+
+- name: Refuse to touch an administrator
+  ansible.builtin.assert:
+    that:
+      - item.item not in ['root', ansible_user | default(''), ansible_facts['env']['SUDO_USER'] | default('')]
+      - "'wheel' not in item.stdout.split()"
+    fail_msg: "{{ item.item }} is an administrator. rescape_users and rescape_leavers are for other people."
+    quiet: true
+  loop: "{{ rescape_groups.results }}"
+  loop_control:
+    label: "{{ item.item }}"
+
+- name: Refuse a name that is both a user and a leaver
+  ansible.builtin.assert:
+    that: rescape_users | map(attribute='name') | intersect(rescape_leavers) | length == 0
+    fail_msg: A name is in both rescape_users and rescape_leavers.
+    quiet: true
