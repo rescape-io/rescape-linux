@@ -327,6 +327,20 @@ Seen to work:
 Fixed after the first run: a restart wrongly reported as due, the window not opening on a real system, the Flatpak update
 check failing once its cache was old, and two **Open** buttons on a notification.
 
-Not tested: an installation from that image, a fix approved with a password typed into the window's prompt, a scan of a
+Not tested: a fix approved with a password typed into the window's prompt, a scan of a
 USB stick, a failed signature update, the window's **Trash** button, the Scan and Hidden pages in light, and real
 hardware. `systemd-analyze security` rates the check's service 7.3 (medium).
+
+### Install from that image
+
+VM 203: a new 32 GB disk, "Erase disk", unencrypted, UEFI without Secure Boot. The session was started with
+`systemd-run` from a debug shell, because no password was typed at the login screen.
+
+Both packages were installed, the timer and the firewall were on, the first check ran about two minutes after boot, and
+the window opened. The kernel settings were in effect.
+
+Found: **Software sources** listed 585 packages as coming from outside the repositories, because a new installation has
+no package lists yet. Fixed, and checked by copying the changed file into the installed system; **no image has been
+built with the fix**.
+
+On a new installation, installing ClamAV from the Scan page fails until the system has been updated once, and says so.

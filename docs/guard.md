@@ -27,7 +27,8 @@ Advice can be hidden, and is then kept under **Hidden**. A problem cannot.
 ## Scan for malware
 
 The **Scan** page checks Downloads, a folder or a USB stick with [ClamAV](https://www.clamav.net). It is not installed
-until you ask there, needs about 180 MB plus its signatures, and runs only when you scan. It updates its signatures first,
+until you ask there, needs about 180 MB plus its signatures, and runs only when you scan. On a new installation,
+update the computer once first. It updates its signatures first,
 reads your files without network access, and never removes anything by itself. You can move a file it found to the Trash.
 
 It finds malware it already knows, much of it made for Windows. A scan that finds nothing does not prove that a file is
