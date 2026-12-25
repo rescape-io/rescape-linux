@@ -42,7 +42,8 @@ The decisions behind this are in [docs/decisions.md](docs/decisions.md); the loo
 - `ansible/`: playbooks for managed computers ([docs/managed.md](docs/managed.md)).
 - `tools/`: renders the icon themes (`python3 tools/render-icons.py`); the output is committed.
   `tools/check-versions.sh` and `tools/check-packages.sh` are what CI runs: one version everywhere, and Arch still has
-  every package we need (weekly).
+  every package we need (weekly). `tools/rehearse.sh` tries an Arch
+  update on a test VM ([docs/testing.md](docs/testing.md)).
 - `docs/`: install, testing, releases, decisions and design. Also published on the website.
 - `site/`: the landing page. `site/build.sh <folder>` builds it with the docs (needs `pandoc`).
 
