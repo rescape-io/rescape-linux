@@ -1,0 +1,44 @@
+---
+# Update managed PCs. The first one goes alone: if it fails, the rest are not touched.
+- name: Update managed Rescape Linux PCs
+  hosts: rescape_pcs
+  become: true
+  serial: [1, "100%"]
+  any_errors_fatal: true
+  vars:
+    # Without pipelining, newer systemd adds terminal codes to module output and Ansible warns on every task.
+    ansible_pipelining: true
+    ansible_python_interpreter: /usr/bin/python
+    rescape_reboot: false
+  tasks:
+    - name: Update the system and Rescape Linux
+      ansible.builtin.command: pacman -Syu --noconfirm --noprogressbar
+      register: update_system
+      changed_when: "'there is nothing to do' not in update_system.stdout"
+
+    - name: Update the apps
+      ansible.builtin.command: flatpak update --system --noninteractive
+      register: update_apps
+      changed_when: update_apps.stdout is not search('Nothing to (do|update)')
+
+    - name: Check whether rescape-setup has to run again
+      ansible.builtin.command: sha256sum --check --status /var/lib/rescape-linux/setup.sha256
+      register: update_setup
+      changed_when: false
+      failed_when: false
+
+    - name: Check whether the running kernel was replaced
+      ansible.builtin.stat:
+        path: "/usr/lib/modules/{{ ansible_facts['kernel'] }}"
+      register: update_modules
+
+    - name: Restart
+      ansible.builtin.reboot:
+      when: rescape_reboot | bool and not update_modules.stat.exists
+
+    - name: Say what is left to do
+      ansible.builtin.debug:
+        msg: >-
+          {{ 'Run "sudo rescape-setup" on this PC. ' if update_setup.rc != 0 else '' }}{{
+          'Restart this PC.' if not update_modules.stat.exists and not (rescape_reboot | bool) else '' }}
+      when: update_setup.rc != 0 or (not update_modules.stat.exists and not (rescape_reboot | bool))

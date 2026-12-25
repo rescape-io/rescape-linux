@@ -41,8 +41,10 @@ check() {
   echo "$name has all $(wc -l <<<"$wanted" | tr -d ' ') packages."
 }
 
-# rescape-setup and the image builds install some by name; the rest of theirs is in the package lists.
-check Arch "$mirror/@/os/x86_64" 'core extra' "archiso base-devel nvidia-open nvidia-open-lts vulkan-nouveau
+# rescape-setup, the image builds and the Ansible role install some by name; the rest of theirs is in the package
+# lists. The Ansible role (ansible/) installs audit, libpwquality, openssh and python.
+check Arch "$mirror/@/os/x86_64" 'core extra' "archiso audit base-devel libpwquality nvidia-open nvidia-open-lts
+  openssh python vulkan-nouveau
   $(deps PKGBUILD iso/calamares/PKGBUILD) $(listed iso/profile/packages.x86_64 | paste -sd' ' -)"
 check 'Arch Linux ARM' "$arm_mirror/aarch64/@" 'core extra alarm' "arch-install-scripts base-devel
   $(deps PKGBUILD) $(listed pi/packages | paste -sd' ' -)"

@@ -1,0 +1,30 @@
+---
+- name: Check disk encryption
+  ansible.builtin.shell: |
+    set -o pipefail
+    lsblk -nso TYPE "$(findmnt -nvo SOURCE /)"
+  args:
+    executable: /bin/bash
+  register: rescape_disk
+  changed_when: false
+  check_mode: false
+
+- name: Check the firewall
+  ansible.builtin.command: systemctl is-active firewalld.service  # noqa: command-instead-of-module
+  register: rescape_firewall
+  changed_when: false
+  check_mode: false
+  failed_when: false
+
+- name: Check whether a restart is due
+  ansible.builtin.stat:
+    path: "/usr/lib/modules/{{ ansible_facts['kernel'] }}"
+  register: rescape_modules
+
+- name: Report
+  ansible.builtin.debug:
+    msg:
+      - "{{ rescape_version.stdout }}"
+      - "Disk: {{ 'encrypted' if 'crypt' in rescape_disk.stdout_lines | map('trim') else 'WARNING: not encrypted' }}"
+      - "Firewall: {{ 'on' if rescape_firewall.rc == 0 else 'WARNING: firewalld is not running' }}"
+      - "Restart: {{ 'not needed' if rescape_modules.stat.exists else 'due' }}"

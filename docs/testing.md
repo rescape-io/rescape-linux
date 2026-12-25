@@ -233,6 +233,112 @@ Built with `iso/build.sh` on VM 200 and installed twice on VM 201. The image is 
 | Offline, unencrypted install | Installs without a network and has Firefox; Text Editor downloads after connecting |
 | Not tried | A snapshot boot on this image, the volume message, manual partitioning, install next to another system, Wi-Fi, Steam, real hardware |
 
+## Firewall and managed computers, 2026-12-25
+
+The `ansible/` playbooks are not part of the package. VM 200 and VM 201 were rolled back to their earlier state
+afterwards.
+
+### Firewall on an upgrade
+
+VM 200 with a 0.4.0 package built from `main`, upgraded to the package with the firewall (`pkgrel` raised in the VM's
+copy only).
+
+| Check | Result |
+|---|---|
+| Upgrade | Asks for `sudo rescape-setup`; running it twice works, and `firewalld` is enabled and running |
+| After a restart | Still running, no failed units; SSH from another computer works |
+| A test web server on port 8000 | Reachable from another computer before the upgrade, blocked after it, reachable from the VM itself |
+| Allowing a service | The `firewall-cmd --add-service=mdns` command in [install.md](install.md) works |
+| `ufw` enabled, or `firewalld` masked | `rescape-setup` says so and leaves the firewall off |
+
+### Firewall from the installer
+
+Image built on VM 200 from the firewall change (1,726,683,136 bytes), installed offline on VM 201 with "Erase disk",
+unencrypted.
+
+| Check | Result |
+|---|---|
+| First boot, no network | `firewalld` enabled and running, allowing `ssh` and `dhcpv6-client`; no failed system or user units |
+| After connecting | NetworkManager's interface is in the `public` zone; Text Editor downloads |
+| A test web server on port 8000 | Blocked from another computer while ping works; reachable with `firewalld` stopped |
+| Not tried | An encrypted install, a snapshot boot, `sshd` on this system |
+
+### The `rescape` role
+
+VM 201 installed from the 0.3.0 image, upgraded to the package with the firewall, and prepared as
+[managed.md](managed.md) says. The inventory created two users, later listed one as having left, turned the audit log
+on and allowed only Text Editor from Flathub.
+
+Problems found and fixed. Each fix was tried on the same computer:
+
+- The allowed-apps list failed on a new computer, which has no `/etc/flatpak`, and it stopped updates for installed
+  apps that it left out, Firefox here.
+- Loading the audit rules a second time failed with "Rule exists".
+- After a later task failed, SSH was never reloaded, so passwords were still accepted.
+- ReGreet rewrites its state file without quotes, and the next run then added a user twice and broke the file.
+- Ansible warned on every task.
+
+The power settings lock was removed: a user could still change a setting that Xfce's `locked` attribute covered, also
+with Rescape Linux's own default file moved aside.
+
+| Check | Result |
+|---|---|
+| Run again | Nothing changes |
+| SSH | A key works and password login is refused. Root login with a key on root's account was not tried |
+| Passwords | An 8-character one is refused. `password1234` is accepted: the rule is about length, and Arch's small word list does not have it |
+| Created user | Logs in at the login screen, locks and unlocks |
+| User who left | Locked and expired; the login screen's password check fails |
+| Screen lock | `swayidle` runs with the 300-second timeout |
+| Firefox (Flatpak) | `about:policies` lists both policies, read with a headless screenshot. First start still asks to accept Mozilla's Terms of Use |
+| Allowed apps | An app off the list cannot be installed; `flatpak update` runs without errors |
+| Audit log | Changes to accounts are recorded |
+| Not tried | The final role on a freshly installed computer, the policy for Arch's Firefox (on the 0.4.0 image), an encrypted disk, waiting for the lock to start by itself, a user who is logged in when marked as left, turning settings off again, check mode, Ansible Vault |
+
+### `update.yml`
+
+| Check | Result |
+|---|---|
+| Both VMs | The first is updated alone, then the second |
+| Run again, with the fix for app updates | Nothing changes |
+| `pacman` blocked on the first | It fails and the second is not touched |
+| Not tried | `rescape_reboot`, and the messages that ask for `rescape-setup` or a restart |
+
+VM 201 hung once in its virtual graphics driver (`virtio_gpu` updating the mouse cursor, `linux-lts` 6.18.71) at the
+login screen, while the pointer was being driven from the host, and had to be powered off. The cause is not known.
+
+## Entra ID sign-in trial, 2026-12-25
+
+VM 200 with the 0.4.0 package and `sssd` 2.13.3, using its `idp` provider with `idp_type = entra_id`. Nothing from the
+trial is in the package.
+
+**Recommendation: do not use it on Rescape's computers yet.** Signing in works, unlocking did not, and there is no
+offline sign-in. Every computer would also hold a secret that can read all users and groups.
+
+What it needed:
+
+- An app registration with the Microsoft Graph application permissions `User.Read.All` and `GroupMember.Read.All`,
+  delegated `User.Read`, admin consent and a client secret.
+- "Allow public client flows" turned on. With it off, no sign-in finished.
+- `idp_request_timeout` above its default of 10 seconds. It was raised to 60 and then 300. It was changed in the same
+  round as the setting above, so which of the two the first sign-in needed is not isolated.
+- `pam_localuser.so` skipping `pam_sss.so` in the account rules of `system-auth`. Without it, local accounts could not
+  use `sudo` while SSSD was stopped.
+- `fallback_homedir = /home/%f`. With `%u`, an Entra user got the same home folder as a local user of that name.
+
+| Check | Result |
+|---|---|
+| Looking up a user | Works |
+| First login | Works: the desktop starts and the home folder is private to the user. A new user's forced password change interrupts the code sign-in, which then has to be repeated |
+| The code on the login screen | Shows for a few seconds and disappears |
+| Unlock | Never completed. The lock screen starts waiting as soon as it shows the code, so the time limit runs while the user is still signing in. Once Microsoft had issued the token, the screen stayed locked and nothing logged why |
+| Codes on the lock screen | Each attempt adds a message with its code, and old ones stay |
+| Offline, locked screen | No new code; the screen stays locked |
+| Offline, sign-in through PAM | No code; still waiting when stopped after 100 seconds. The user's name still resolves |
+| Local account | Signs in offline and with SSSD stopped |
+| Restart | The login screen starts a sign-in for the last Entra user by itself, with an empty user name field |
+| Disabled user | Microsoft refuses the code and no session starts. The login screen keeps waiting, and the name still resolves |
+| Not tried | Wi-Fi and a captive portal, groups, `sshd`, the offline login screen itself, Conditional Access (the tenant has none) |
+
 ## Raspberry Pi image, 2026-12-25
 
 `make pi-image` in a privileged Arch Linux ARM container on an M4 Mac, twice in a row; no mounts were left behind.

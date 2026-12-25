@@ -160,6 +160,20 @@ fi
 
 systemctl enable "${now[@]}" power-profiles-daemon.service bluetooth.service systemd-timesyncd.service
 
+# Blocks incoming connections except SSH (firewalld's "public" zone). Another firewall stays in charge, and
+# `systemctl mask firewalld` turns ours off for good.
+if [[ $(systemctl is-enabled firewalld.service 2>/dev/null) == masked* ]]; then
+  echo "firewalld is masked; leaving the firewall off."
+elif systemctl is-enabled --quiet ufw.service nftables.service iptables.service ip6tables.service 2>/dev/null; then
+  echo "Another firewall is enabled; firewalld left disabled."
+else
+  systemctl enable firewalld.service
+  # Not --now: after a kernel update the firewall cannot load until a restart, and that must not stop the setup.
+  if [[ ${1:-} != --offline ]] && ! systemctl start firewalld.service; then
+    echo "The firewall did not start. Restart the computer to turn it on." >&2
+  fi
+fi
+
 for file in config.toml regreet.toml regreet.css; do
   target=/etc/greetd/$file
   [[ -f $target && ! -f $target.before-rescape ]] && cp "$target" "$target.before-rescape"

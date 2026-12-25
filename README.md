@@ -4,7 +4,8 @@ A beautiful, dependable Xfce desktop on Arch Linux with Wayfire. Built to need a
 package of our look and settings on top of official Arch packages, and a USB image with a graphical installer.
 
 **Status (2026-12-24): version 0.3.0 has run on a real laptop.** Later changes have been tried in test VMs only. To build
-the image or install on Arch, see [docs/install.md](docs/install.md).
+the image or install on Arch, see [docs/install.md](docs/install.md). To look after several computers, see
+[docs/managed.md](docs/managed.md).
 
 ## Shape
 
@@ -36,6 +37,7 @@ The decisions behind this are in [docs/decisions.md](docs/decisions.md); the loo
 - `bin/`: `rescape-setup` (once, as root), `rescape-session`, `rescape-theme`, `rescape-lock`, `rescape-osd`,
   `rescape-panel`, `rescape-welcome`.
 - `files/`: themes, icons, wallpapers, fonts, brand marks, default configs, session entries, service units.
+- `ansible/`: playbooks for managed computers ([docs/managed.md](docs/managed.md)).
 - `tools/`: renders the icon themes (`python3 tools/render-icons.py`); the output is committed.
   `tools/check-versions.sh` and `tools/check-packages.sh` are what CI runs: one version everywhere, and Arch still has
   every package we need (weekly).

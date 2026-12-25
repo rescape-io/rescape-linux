@@ -1,0 +1,48 @@
+---
+- name: Install the audit log
+  ansible.builtin.include_tasks: install.yml
+  vars:
+    rescape_package: audit
+  when: rescape_audit
+
+- name: Set what the audit log records
+  ansible.builtin.copy:
+    src: audit.rules
+    dest: /etc/audit/rules.d/50-rescape.rules
+    mode: "0640"
+  notify: Load audit rules
+  when: rescape_audit
+
+- name: Turn the audit log on
+  ansible.builtin.systemd_service:
+    name: auditd.service
+    enabled: true
+    state: started
+  when: rescape_audit and not ansible_check_mode
+
+# It runs once and ends, so it is only enabled, for the next start. The rules are loaded by the handler above.
+- name: Load the rules at every start
+  ansible.builtin.systemd_service:
+    name: audit-rules.service
+    enabled: true
+  when: rescape_audit and not ansible_check_mode
+
+- name: Look for our audit rules
+  ansible.builtin.stat:
+    path: /etc/audit/rules.d/50-rescape.rules
+  register: rescape_rules
+  when: not rescape_audit
+
+# Without this the loaded rules stay until a restart. Other rule files are loaded again right after.
+- name: Forget the loaded rules
+  ansible.builtin.command: auditctl -D
+  changed_when: true
+  when: not rescape_audit and rescape_rules.stat.exists
+
+# auditd itself stays on: someone else may use it.
+- name: Remove our audit rules
+  ansible.builtin.file:
+    path: /etc/audit/rules.d/50-rescape.rules
+    state: absent
+  notify: Load audit rules
+  when: not rescape_audit and rescape_rules.stat.exists

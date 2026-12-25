@@ -1,0 +1,75 @@
+---
+- name: Create users
+  ansible.builtin.user:
+    name: "{{ item.name }}"
+    comment: "{{ item.comment | default(omit) }}"
+    shell: /bin/bash
+    password: "{{ item.password }}"
+    # A password that the person changed stays.
+    update_password: on_create
+    password_lock: false
+    expires: -1
+  loop: "{{ rescape_users }}"
+  loop_control:
+    label: "{{ item.name }}"
+  no_log: true
+
+# Without this, the login screen picks a session at random for a new person, and could pick the fallback.
+- name: Look for the login screen's memory
+  ansible.builtin.stat:
+    path: /var/lib/regreet/state.toml
+  register: rescape_regreet
+
+- name: Read it
+  ansible.builtin.slurp:
+    src: /var/lib/regreet/state.toml
+  register: rescape_sessions
+  when: rescape_regreet.stat.exists
+
+- name: Start new people in the Rescape Linux session
+  ansible.builtin.lineinfile:
+    path: /var/lib/regreet/state.toml
+    insertafter: '^\[user_to_last_sess\]'
+    line: '"{{ item.name }}" = "Rescape Linux"'
+  loop: "{{ rescape_users }}"
+  loop_control:
+    label: "{{ item.name }}"
+  when:
+    - rescape_regreet.stat.exists
+    # ReGreet drops the quotes when it rewrites the file, and a second entry for a name would break it.
+    - (rescape_sessions.content | b64decode) is not search('^"?' ~ (item.name | regex_escape) ~ '"? *=', multiline=True)
+
+- name: Find the accounts of people who left
+  ansible.builtin.command: getent passwd -- {{ item | quote }}
+  loop: "{{ rescape_leavers }}"
+  register: rescape_left
+  changed_when: false
+  check_mode: false
+  failed_when: rescape_left.rc not in [0, 2]
+
+- name: Lock and expire their accounts
+  ansible.builtin.user:
+    name: "{{ item.item }}"
+    password_lock: true
+    # 2 January 1970. A value of 0 can mean "never expires".
+    expires: 86400
+  loop: "{{ rescape_left.results | selectattr('rc', 'eq', 0) }}"
+  loop_control:
+    label: "{{ item.item }}"
+
+- name: See whether they are logged in
+  ansible.builtin.command: loginctl show-user -- {{ item.item | quote }}
+  loop: "{{ rescape_left.results | selectattr('rc', 'eq', 0) }}"
+  loop_control:
+    label: "{{ item.item }}"
+  register: rescape_logins
+  changed_when: false
+  check_mode: false
+  failed_when: false
+
+- name: Log them out
+  ansible.builtin.command: loginctl terminate-user {{ item.item.item | quote }}
+  loop: "{{ rescape_logins.results | selectattr('rc', 'eq', 0) }}"
+  loop_control:
+    label: "{{ item.item.item }}"
+  changed_when: true
