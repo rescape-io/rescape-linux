@@ -412,10 +412,10 @@ snapshot `main` is that upgraded with packages built from `main` at 7c2f532 (0.4
 | Run | Result |
 |---|---|
 | `main`, no change of date | 14 of 14 checks pass, about 3 minutes |
-| A real update, 2026/12/23 to 2026/12/24 (kernel, systemd) | 14 of 14 checks pass, about 5 minutes. Run once |
+| A real update, 2026/12/23 to 2026/12/24 (kernel, systemd) | 14 of 14 checks pass. Ten runs of ten, about 5 minutes each, so no false alarm |
 | Fault `no-wallpaper` | Caught: the wallpaper check fails |
 | Fault `no-greetd` | Caught: no login screen |
 | Fault `no-images` | Caught: file manager, terminal and lock screen fail. **The blank-screen check passed**, so it only catches a near-black screen |
 | The login permission bug, put back | **Nothing breaks.** Without our two protections a login no longer gets `CAP_WAKE_ALARM` here; forced onto the compositor, icons and wallpaper still show. Why is not established, and the protections stay. `no-images` replaces this fault |
 
-Not done: ten runs without a false alarm, the 13-week replay, and falling back by itself at boot.
+Not done: the 13-week replay, and falling back by itself at boot.
