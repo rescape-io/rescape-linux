@@ -1,12 +1,15 @@
 # shellcheck shell=bash
 # Built from this checkout: run `makepkg -si` in the repository root.
-pkgname=rescape-linux
+pkgbase=rescape-linux
+pkgname=(rescape-linux rescape-guard)
 pkgver=0.4.0
 pkgrel=1
 pkgdesc="Rescape Linux: an Xfce desktop on Wayfire"
 arch=(any)
 license=('custom')
-depends=(wayfire labwc xfce4-panel xfce4-docklike-plugin xfce4-whiskermenu-plugin xfce4-clipman-plugin
+options=(!strip)
+# The dependencies, here so that tools/check-packages.sh can read them.
+_desktop=(wayfire labwc xfce4-panel xfce4-docklike-plugin xfce4-whiskermenu-plugin xfce4-clipman-plugin
   xfce4-pulseaudio-plugin pavucontrol xfce4-notifyd xfce4-settings xfce4-terminal thunar
   greetd greetd-regreet cage gtklock swayidle xfdesktop kanshi grim slurp brightnessctl
   networkmanager network-manager-applet firewalld polkit-gnome pipewire pipewire-pulse wireplumber rtkit
@@ -14,11 +17,12 @@ depends=(wayfire labwc xfce4-panel xfce4-docklike-plugin xfce4-whiskermenu-plugi
   gnome-keyring gvfs thunar-volman tumbler xdg-user-dirs xorg-xwayland
   flatpak gnome-software xdg-desktop-portal-gtk xdg-desktop-portal-wlr
   orchis-theme papirus-icon-theme capitaine-cursors ttf-jetbrains-mono noto-fonts mesa pacman-contrib)
-install=rescape-linux.install
-backup=(etc/UPower/UPower.conf.d/50-rescape.conf)
-options=(!strip)
+_guard=(python python-gobject gtk3 polkit pacman-contrib fakeroot bubblewrap libnotify)
 
-package() {
+package_rescape-linux() {
+  depends=("rescape-guard=$pkgver-$pkgrel" "${_desktop[@]}")
+  install=rescape-linux.install
+  backup=(etc/UPower/UPower.conf.d/50-rescape.conf)
   cd "$startdir"
   local share="$pkgdir/usr/share" f t
   install -Dm755 -t "$pkgdir/usr/bin" bin/*
@@ -57,4 +61,28 @@ package() {
   # UPower reads drop-ins only from /etc.
   install -Dm644 -t "$pkgdir/etc/UPower/UPower.conf.d" files/upower/*
   install -Dm644 files/greetd/greetd-nocaps.conf "$pkgdir/usr/lib/systemd/system/greetd.service.d/rescape.conf"
+}
+
+# The security check. Everything it needs is in guard/, which imports nothing from the desktop.
+package_rescape-guard() {
+  pkgdesc="Rescape Guard: a light security check for home users"
+  depends=("${_guard[@]}")
+  optdepends=('firewalld: the firewall check' 'flatpak: app updates and sources' 'clamav: the malware scan')
+  install=guard/rescape-guard.install
+
+  cd "$startdir/guard"
+  local lib="$pkgdir/usr/lib/rescape-guard" units="$pkgdir/usr/lib/systemd/user" module
+  for module in rescape_guard/*.py rescape_guard/checks/*.py; do
+    install -Dm644 "$module" "$lib/$module"
+  done
+  install -m755 -t "$lib" files/helpers/*
+  install -Dm755 -t "$pkgdir/usr/bin" bin/*
+  install -Dm644 -t "$pkgdir/usr/lib/systemd/system" files/system/*
+  install -Dm644 -t "$units" files/user/*
+  # Watch in every desktop session, and look once at login: the file may have changed while nobody was there.
+  install -d "$units/graphical-session.target.wants"
+  ln -s ../rescape-guard-notify.path ../rescape-guard-notify.service "$units/graphical-session.target.wants/"
+  install -Dm644 -t "$pkgdir/usr/share/polkit-1/actions" files/polkit/*
+  install -Dm644 -t "$pkgdir/usr/lib/sysctl.d" files/sysctl/*
+  install -Dm644 -t "$pkgdir/usr/share/applications" files/applications/*
 }

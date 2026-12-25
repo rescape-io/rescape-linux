@@ -15,7 +15,9 @@ deps() {
   local file
   for file in "$@"; do
     # shellcheck disable=SC2016
-    bash -euc 'makedepends=(); source "$1"; echo "${depends[@]}" ${makedepends[@]+"${makedepends[@]}"}' _ "./$file"
+    bash -euc 'depends=(); makedepends=(); _desktop=(); _guard=(); source "$1"
+      echo ${depends[@]+"${depends[@]}"} ${makedepends[@]+"${makedepends[@]}"} \
+        ${_desktop[@]+"${_desktop[@]}"} ${_guard[@]+"${_guard[@]}"}' _ "./$file"
   done
 }
 
@@ -32,7 +34,7 @@ check() {
   done
   sort -u "$dir/names" >"$dir/have"
   # Built here, not by Arch.
-  printf '%s\n' calamares rescape-linux >"$dir/ours"
+  printf '%s\n' calamares rescape-guard rescape-linux >"$dir/ours"
   missing=$(comm -23 <(echo "$wanted") "$dir/have" | comm -23 - "$dir/ours")
   if [[ -n $missing ]]; then
     printf 'Not in %s any more, or renamed:\n%s\n' "$name" "$missing" >&2
@@ -43,8 +45,9 @@ check() {
 
 # rescape-setup, the image builds and the Ansible role install some by name; the rest of theirs is in the package
 # lists. The Ansible role (ansible/) installs audit, libpwquality, openssh and python.
-check Arch "$mirror/@/os/x86_64" 'core extra' "archiso audit base-devel libpwquality nvidia-open nvidia-open-lts
+# Rescape Guard installs clamav when someone asks for the scan.
+check Arch "$mirror/@/os/x86_64" 'core extra' "archiso audit base-devel clamav libpwquality nvidia-open nvidia-open-lts
   openssh python vulkan-nouveau
   $(deps PKGBUILD iso/calamares/PKGBUILD) $(listed iso/profile/packages.x86_64 | paste -sd' ' -)"
-check 'Arch Linux ARM' "$arm_mirror/aarch64/@" 'core extra alarm' "arch-install-scripts base-devel
+check 'Arch Linux ARM' "$arm_mirror/aarch64/@" 'core extra alarm' "arch-install-scripts base-devel clamav
   $(deps PKGBUILD) $(listed pi/packages | paste -sd' ' -)"

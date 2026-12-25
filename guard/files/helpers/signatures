@@ -1,0 +1,9 @@
+#!/usr/bin/python -I
+import sys
+
+sys.dont_write_bytecode = True
+sys.path.insert(0, "/usr/lib/rescape-guard")
+
+from rescape_guard.helpers import signatures  # noqa: E402
+
+sys.exit(signatures(sys.argv[1:]))

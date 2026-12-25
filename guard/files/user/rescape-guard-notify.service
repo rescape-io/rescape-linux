@@ -1,0 +1,11 @@
+[Unit]
+Description=Say when a security setting got worse
+PartOf=graphical-session.target
+# The screen lock is one of the things looked at.
+After=graphical-session.target rescape-idle.service
+ConditionPathExists=/var/lib/rescape-guard/status.json
+
+[Service]
+ExecStart=/usr/bin/rescape-guard notify
+# It waits for a click on the message, but must be free to run again for the next one.
+RuntimeMaxSec=10min

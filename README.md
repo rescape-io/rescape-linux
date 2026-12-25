@@ -15,6 +15,7 @@ the image or install on Arch, see [docs/install.md](docs/install.md). To look af
 | Desktop | Wayfire; Xfce panel, docklike taskbar, Whisker Menu, Thunar, terminal. Labwc as a fallback session |
 | Apps | Flatpak, and Arch's Firefox on the image. No Snap, no AUR packages on an installed system |
 | Laptops | Power saver on battery, dimming, screen off, suspend on lid close or idle, low battery warning ([details](docs/install.md#power)) |
+| Security | A daily check of the settings, with plain explanations and fixes, and an optional malware scan ([details](docs/guard.md)) |
 | Undo | btrfs snapshot before every system update, selectable at boot |
 | Hardware | PCs with UEFI and Intel, AMD or NVIDIA graphics. Raspberry Pi 4: [being tried](docs/raspberry-pi.md). MacBook Air M1: [being tried](docs/mac.md) |
 
@@ -36,6 +37,7 @@ The decisions behind this are in [docs/decisions.md](docs/decisions.md); the loo
 - `PKGBUILD`: the package, built from this checkout.
 - `bin/`: `rescape-setup` (once, as root), `rescape-session`, `rescape-theme`, `rescape-lock`, `rescape-osd`,
   `rescape-panel`, `rescape-welcome`.
+- `guard/`: the security check, a package of its own ([docs/guard.md](docs/guard.md)).
 - `files/`: themes, icons, wallpapers, fonts, brand marks, default configs, session entries, service units.
 - `ansible/`: playbooks for managed computers ([docs/managed.md](docs/managed.md)).
 - `tools/`: renders the icon themes (`python3 tools/render-icons.py`); the output is committed.

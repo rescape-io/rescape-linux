@@ -25,6 +25,9 @@ Taken 2026-12-23.
 | Raspberry Pi 4 gets its own SD card image, on Arch Linux ARM | Same `PKGBUILD` and package versions as PCs; Raspberry Pi OS would need a second packaging | A volunteer project, separate from Arch; no snapshot boot menu |
 | Apple Silicon through Asahi Alarm, tried on one M1 Air | Same `PKGBUILD`; Fedora Asahi Remix would need a second packaging | A volunteer project with its own kernel and repository; no Mac installer image |
 | No Entra ID sign-in for now; managed computers keep local accounts | A trial with SSSD needed a code on a second device at each sign-in, never completed an unlock and has no offline sign-in ([testing.md](testing.md)) | People have a second password, and accounts are disabled with Ansible |
+| A security check, Rescape Guard, on by default, as its own package built from this repository (`guard/`) | A home user is otherwise never told that a default no longer holds. It needs system access, so it cannot be a Flatpak. Its own folder and package let it move to its own repository later | Code of ours that runs as root once a day and has to follow Arch's changes |
+| It checks settings; no threat detection, no background daemon, malware scan only on request | Little memory and upkeep, and few false alarms | It cannot say whether someone has already broken in |
 
 Disk encryption is an option in the installer, off by default: LUKS1 with `/boot` inside, so that GRUB can boot a
 snapshot with its own kernel.
+Planned: encryption will later be the only choice. No date is set, and computers installed without it stay as they are.

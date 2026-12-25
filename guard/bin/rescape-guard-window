@@ -1,0 +1,15 @@
+#!/usr/bin/python -I
+# The Security window (docs/guard.md)
+import os
+import sys
+
+# Root runs this: take our code only from the package, or from the checkout this script is in.
+sys.dont_write_bytecode = True
+here = os.path.dirname(os.path.realpath(__file__))
+checkout = os.path.dirname(here)
+installed = "/usr/lib/rescape-guard"
+sys.path.insert(0, checkout if os.path.isdir(os.path.join(checkout, "rescape_guard")) else installed)
+
+from rescape_guard.window import main  # noqa: E402
+
+sys.exit(main())

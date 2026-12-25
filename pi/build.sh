@@ -29,7 +29,7 @@ trap cleanup EXIT
 mkdir -p "$work"/{repo,build} "$mnt" "$out"
 
 (cd "$root" && PKGDEST="$work/repo" BUILDDIR="$work/build" makepkg --nodeps --force --noconfirm)
-repo-add "$work/repo/rescape.db.tar.gz" "$work"/repo/rescape-linux-*.pkg.tar.*
+repo-add "$work/repo/rescape.db.tar.gz" "$work"/repo/rescape-*.pkg.tar.*
 cp "$root/pi/pacman.conf" "$work/pacman.conf"
 printf '\n[rescape]\nSigLevel = Optional TrustAll\nServer = file://%s\n' "$work/repo" >>"$work/pacman.conf"
 
@@ -55,7 +55,7 @@ sudo mount --mkdir -o umask=0077 "${loop}p1" "$mnt/boot"
 
 mapfile -t packages < <(grep -vE '^(#|$)' "$root/pi/packages")
 # An earlier build of the same version may be cached, and would not match.
-sudo rm -f /var/cache/pacman/pkg/rescape-linux-*
+sudo rm -f /var/cache/pacman/pkg/rescape-{linux,guard}-*
 # -c keeps downloads on this machine, not in the image; -G and -M leave our keys and mirror list out of it.
 sudo pacstrap -C "$work/pacman.conf" -c -G -M "$mnt" "${packages[@]}"
 

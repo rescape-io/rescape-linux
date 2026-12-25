@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE policyconfig PUBLIC "-//freedesktop//DTD PolicyKit Policy Configuration 1.0//EN"
+ "http://www.freedesktop.org/standards/PolicyKit/1.0/policyconfig.dtd">
+<policyconfig>
+  <vendor>Rescape Guard</vendor>
+  <vendor_url>https://linux.rescape.io</vendor_url>
+  <!-- Looking and fetching signatures change no setting, so the person at the computer needs no password. -->
+  <action id="io.rescape.guard.apply">
+    <description>Change a security setting</description>
+    <message>Authentication is needed to change a security setting</message>
+    <defaults>
+      <allow_any>auth_admin</allow_any>
+      <allow_inactive>auth_admin</allow_inactive>
+      <allow_active>auth_admin</allow_active>
+    </defaults>
+    <annotate key="org.freedesktop.policykit.exec.path">/usr/lib/rescape-guard/apply</annotate>
+  </action>
+  <action id="io.rescape.guard.refresh">
+    <description>Run the security checks</description>
+    <message>Authentication is needed to run the security checks</message>
+    <defaults>
+      <allow_any>auth_admin</allow_any>
+      <allow_inactive>auth_admin</allow_inactive>
+      <allow_active>yes</allow_active>
+    </defaults>
+    <annotate key="org.freedesktop.policykit.exec.path">/usr/lib/rescape-guard/refresh</annotate>
+  </action>
+  <action id="io.rescape.guard.signatures">
+    <description>Update the malware signatures</description>
+    <message>Authentication is needed to update the malware signatures</message>
+    <defaults>
+      <allow_any>auth_admin</allow_any>
+      <allow_inactive>auth_admin</allow_inactive>
+      <allow_active>yes</allow_active>
+    </defaults>
+    <annotate key="org.freedesktop.policykit.exec.path">/usr/lib/rescape-guard/signatures</annotate>
+  </action>
+</policyconfig>

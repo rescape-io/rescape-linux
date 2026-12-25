@@ -1,0 +1,6 @@
+[Unit]
+Description=Watch the security check's answers
+PartOf=graphical-session.target
+
+[Path]
+PathChanged=/var/lib/rescape-guard/status.json

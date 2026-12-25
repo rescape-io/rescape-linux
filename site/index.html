@@ -38,6 +38,7 @@
     <a class="orb" href="#top" aria-label="Top of page"><img src="/assets/icon.svg" alt="" width="34" height="34"></a>
     <a href="#desktop"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2.5"/><path d="M9 21h6M12 17v4"/></svg><span>Desktop</span></a>
     <a href="#features"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.6 5.8 6.400.700-4.800 4.300 1.400 6.200L12 16.800 6.400 20l1.400-6.200L3 9.500l6.400-.7z"/></svg><span>Features</span></a>
+    <a href="#security"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7.5 3v5.5c0 4.7-3.2 7.8-7.5 9.5-4.3-1.7-7.5-4.8-7.5-9.5V6z"/><path d="M8.8 12l2.3 2.3 4.2-4.6"/></svg><span>Security</span></a>
     <a href="#keys"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.500" y="6" width="19" height="12" rx="2.500"/><path d="M6.500 10h.01M10 10h.01M14 10h.01M17.500 10h.01M8 14h8"/></svg><span>Shortcuts</span></a>
     <a href="#install"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v11M7.500 10l4.500 4.500L16.500 10M4 20h16"/></svg><span>Install</span></a>
     <a href="#status"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h4l3-7 4 14 3-7h4"/></svg><span>Status</span></a>
@@ -136,6 +137,45 @@
         <li class="wide"><div class="art" aria-hidden="true"><svg viewBox="0 0 320 96"><rect class="line" x="24" y="12" width="52" height="74" rx="8"/><path class="line" d="M38 36l24 26M62 36L38 62"/><path class="line dash" d="M92 50h48"/><rect class="tintbox" x="156" y="12" width="52" height="74" rx="8"/><circle class="fill" cx="196" cy="50" r="4"/></svg></div><h3>A backup way in</h3><p>If an update jams the front door, there is a plainer one at the login screen. It asks for your password straight away; click Cancel to find it.</p></li>
         <li class="wide"><div class="art" aria-hidden="true"><svg viewBox="0 0 320 96"><rect class="tintbox" x="20" y="50" width="230" height="32" rx="14"/><rect class="fill" x="32" y="58" width="16" height="16" rx="5"/><rect class="line" x="58" y="58" width="16" height="16" rx="5"/><rect class="line" x="84" y="58" width="16" height="16" rx="5"/><path class="back" d="M292 60a17 17 0 1 1-5-19M288 28v14h-14"/></svg></div><h3>Stays running</h3><p>If the taskbar or wallpaper stumbles, it picks itself up, and your open apps stay put.</p></li>
       </ul>
+    </div>
+  </section>
+
+  <section id="security">
+    <div class="wrap">
+      <p class="kicker">Security</p>
+      <h2>Careful by default.</h2>
+      <p class="sub">The doors are shut from the first start, and a small app tells you, in plain words, if one has come
+        open.</p>
+
+      <h3 class="hw">Shut from the start</h3>
+      <ul class="cards three">
+        <li><h3>Firewall on</h3><p>Other computers on the network cannot start a connection to yours, apart from remote login if you switch that on.</p></li>
+        <li><h3>Signed updates, with a way back</h3><p>Every package is checked against a signature before it is installed. On an installed computer, a snapshot taken before each system update lets you undo it.</p></li>
+        <li><h3>Apps from known places</h3><p>The system comes from Arch Linux's own repositories and ours; apps come from Flathub, kept apart from the system.</p></li>
+        <li><h3>Locks itself</h3><p>After a few minutes away, the screen locks. Closing the lid locks it too.</p></li>
+        <li><h3>Encrypted disk, if you tick it</h3><p>Choose <em>Encrypt system</em> while installing, and a lost laptop keeps your files to itself. It cannot be added later.</p></li>
+        <li><h3>A few kernel settings</h3><p>Hidden kernel addresses, no network redirects, and protection against old tricks in shared folders.</p></li>
+      </ul>
+
+      <h3 class="hw">Checked every day</h3>
+      <figure class="guard">
+        <img src="/assets/security.webp" width="682" height="718" loading="lazy" alt="The Security app: a shield with a tick inside a ring, the words No problems found, and a card for each check.">
+        <figcaption><strong>The Security app</strong> looks at updates, restarts, the firewall, remote login, accounts, software
+          sources, the screen lock and disk encryption. It says what is wrong and why it matters, fixes what is safe to fix,
+          and notifies you once when something gets worse. A check it could not make is never shown as good.
+          <a href="/docs/guard.html">What it checks</a></figcaption>
+      </figure>
+
+      <h3 class="hw">How it is built</h3>
+      <ul class="cards three">
+        <li><h3>Quiet</h3><p>It runs once a day and stops. No account, no telemetry, no server of ours collecting anything.</p></li>
+        <li><h3>Asks first</h3><p>Changing a setting needs an administrator's password. A scan reads your files and never removes one by itself.</p></li>
+        <li><h3>Scan when you want</h3><p>An optional malware scan of your downloads, a folder or a USB stick, using ClamAV. Nothing is installed until you ask.</p></li>
+      </ul>
+
+      <p class="sub">What it does not do: it does not watch running programs, so it cannot tell you that someone has already
+        broken in. A clean scan means no <em>known</em> malware was found. Secure Boot is not supported yet and has to be
+        switched off. <a href="/docs/testing.html">What has been tested</a>.</p>
     </div>
   </section>
 

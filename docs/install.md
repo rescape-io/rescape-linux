@@ -87,6 +87,11 @@ sudo systemctl disable --now firewalld && sudo systemctl mask firewalld
 
 On a computer installed before the firewall was added, run `sudo rescape-setup` after updating.
 
+## Security check
+
+**Security** in the Start menu shows whether the settings above still hold, and can scan files for known malware. See
+[guard.md](guard.md).
+
 ## Power
 
 | | On battery | Plugged in |
@@ -114,7 +119,7 @@ Choose **Update** in the Start menu. It runs `sudo pacman -Syu` for the system a
 for apps.
 
 New versions of Rescape Linux come from our own signed package repository on GitHub, which `rescape-setup` adds. It holds
-only this package. If GitHub cannot be reached, `pacman -Syu` stops before changing anything; try again later. To stop
+only Rescape Linux and its security check. If GitHub cannot be reached, `pacman -Syu` stops before changing anything; try again later. To stop
 using it, so that the system updates without Rescape Linux:
 
 ```bash
