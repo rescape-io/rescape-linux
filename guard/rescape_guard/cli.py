@@ -7,7 +7,7 @@ import shutil
 import subprocess
 import sys
 
-from . import fixes, status, userdata
+from . import fixes, notify, status, userdata
 from .checks import SYSTEM_CHECKS, USER_CHECKS
 from .result import GOOD, Result
 from .system import STATE_DIR, System
@@ -84,6 +84,7 @@ def parser():
     commands.add_parser("status", help="show what the checks found").add_argument("--json", action="store_true")
     commands.add_parser("check", help="run the system checks now (as root)")
     commands.add_parser("refresh", help="check the computer again")
+    commands.add_parser("notify", help="announce what got worse (run by the desktop session)")
     for name, text in (("fix", "put something right"), ("undo", "take a fix back"), ("hide", "stop showing a piece of advice"), ("unhide", "show it again")):
         commands.add_parser(name, help=text).add_argument("id")
     return top
@@ -100,6 +101,8 @@ def main(argv=None):
             return 1
         check_system(system)
         return 0
+    if args.command == "notify":
+        return notify.run(current(system)[0])
     if args.command == "refresh":
         return as_root("refresh")
     if args.command in ("fix", "undo"):

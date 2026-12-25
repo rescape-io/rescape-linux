@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Security
+Comment=Check this computer's security settings
+Exec=rescape-guard-window
+Icon=security-high
+Categories=Settings;System;X-XFCE-SettingsDialog;X-XFCE-SystemSettings;
+Keywords=firewall;antivirus;updates;encryption;password;
