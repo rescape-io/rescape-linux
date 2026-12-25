@@ -19,7 +19,7 @@
     - name: Update the apps
       ansible.builtin.command: flatpak update --system --noninteractive
       register: update_apps
-      changed_when: "'Nothing to do' not in update_apps.stdout"
+      changed_when: update_apps.stdout is not search('Nothing to (do|update)')
 
     - name: Check whether rescape-setup has to run again
       ansible.builtin.command: sha256sum --check --status /var/lib/rescape-linux/setup.sha256
