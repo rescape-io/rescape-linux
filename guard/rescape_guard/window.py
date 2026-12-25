@@ -40,9 +40,9 @@ class Window(Gtk.ApplicationWindow):
         self.bar.connect("response", self.on_bar)
 
         self.tabs = Gtk.Notebook()
-        self.overview = self.page("Overview")
-        self.scan_page = ScanPage(self, self.page("Scan"))
-        self.put_away = self.page("Hidden")
+        self.overview = self.page("_Overview")
+        self.scan_page = ScanPage(self, self.page("_Scan"))
+        self.put_away = self.page("_Hidden")
         self.connect("destroy", lambda _: self.scan_page.close())
 
         outer = box(spacing=0)
@@ -61,7 +61,7 @@ class Window(Gtk.ApplicationWindow):
         content.set_border_width(18)
         scroll = Gtk.ScrolledWindow(hscrollbar_policy=Gtk.PolicyType.NEVER)
         scroll.add(content)
-        self.tabs.append_page(scroll, Gtk.Label(label=title))
+        self.tabs.append_page(scroll, Gtk.Label.new_with_mnemonic(title))  # Alt and the letter
         return content
 
     def reload(self):

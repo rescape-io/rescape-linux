@@ -42,7 +42,7 @@ def run(results):
     title, body = message(fresh)
     # With an action, notify-send waits until the message is clicked or closed, and prints what was chosen.
     sender = subprocess.Popen(["notify-send", "--app-name=Security", "--icon=security-medium", "--action=default=Open",
-                               "--action=open=Open", title, body], stdout=subprocess.PIPE, text=True)
+                               title, body], stdout=subprocess.PIPE, text=True)
     try:
         sender.wait(timeout=2)
     except subprocess.TimeoutExpired:
@@ -51,6 +51,6 @@ def run(results):
         return 1  # No notification service yet: say it next time.
     write_json(path, told, mode=0o600)
     chosen = sender.communicate()[0].strip()
-    if chosen in ("default", "open"):
+    if chosen == "default":
         subprocess.Popen(["rescape-guard-window"], start_new_session=True)
     return 0
