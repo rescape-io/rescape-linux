@@ -41,10 +41,10 @@
 - name: Find the accounts of people who left
   ansible.builtin.command: getent passwd -- {{ item | quote }}
   loop: "{{ rescape_leavers }}"
-  register: rescape_leavers
+  register: rescape_left
   changed_when: false
   check_mode: false
-  failed_when: rescape_leavers.rc not in [0, 2]
+  failed_when: rescape_left.rc not in [0, 2]
 
 - name: Lock and expire their accounts
   ansible.builtin.user:
@@ -52,13 +52,13 @@
     password_lock: true
     # 2 January 1970. A value of 0 can mean "never expires".
     expires: 86400
-  loop: "{{ rescape_leavers.results | selectattr('rc', 'eq', 0) }}"
+  loop: "{{ rescape_left.results | selectattr('rc', 'eq', 0) }}"
   loop_control:
     label: "{{ item.item }}"
 
 - name: See whether they are logged in
   ansible.builtin.command: loginctl show-user -- {{ item.item | quote }}
-  loop: "{{ rescape_leavers.results | selectattr('rc', 'eq', 0) }}"
+  loop: "{{ rescape_left.results | selectattr('rc', 'eq', 0) }}"
   loop_control:
     label: "{{ item.item }}"
   register: rescape_logins
