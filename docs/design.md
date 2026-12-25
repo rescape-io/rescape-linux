@@ -56,6 +56,6 @@ the network icon.
 | `files/themes/common.css` | The GTK 3 theme, on top of Orchis (focused window hairline, controls, menus) |
 | `files/themes/panel.css` | Taskbar (specular glass rim, dock state indicators), Start menu, notifications. Installed as the user's `gtk.css`, the only way to override the theme's panel |
 | `files/themes/gtk4-*.css` | libadwaita colours, copied into each Flatpak app's own config folder |
-| `files/themes/gtklock-*.css` | Lock screen (wordmark, clock, pill password field, amber unlock button) |
+| `files/themes/gtklock-*.css` | Lock screen (wordmark, clock, pill password field, amber unlock button, and compact boxes for messages such as a locked account) |
 
 A Flatpak app installed after login gets the colours at the next login or theme switch.
