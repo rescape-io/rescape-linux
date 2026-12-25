@@ -36,7 +36,8 @@
     label: "{{ item.name }}"
   when:
     - rescape_regreet.stat.exists
-    - ('"' ~ item.name ~ '" =') not in (rescape_sessions.content | b64decode)
+    # ReGreet drops the quotes when it rewrites the file, and a second entry for a name would break it.
+    - (rescape_sessions.content | b64decode) is not search('^"?' ~ (item.name | regex_escape) ~ '"? *=', multiline=True)
 
 - name: Find the accounts of people who left
   ansible.builtin.command: getent passwd -- {{ item | quote }}
