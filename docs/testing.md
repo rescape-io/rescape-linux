@@ -377,3 +377,25 @@ no package lists yet. Fixed, and checked by copying the changed file into the in
 built with the fix**.
 
 On a new installation, installing ClamAV from the Scan page fails until the system has been updated once, and says so.
+
+## Rehearsing updates
+
+`tools/rehearse.sh` resets a Proxmox VM, moves it from one day of Arch's archive to another, restarts, types the password
+at the login screen and checks the desktop, the lock screen and a Flatpak app. It runs where it can reach the Proxmox
+host and the VM over SSH; `tools/rehearse.sh` without arguments says what the VM needs.
+
+### First results, 2026-12-25
+
+VM 204 on pve-1 (UEFI, 4 cores, 4 GB, 32 GB, virtio graphics without 3D). Snapshot `base` is a fresh 0.3.0 install;
+snapshot `main` is that upgraded with packages built from `main` at 7c2f532 (0.4.0 with Rescape Guard), at Arch
+2026/12/24. It is an upgraded system, not an install from a `main` image.
+
+| Run | Result |
+|---|---|
+| `main`, no change of date | 14 of 14 checks pass, about 3 minutes |
+| Fault `no-wallpaper` | Caught: the wallpaper check fails |
+| Fault `no-greetd` | Caught: no login screen |
+| Fault `no-images` | Caught: file manager, terminal and lock screen fail. **The blank-screen check passed**, so it only catches a near-black screen |
+| The login permission bug, put back | **Nothing breaks.** Without our two protections a login no longer gets `CAP_WAKE_ALARM` here; forced onto the compositor, icons and wallpaper still show. Why is not established, and the protections stay. `no-images` replaces this fault |
+
+Not done: ten runs without a false alarm, the 13-week replay, and falling back by itself at boot.
