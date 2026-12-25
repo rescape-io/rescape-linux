@@ -1,8 +1,9 @@
 # Raspberry Pi
 
-An SD card image for a **Raspberry Pi 4 with 4 GB or more**, on Arch Linux ARM. It is being built and tried:
-**it has not yet run on a Pi**, and no image is published. A Pi 5 may start it but is not tested; a Pi 3 and older
-are not supported.
+An SD card image for a **Raspberry Pi 4 with 4 GB or more**, on Arch Linux ARM. It is a pre-release:
+**it has not yet run on a Pi**. A Pi 5 may start it but is not tested; a Pi 3 and older are not supported.
+
+[Download the image](https://github.com/rescape-io/rescape-linux/releases/download/v0.4.0/rescape-linux-0.4.0-raspberrypi.img.xz) and its [checksum](https://github.com/rescape-io/rescape-linux/releases/download/v0.4.0/rescape-linux-0.4.0-raspberrypi.img.xz.sha256).
 
 ## What you need
 
@@ -10,7 +11,7 @@ are not supported.
 - An SD card or USB SSD of 16 GB or more. An SSD is faster.
 - A screen, a keyboard and a mouse.
 
-## Build the image
+## Build it yourself
 
 On Arch Linux ARM (aarch64) with sudo and about 15 GB free:
 

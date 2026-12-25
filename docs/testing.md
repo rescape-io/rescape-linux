@@ -391,3 +391,8 @@ The image is 1.4 GB. **It has not run on a Raspberry Pi.**
 | Filling a card | The growing step, run on its own, took a 7 GB image to 14 GB |
 | Failed in the container | The login screen (`greetd` cannot lock memory there), remounting `/`, and the app download (the image cannot grow there, so it ran out of space) |
 | Not tried | Booting on a Pi: kernel, graphics, login screen, desktop, Wi-Fi, Bluetooth, sound, updates and undo |
+
+## Release 0.4.0 pre-release
+
+Published without a new test of the released commit, on request. The records above are of earlier commits, and the
+Raspberry Pi image has not run on a Pi.

@@ -42,6 +42,8 @@ gh release create arch --repo rescape-io/rescape-linux --latest=false --title 'P
 
 ## Every release
 
+Until version 1, every release is marked as a pre-release on GitHub: pass `--prerelease` to `gh release create`.
+
 1. Raise the version in `PKGBUILD`, the installer and the landing page, and merge that.
 2. On an Arch machine, with that commit checked out: `make package`. It builds `rescape-linux` and `rescape-guard`, which
    are always published together.
@@ -60,7 +62,7 @@ commit checked out, run `make iso`. Copy the `.iso`, the two packages and `SHA25
 then publish them as the version's release, for example:
 
 ```bash
-gh release create v0.3.0 --repo rescape-io/rescape-linux --title 'Rescape Linux 0.3.0' out/*.iso out/*.pkg.tar.zst out/SHA256SUMS
+gh release create v0.3.0 --repo rescape-io/rescape-linux --prerelease --title 'Rescape Linux 0.3.0' out/*.iso out/*.pkg.tar.zst out/SHA256SUMS
 ```
 
 Publishing it also publishes the website, whose download links name the new version. GitHub takes files up to 2 GiB.
@@ -69,7 +71,8 @@ Publishing it also publishes the website, whose download links name the new vers
 
 On Arch Linux ARM (aarch64), with the same commit checked out, run `make pi-image`. Copy the `.img.xz` and its
 `.sha256` from `out/` and add them to the version's release. Publish it only once that image has passed the trial in
-[raspberry-pi.md](raspberry-pi.md) on a real Pi 4.
+[raspberry-pi.md](raspberry-pi.md) on a real Pi 4. The 0.4.0 pre-release is an exception: it was published without the trial,
+and says so.
 
 ## If the key leaks
 
