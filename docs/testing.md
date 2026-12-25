@@ -235,6 +235,73 @@ Built with `iso/build.sh` on VM 200 and installed twice on VM 201. The image is 
 
 ## Firewall and managed computers, 2026-12-25
 
-**Not tried on any Rescape Linux computer.** The playbooks pass `ansible-lint` and a syntax check, and a two-host trial
-showed that a failure on the first one stops `update.yml`'s way of running before the second. The firewall, every task
-of the role and the update itself are untested.
+The `ansible/` playbooks are not part of the package. VM 200 and VM 201 were rolled back to their earlier state
+afterwards.
+
+### Firewall on an upgrade
+
+VM 200 with a 0.4.0 package built from `main`, upgraded to the package with the firewall (`pkgrel` raised in the VM's
+copy only).
+
+| Check | Result |
+|---|---|
+| Upgrade | Asks for `sudo rescape-setup`; running it twice works, and `firewalld` is enabled and running |
+| After a restart | Still running, no failed units; SSH from another computer works |
+| A test web server on port 8000 | Reachable from another computer before the upgrade, blocked after it, reachable from the VM itself |
+| Allowing a service | The `firewall-cmd --add-service=mdns` command in [install.md](install.md) works |
+| `ufw` enabled, or `firewalld` masked | `rescape-setup` says so and leaves the firewall off |
+
+### Firewall from the installer
+
+Image built on VM 200 from the firewall change (1,726,683,136 bytes), installed offline on VM 201 with "Erase disk",
+unencrypted.
+
+| Check | Result |
+|---|---|
+| First boot, no network | `firewalld` enabled and running, allowing `ssh` and `dhcpv6-client`; no failed system or user units |
+| After connecting | NetworkManager's interface is in the `public` zone; Text Editor downloads |
+| A test web server on port 8000 | Blocked from another computer while ping works; reachable with `firewalld` stopped |
+| Not tried | An encrypted install, a snapshot boot, `sshd` on this system |
+
+### The `rescape` role
+
+VM 201 installed from the 0.3.0 image, upgraded to the package with the firewall, and prepared as
+[managed.md](managed.md) says. The inventory created two users, later listed one as having left, turned the audit log
+on and allowed only Text Editor from Flathub.
+
+Problems found and fixed. Each fix was tried on the same computer:
+
+- The allowed-apps list failed on a new computer, which has no `/etc/flatpak`, and it stopped updates for installed
+  apps that it left out, Firefox here.
+- Loading the audit rules a second time failed with "Rule exists".
+- After a later task failed, SSH was never reloaded, so passwords were still accepted.
+- ReGreet rewrites its state file without quotes, and the next run then added a user twice and broke the file.
+- Ansible warned on every task.
+
+The power settings lock was removed: a user could still change a setting that Xfce's `locked` attribute covered, also
+with Rescape Linux's own default file moved aside.
+
+| Check | Result |
+|---|---|
+| Run again | Nothing changes |
+| SSH | A key works and password login is refused. Root login with a key on root's account was not tried |
+| Passwords | An 8-character one is refused. `password1234` is accepted: the rule is about length, and Arch's small word list does not have it |
+| Created user | Logs in at the login screen, locks and unlocks |
+| User who left | Locked and expired; the login screen's password check fails |
+| Screen lock | `swayidle` runs with the 300-second timeout |
+| Firefox (Flatpak) | `about:policies` lists both policies, read with a headless screenshot. First start still asks to accept Mozilla's Terms of Use |
+| Allowed apps | An app off the list cannot be installed; `flatpak update` runs without errors |
+| Audit log | Changes to accounts are recorded |
+| Not tried | The final role on a freshly installed computer, the policy for Arch's Firefox (on the 0.4.0 image), an encrypted disk, waiting for the lock to start by itself, a user who is logged in when marked as left, turning settings off again, check mode, Ansible Vault |
+
+### `update.yml`
+
+| Check | Result |
+|---|---|
+| Both VMs | The first is updated alone, then the second |
+| Run again, with the fix for app updates | Nothing changes |
+| `pacman` blocked on the first | It fails and the second is not touched |
+| Not tried | `rescape_reboot`, and the messages that ask for `rescape-setup` or a restart |
+
+VM 201 hung once in its virtual graphics driver (`virtio_gpu` updating the mouse cursor, `linux-lts` 6.18.71) at the
+login screen, while the pointer was being driven from the host, and had to be powered off. The cause is not known.
