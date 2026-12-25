@@ -393,6 +393,7 @@ snapshot `main` is that upgraded with packages built from `main` at 7c2f532 (0.4
 | Run | Result |
 |---|---|
 | `main`, no change of date | 14 of 14 checks pass, about 3 minutes |
+| A real update, 2026/12/23 to 2026/12/24 (kernel, systemd) | 14 of 14 checks pass, about 5 minutes. Run once |
 | Fault `no-wallpaper` | Caught: the wallpaper check fails |
 | Fault `no-greetd` | Caught: no login screen |
 | Fault `no-images` | Caught: file manager, terminal and lock screen fail. **The blank-screen check passed**, so it only catches a near-black screen |
