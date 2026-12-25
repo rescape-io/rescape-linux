@@ -9,9 +9,12 @@
 #
 # The VM needs: Rescape Linux installed, one user, a US keyboard, the first apps downloaded, root SSH with a key, and a
 # Proxmox snapshot of that state named "base" (SNAPSHOT=... for another name). It is rolled back to it at every run.
+
+# Much of what goes over ssh is meant to expand on the other side (SC2016), and the rest here before it is sent (SC2029).
+# shellcheck disable=SC2016,SC2029
 set -uo pipefail
 
-usage() { sed -n '2,/^set /p' "$0" | sed '$d; s/^# \{0,1\}//' >&2; exit 2; }
+usage() { sed -n '2,/^$/p' "$0" | sed '/^$/d; s/^# \{0,1\}//' >&2; exit 2; }
 [[ $# -eq 2 || $# -eq 3 ]] || usage
 [[ -n ${PVE:-} && -n ${VMID:-} && -n ${GUEST:-} ]] || usage
 from=$1 to=$2 fault=${3:-}
@@ -81,8 +84,7 @@ checks() {
   wait_for 120 guest 'pgrep -x regreet' || { fail "login screen appears"; return; }
   pass "login screen appears"
   # The process is there well before the password field takes keys. Type again if nothing came of it.
-  local try
-  for try in 1 2; do
+  for _ in 1 2; do
     sleep 30
     type_line "$password"
     wait_for 45 guest "pgrep -u $user -x wayfire" && break
