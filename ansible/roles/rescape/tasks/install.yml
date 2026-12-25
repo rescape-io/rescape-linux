@@ -1,0 +1,13 @@
+---
+- name: Look for {{ rescape_package }}
+  ansible.builtin.command: pacman -Qq {{ rescape_package | quote }}
+  register: rescape_installed
+  changed_when: false
+  check_mode: false
+  failed_when: false
+
+# Without -y: a partial upgrade is not supported on Arch. If this fails, run update.yml first.
+- name: Install {{ rescape_package }}
+  ansible.builtin.command: pacman -S --needed --noconfirm {{ rescape_package | quote }}
+  changed_when: true
+  when: rescape_installed.rc != 0

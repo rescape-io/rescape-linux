@@ -1,0 +1,55 @@
+---
+# Installing a system app already needs an administrator's password (Flatpak's own rules). This limits which ones.
+- name: Make the folder for the list of allowed apps
+  ansible.builtin.file:
+    path: /etc/flatpak
+    state: directory
+    mode: "0755"
+  when: rescape_allowed_apps | length > 0
+
+# Flatpak does not update an installed app that the list leaves out, so those stay on it.
+- name: See which apps are installed
+  ansible.builtin.command: flatpak list --system --app --columns=application
+  register: rescape_installed
+  changed_when: false
+  check_mode: false
+  when: rescape_allowed_apps | length > 0
+
+- name: Write the list of allowed apps
+  ansible.builtin.copy:
+    dest: /etc/flatpak/rescape-filter
+    mode: "0644"
+    content: |
+      # Managed by Ansible (Rescape Linux). Runtimes are what apps are built on.
+      deny *
+      allow runtime/*
+      {% for app in (rescape_allowed_apps + rescape_installed.stdout_lines) | unique | sort %}
+      allow {{ app }}
+      {% endfor %}
+  when: rescape_allowed_apps | length > 0
+
+- name: Read the current filter
+  ansible.builtin.command: flatpak remotes --system --columns=name,filter
+  register: rescape_remotes
+  changed_when: false
+  check_mode: false
+
+- name: Apply the list to Flathub
+  ansible.builtin.command: flatpak remote-modify --system --filter=/etc/flatpak/rescape-filter flathub
+  changed_when: true
+  when:
+    - rescape_allowed_apps | length > 0
+    - "'/etc/flatpak/rescape-filter' not in rescape_remotes.stdout"
+
+- name: Remove the list from Flathub
+  ansible.builtin.command: flatpak remote-modify --system --no-filter flathub
+  changed_when: true
+  when:
+    - rescape_allowed_apps | length == 0
+    - "'/etc/flatpak/rescape-filter' in rescape_remotes.stdout"
+
+- name: Remove the list
+  ansible.builtin.file:
+    path: /etc/flatpak/rescape-filter
+    state: absent
+  when: rescape_allowed_apps | length == 0

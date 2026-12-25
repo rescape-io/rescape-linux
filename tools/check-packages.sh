@@ -6,8 +6,9 @@ export LC_ALL=C
 cd "$(dirname "$0")/.."
 mirror=${MIRROR:-https://geo.mirror.pkgbuild.com}
 
-# rescape-setup and iso/build.sh install these by name; the rest of theirs is in packages.x86_64.
-wanted='archiso base-devel nvidia-open nvidia-open-lts vulkan-nouveau'
+# rescape-setup, iso/build.sh and the Ansible role install these by name; the rest of theirs is in packages.x86_64.
+# The Ansible role (ansible/) installs audit, libpwquality, openssh and python.
+wanted='archiso audit base-devel libpwquality nvidia-open nvidia-open-lts openssh python vulkan-nouveau'
 for file in PKGBUILD iso/calamares/PKGBUILD; do
   # shellcheck disable=SC2016
   deps=$(bash -euc 'makedepends=(); source "$1"; echo "${depends[@]}" "${makedepends[@]}"' _ "./$file")

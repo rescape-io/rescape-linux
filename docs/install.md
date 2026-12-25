@@ -25,6 +25,8 @@ seconds.
 
 Read [testing.md](testing.md) first: little of this has been checked on real hardware.
 
+Looking after several computers? See [managed.md](managed.md).
+
 ### Build the image
 
 On an Arch x86_64 machine with sudo and about 15 GB free:

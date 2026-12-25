@@ -1,0 +1,11 @@
+# Managed by Ansible (Rescape Linux). Changes to accounts, sudo, SSH settings and kernel modules.
+# Clear what is loaded first, or loading again fails with "Rule exists". augenrules then reads every file anew.
+-D
+-w /etc/passwd -p wa -k accounts
+-w /etc/shadow -p wa -k accounts
+-w /etc/group -p wa -k accounts
+-w /etc/gshadow -p wa -k accounts
+-w /etc/sudoers -p wa -k sudoers
+-w /etc/sudoers.d -p wa -k sudoers
+-w /etc/ssh -p wa -k ssh
+-a always,exit -F arch=b64 -S init_module,finit_module,delete_module -k modules

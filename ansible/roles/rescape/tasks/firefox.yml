@@ -1,0 +1,30 @@
+---
+# Arch's Firefox reads the first folder, Flatpak's Firefox the second.
+- name: Make the folders for Firefox's policies
+  ansible.builtin.file:
+    path: "{{ item }}"
+    state: directory
+    mode: "0755"
+  loop: "{{ rescape_firefox_folders }}"
+  when: rescape_firefox_policies | length > 0
+  vars: &folders
+    rescape_firefox_folders:
+      - /etc/firefox/policies
+      - "/var/lib/flatpak/extension/org.mozilla.firefox.systemconfig/{{ ansible_facts['architecture'] }}/stable/policies"
+
+- name: Set Firefox's policies
+  ansible.builtin.copy:
+    dest: "{{ item }}/policies.json"
+    mode: "0644"
+    content: "{{ {'policies': rescape_firefox_policies} | to_nice_json }}\n"
+  loop: "{{ rescape_firefox_folders }}"
+  when: rescape_firefox_policies | length > 0
+  vars: *folders
+
+- name: Remove Firefox's policies
+  ansible.builtin.file:
+    path: "{{ item }}/policies.json"
+    state: absent
+  loop: "{{ rescape_firefox_folders }}"
+  when: rescape_firefox_policies | length == 0
+  vars: *folders

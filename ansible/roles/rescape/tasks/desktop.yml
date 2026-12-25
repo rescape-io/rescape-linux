@@ -1,0 +1,24 @@
+---
+- name: Make the folder for the lock time
+  ansible.builtin.file:
+    path: /etc/systemd/user/rescape-idle.service.d
+    state: directory
+    mode: "0755"
+
+# Applies from each person's next login.
+- name: Set the lock time
+  ansible.builtin.copy:
+    dest: /etc/systemd/user/rescape-idle.service.d/50-rescape.conf
+    mode: "0644"
+    content: |
+      # Managed by Ansible (Rescape Linux).
+      [Service]
+      ExecStart=
+      ExecStart=/usr/bin/swayidle -w timeout {{ rescape_lock_after_seconds | int }} rescape-lock before-sleep rescape-lock lock rescape-lock
+  when: rescape_lock_after_seconds | int > 0
+
+- name: Leave the lock time to Rescape Linux
+  ansible.builtin.file:
+    path: /etc/systemd/user/rescape-idle.service.d/50-rescape.conf
+    state: absent
+  when: rescape_lock_after_seconds | int == 0

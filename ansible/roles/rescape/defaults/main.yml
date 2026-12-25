@@ -1,0 +1,15 @@
+---
+# Everything the role sets. Change these in your inventory, not here. docs/managed.md explains each.
+rescape_users: []
+rescape_leavers: []
+rescape_ssh_keys_only: true
+# 0 leaves the password rules as Arch has them.
+rescape_password_min_length: 12
+# Seconds of no use before the screen locks. 0 leaves Rescape Linux's own 300.
+rescape_lock_after_seconds: 300
+rescape_firefox_policies:
+  DisableTelemetry: true
+  DontCheckDefaultBrowser: true
+# Flatpak app IDs that may be installed from Flathub. Empty allows all.
+rescape_allowed_apps: []
+rescape_audit: false
