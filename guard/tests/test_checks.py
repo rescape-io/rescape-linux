@@ -150,16 +150,32 @@ class Accounts(unittest.TestCase):
 
 
 class Sources(unittest.TestCase):
-    def system(self, repos="core\nextra\n", level="PackageRequired\nDatabaseOptional\n", foreign="", options="system"):
+    def system(self, repos="core\nextra\n", level="PackageRequired\nDatabaseOptional\n", foreign="", options="system",
+               lists="/var/lib/pacman"):
         commands = {"pacman-conf --repo-list": (0, repos), "pacman-conf SigLevel": (0, level),
-                    "pacman -Qmq": (0 if foreign else 1, foreign),
+                    "pacman-conf DBPath": (0, "/var/lib/pacman/\n"),
                     "flatpak remotes --system --columns=name,options": (0, f"flathub\t{options}\n")}
         for name in repos.split():
             commands[f"pacman-conf --repo={name} SigLevel"] = (0, level)
-        return FakeSystem(commands, {"/usr/bin/flatpak": ""})
+        system = FakeSystem(commands, {"/usr/bin/flatpak": ""})
+        if lists:
+            folder = lists.format(state=system.state_dir)
+            system.files.update({f"{folder}/sync/{name}.db": "" for name in repos.split()})
+            commands[f"pacman -Qmq --dbpath {folder}"] = (0 if foreign else 1, foreign)
+        return system
 
     def test_usual(self):
         self.assertEqual(sources.check(self.system()).state, "good")
+
+    def test_new_installation_uses_the_update_checks_lists(self):
+        system = self.system(foreign="yay\n", lists="{state}/checkup-db")
+        self.assertIn("yay", sources.check(system).detail)
+
+    def test_no_package_lists_is_not_good_and_accuses_nothing(self):
+        self.assertEqual(sources.check(self.system(lists=None)).state, "unknown")
+        result = sources.check(self.system(repos="core\nmine\n", lists=None))
+        self.assertEqual(result.state, "advice")
+        self.assertNotIn("outside", result.detail)
 
     def test_our_own_source_build_does_not_count(self):
         self.assertEqual(sources.check(self.system(foreign="rescape-linux\nrescape-guard\n")).state, "good")

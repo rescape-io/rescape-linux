@@ -1,6 +1,6 @@
 """Where the computer's software comes from."""
 
-from ..result import ADVICE, GOOD, PROBLEM, Result
+from ..result import ADVICE, GOOD, PROBLEM, UNKNOWN, Result
 
 KNOWN_REPOSITORIES = {
     "core", "extra", "multilib", "core-testing", "extra-testing", "multilib-testing",
@@ -31,15 +31,29 @@ def check(system):
     unknown = sorted(set(repositories) - KNOWN_REPOSITORIES)
     if unknown:
         notes.append(f"extra package sources: {', '.join(unknown)}")
+    lists = package_lists(system, repositories)
     # pacman -Qm prints nothing and fails when there are none.
-    foreign = sorted(set(system.run(["pacman", "-Qmq"])[1].split()) - OURS)
+    foreign = sorted(set(system.run(["pacman", "-Qmq", "--dbpath", lists])[1].split()) - OURS) if lists else []
     if foreign:
         shown = ", ".join(foreign[:5]) + (f" and {len(foreign) - 5} more" if len(foreign) > 5 else "")
         notes.append(f"packages from outside the repositories, which do not get updates: {shown}")
     if notes:
         return Result("sources", ADVICE, "Software from other places", f"This computer has {'; '.join(notes)}.",
                       notify=False)
+    if not lists:
+        return Result("sources", UNKNOWN, "Software sources",
+                      "The package lists have not been downloaded yet. Updating the computer downloads them.")
     return Result("sources", GOOD, "Software sources", "Only signed software from the usual places.")
+
+
+def package_lists(system, repositories):
+    """The database folder that has every repository's list, or None. A new installation has none, and pacman then
+    calls every package foreign. The update check downloads a copy."""
+    own = system.output(["pacman-conf", "DBPath"]).strip().rstrip("/")
+    for folder in (own, f"{system.state_dir}/checkup-db"):
+        if all(system.exists(f"{folder}/sync/{name}.db") for name in repositories):
+            return folder
+    return None
 
 
 def unverified_remotes(system):
