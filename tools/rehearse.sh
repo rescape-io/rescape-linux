@@ -141,8 +141,9 @@ for day in "${from#-}" "$to"; do
 done
 if [[ $from != - ]]; then
   set_date "$from" || die "could not set the date"
-  # Downgrades too: only in the lab, to build the starting point.
-  guest 'pacman -Syyuu --noconfirm --noprogressbar' >/dev/null || die "could not build the system of $from"
+  # Downgrades too: only in the lab, to build the starting point. Ours stay as they are: they are not part of Arch's
+  # day, and the published ones may be older than those under test.
+  guest 'pacman -Syyuu --ignore rescape-linux,rescape-guard --noconfirm --noprogressbar' >/dev/null || die "could not build the system of $from"
   reboot_guest || die "the system of $from did not come back"
 fi
 baseline=$(failed_units)
