@@ -377,3 +377,22 @@ no package lists yet. Fixed, and checked by copying the changed file into the in
 built with the fix**.
 
 On a new installation, installing ClamAV from the Scan page fails until the system has been updated once, and says so.
+
+## Raspberry Pi image, 2026-12-25
+
+`make pi-image` in a privileged Arch Linux ARM container on an M4 Mac, twice in a row; no mounts were left behind.
+The image is 1.4 GB. **It has not run on a Raspberry Pi.**
+
+| Check | Result |
+|---|---|
+| Contents | No passwords, SSH host keys, package keyring or machine ID; root is locked; Pi 4 boot files and Wi-Fi firmware present |
+| First start, under `systemd-nspawn` | The questions work; wrong entries are asked again. Stopped at the password, it asks again and finishes. The next start asks nothing |
+| Settings | Keyboard (also for the desktop), time zone, computer name, user in `wheel` and the package keys are set |
+| Filling a card | The growing step, run on its own, took a 7 GB image to 14 GB |
+| Failed in the container | The login screen (`greetd` cannot lock memory there), remounting `/`, and the app download (the image cannot grow there, so it ran out of space) |
+| Not tried | Booting on a Pi: kernel, graphics, login screen, desktop, Wi-Fi, Bluetooth, sound, updates and undo |
+
+## Release 0.4.0 pre-release
+
+Published without a new test of the released commit, on request. The records above are of earlier commits, and the
+Raspberry Pi image has not run on a Pi.

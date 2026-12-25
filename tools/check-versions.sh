@@ -22,5 +22,6 @@ check "$branding" '^  shortVersion: "\K[^"]+'
 check site/index.html 'Early preview · version \K[0-9.]+[0-9]'
 check site/index.html 'releases/download/v\K[^/]+'
 check site/index.html 'rescape-linux-\K[0-9.]+(?=-x86_64\.iso)'
+check site/index.html 'rescape-linux-\K[0-9.]+(?=-raspberrypi\.img)'
 [[ $bad -eq 0 ]] && echo "Every version is $want."
 exit "$bad"
