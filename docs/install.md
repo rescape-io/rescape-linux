@@ -64,6 +64,27 @@ The installer and `rescape-setup` find the graphics card and add what it needs:
 
 Installed without a network, or changed the card? Run `sudo rescape-setup --drivers` and restart.
 
+## Firewall
+
+The firewall (`firewalld`) is on. It blocks connections that other computers start, except SSH, and only where `sshd` is
+running. Things you start yourself are not affected. What this blocks includes finding printers on the local network
+and receiving files from a phone or another computer.
+
+To allow a service, for example finding printers and other computers by name (`mdns`):
+
+```bash
+sudo firewall-cmd --permanent --add-service=mdns && sudo firewall-cmd --reload
+```
+
+`sudo firewall-cmd --list-all` shows what is allowed. `rescape-setup` leaves the firewall off if `ufw`, `nftables` or
+`iptables` is already enabled. To turn it off for good, so that `rescape-setup` does not turn it on again:
+
+```bash
+sudo systemctl disable --now firewalld && sudo systemctl mask firewalld
+```
+
+On a computer installed before the firewall was added, run `sudo rescape-setup` after updating.
+
 ## Power
 
 | | On battery | Plugged in |

@@ -9,6 +9,7 @@ Taken 2026-12-23.
 | Live mirrors, no tested snapshot channel | A channel needs weekly work | An Arch breakage can reach a machine before we know of it |
 | Snapshots and `linux-lts` | A bad update can be undone | Needs btrfs and GRUB on PCs |
 | Keep 10 snapshots and three versions of each package; check the disk monthly | Old updates otherwise fill a small disk. Arch's own timers do it | Only about the last five updates can be undone |
+| `firewalld`, on for everyone, with its own `public` zone | Company and public networks are not trusted. An official package that works with NetworkManager, and no rules of ours to keep | Printer discovery and receiving files need a service allowed by hand |
 | Flatpak only, except Arch's Firefox on the installer image and on systems installed from it | One way to install apps, separate from the system; a browser is needed before a network is set up | Apps follow light and dark but not the whole theme; Firefox updates with `pacman` |
 | Graphical installer (archiso + Calamares) | Easy to install | The largest upkeep job: rebuilt and sometimes fixed |
 | No `pixdecor` | It runs inside the compositor and needs rebuilding with each Wayfire release | Apps draw their own frames instead; one that cannot has none |
