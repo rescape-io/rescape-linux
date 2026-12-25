@@ -219,6 +219,20 @@ fixes.
 | Screenshots | Taken on the first build, with the taskbar settings of the release applied by hand |
 | Not tried | An image built from the final commit, the volume message (the VM has no sound device), manual partitioning, install next to another system, an offline install, Wi-Fi, Steam, real hardware |
 
+### Image from `main` at ee49f1b, 2026-12-25
+
+Built with `iso/build.sh` on VM 200 and installed twice on VM 201. The image is 1,725,298,688 bytes.
+
+| Check | Result |
+|---|---|
+| Encrypted install | One passphrase at boot; the boot menu says "Rescape Linux"; login works |
+| Wallpaper | Choosing by clicking in Settings, then Desktop, works and follows light and dark and the lock screen |
+| Desktop right-click menu | Lists applications only, with no way to change the wallpaper |
+| Update and undo | The update succeeds; `snapper undochange` brings back a removed program |
+| Light and dark switch | 7 taskbar restarts took about a second or less; an open terminal stayed open; no failed units |
+| Offline, unencrypted install | Installs without a network and has Firefox; Text Editor downloads after connecting |
+| Not tried | A snapshot boot on this image, the volume message, manual partitioning, install next to another system, Wi-Fi, Steam, real hardware |
+
 ## Raspberry Pi image, 2026-12-25
 
 `make pi-image` in a privileged Arch Linux ARM container on an M4 Mac, twice in a row; no mounts were left behind.
@@ -232,4 +246,3 @@ The image is 1.4 GB. **It has not run on a Raspberry Pi.**
 | Filling a card | The growing step, run on its own, took a 7 GB image to 14 GB |
 | Failed in the container | The login screen (`greetd` cannot lock memory there), remounting `/`, and the app download (the image cannot grow there, so it ran out of space) |
 | Not tried | Booting on a Pi: kernel, graphics, login screen, desktop, Wi-Fi, Bluetooth, sound, updates and undo |
-
