@@ -18,6 +18,12 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       # The runner's own Ansible. The playbooks use only what comes with it.
       - run: ansible-playbook -i ansible/inventory.example.yml --syntax-check ansible/site.yml ansible/update.yml
+  guard:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      # The standard library only.
+      - run: python3 -m unittest discover -s guard/tests
   consistency:
     runs-on: ubuntu-24.04
     steps:

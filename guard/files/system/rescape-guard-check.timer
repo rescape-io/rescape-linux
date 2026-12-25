@@ -1,0 +1,11 @@
+[Unit]
+Description=Check the computer's security settings daily
+
+[Timer]
+OnBootSec=3min
+OnCalendar=daily
+RandomizedDelaySec=15min
+Persistent=true
+
+[Install]
+WantedBy=timers.target
