@@ -11,7 +11,6 @@ computer. There is no server to run. Read [testing.md](testing.md) first for wha
 | SSH | Keys only, no root login | `rescape_ssh_keys_only` |
 | Passwords | At least 12 characters when changed with `passwd` | `rescape_password_min_length` (0 = Arch's rules) |
 | Screen lock | After 300 seconds | `rescape_lock_after_seconds` (0 = Rescape Linux's own) |
-| Power settings | Locked, presentation mode included | `rescape_lock_power_settings` |
 | Firefox | No telemetry, no default browser question | `rescape_firefox_policies` ([the list](https://mozilla.github.io/policy-templates/)) |
 | Apps | Any | `rescape_allowed_apps`: Flatpak IDs allowed from Flathub. Apps already installed stay allowed, so they keep updating |
 | Audit log | Off | `rescape_audit`: records changes to accounts, `sudo`, SSH settings and kernel modules |

@@ -7,7 +7,7 @@
   ansible.builtin.import_tasks: ssh.yml
 - name: Passwords
   ansible.builtin.import_tasks: passwords.yml
-- name: Screen lock and locked settings
+- name: Screen lock
   ansible.builtin.import_tasks: desktop.yml
 - name: Firefox
   ansible.builtin.import_tasks: firefox.yml
