@@ -4,7 +4,7 @@ import datetime
 
 from .result import ADVICE, GOOD, PROBLEM, UNKNOWN
 
-ICONS = {PROBLEM: "dialog-error", ADVICE: "dialog-warning", UNKNOWN: "dialog-question", GOOD: "emblem-ok-symbolic"}
+ICONS = {PROBLEM: "dialog-error", ADVICE: "dialog-warning", UNKNOWN: "dialog-question-symbolic", GOOD: "emblem-ok-symbolic"}
 WORDS = {PROBLEM: "Problem", ADVICE: "Advice", UNKNOWN: "Not checked", GOOD: "Good"}
 
 
@@ -40,3 +40,18 @@ def when(checked, now):
     days = (now.astimezone(then.tzinfo).date() - then.date()).days
     day = "today" if days == 0 else "yesterday" if days == 1 else f"on {then.day} {then:%B}"
     return f"Checked {day} at {then:%H:%M}"
+
+
+def overall(attention, checked):
+    """The state of the picture: the worst of what is shown."""
+    states = {result.state for result in attention}
+    if PROBLEM in states:
+        return PROBLEM
+    if ADVICE in states:
+        return ADVICE
+    return UNKNOWN if states or not checked else GOOD
+
+
+def tally(results):
+    good = sum(result.state == GOOD for result in results)
+    return f"{good} of {len(results)} checks are good" if results else ""

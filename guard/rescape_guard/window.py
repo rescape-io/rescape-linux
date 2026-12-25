@@ -8,10 +8,11 @@ import threading
 import gi
 
 gi.require_version("Gtk", "3.0")
-from gi.repository import Gio, GLib, Gtk  # noqa: E402
+gi.require_version("Gdk", "3.0")
+from gi.repository import Gdk, GdkPixbuf, Gio, GLib, Gtk  # noqa: E402
 
-from . import cli, fixes, overview, userdata  # noqa: E402
-from .result import ADVICE  # noqa: E402
+from . import art, cli, fixes, overview, userdata  # noqa: E402
+from .result import ADVICE, GOOD  # noqa: E402
 from .scan_page import ScanPage  # noqa: E402
 from .system import System  # noqa: E402
 from .widgets import box, button, label  # noqa: E402
@@ -21,6 +22,15 @@ CONFIRM = {
     "ssh-off": "Turn off remote login? Nobody will be able to log in to this computer over the network with SSH.",
     "accept-administrators": "Did you add this administrator yourself? If not, choose No and look into it.",
 }
+# Cards, on whatever the theme's own colours are.
+STYLE = b"""
+.card { border-radius: 14px; border: 1px solid alpha(@theme_fg_color, 0.10);
+        background-color: alpha(@theme_fg_color, 0.035); padding: 14px; }
+.card.problem { border-left: 5px solid #e5534b; }
+.card.advice { border-left: 5px solid #e3a008; }
+.card.unknown { border-left: 5px solid #8a949c; }
+.card.good { padding: 10px 14px; }
+"""
 CANCELLED = (126, 127)  # pkexec: the password window was closed, or it was refused.
 
 
@@ -28,9 +38,13 @@ class Window(Gtk.ApplicationWindow):
     helpers = cli.HELPERS
 
     def __init__(self, app):
-        super().__init__(application=app, title="Security", default_width=620, default_height=520)
+        super().__init__(application=app, title="Security", default_width=680, default_height=680)
         self.system = System()
         self.busy = False
+        style = Gtk.CssProvider()
+        style.load_from_data(STYLE)
+        Gtk.StyleContext.add_provider_for_screen(Gdk.Screen.get_default(), style,
+                                                 Gtk.STYLE_PROVIDER_PRIORITY_APPLICATION)
 
         self.bar = Gtk.InfoBar(no_show_all=True, show_close_button=True)
         self.bar_label = label("")
@@ -76,27 +90,14 @@ class Window(Gtk.ApplicationWindow):
             for child in content.get_children():
                 child.destroy()
 
-        top = box(vertical=False, spacing=12)
-        words = box()
-        words.add(label(overview.headline(attention, checked), large=True))
-        words.add(label(overview.when(checked, datetime.datetime.now()), dim=True))
-        top.pack_start(words, True, True, 0)
-        again = button("Check again", self.check_again)
-        again.set_sensitive(not self.busy)
-        top.pack_end(again, False, False, 0)
-        self.overview.add(top)
-
+        self.overview.add(self.hero(results, attention, checked))
         for result in attention:
             self.overview.add(self.row(result, hidden=False))
         if good:
-            inside = box(spacing=12)
-            inside.set_margin_top(12)
-            for result in good:
-                inside.add(self.row(result, hidden=False))
-            folded = Gtk.Expander(label=f"Good: {', '.join(result.title for result in good)}")
-            folded.get_label_widget().set_line_wrap(True)
-            folded.add(inside)
-            self.overview.add(folded)
+            grid = Gtk.Grid(column_spacing=12, row_spacing=12, column_homogeneous=True)
+            for index, result in enumerate(good):
+                grid.attach(self.tile(result), index % 2, index // 2, 1, 1)
+            self.overview.add(grid)
         if not put_away:
             self.put_away.add(label("Advice you hide is kept here.", dim=True))
         for result in put_away:
@@ -105,8 +106,56 @@ class Window(Gtk.ApplicationWindow):
         self.put_away.show_all()
         return False
 
+    def hero(self, results, attention, checked):
+        """The picture and the words for the whole computer."""
+        states = [result.state for result in results] if checked else []
+        loader = GdkPixbuf.PixbufLoader.new_with_type("svg")
+        loader.write(art.emblem(overview.overall(attention, checked), states).encode())
+        loader.close()
+        # The words beside it say the same.
+        picture = Gtk.Image.new_from_pixbuf(loader.get_pixbuf())
+
+        words = box(spacing=8)
+        words.set_valign(Gtk.Align.CENTER)
+        words.add(label(overview.headline(attention, checked), large=True))
+        if checked:
+            words.add(label(overview.tally(results)))
+        words.add(label(overview.when(checked, datetime.datetime.now()), dim=True))
+        actions = box(vertical=False, spacing=8)
+        again = button("Check again", self.check_again)
+        again.set_sensitive(not self.busy)
+        actions.add(again)
+        if self.busy:
+            spinner = Gtk.Spinner()
+            spinner.start()
+            actions.add(spinner)
+        words.add(actions)
+
+        line = box(vertical=False, spacing=24)
+        line.pack_start(picture, False, False, 0)
+        line.pack_start(words, True, True, 0)
+        return line
+
+    def tile(self, result):
+        """A check with nothing to do."""
+        line = box(vertical=False, spacing=10)
+        line.get_style_context().add_class("card")
+        line.get_style_context().add_class(GOOD)
+        icon = Gtk.Image.new_from_icon_name(overview.ICONS[GOOD], Gtk.IconSize.BUTTON)
+        icon.set_valign(Gtk.Align.START)
+        line.pack_start(icon, False, False, 0)
+        words = box(spacing=2)
+        words.add(label(result.title, bold=True))
+        detail = label(result.detail, dim=True)
+        detail.set_max_width_chars(28)
+        words.add(detail)
+        line.pack_start(words, True, True, 0)
+        return line
+
     def row(self, result, hidden):
         line = box(vertical=False, spacing=12)
+        line.get_style_context().add_class("card")
+        line.get_style_context().add_class(result.state)
         icon = Gtk.Image.new_from_icon_name(overview.ICONS[result.state], Gtk.IconSize.LARGE_TOOLBAR)
         icon.set_valign(Gtk.Align.START)
         line.pack_start(icon, False, False, 0)
