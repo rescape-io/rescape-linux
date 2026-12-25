@@ -24,6 +24,7 @@ Taken 2026-12-23.
 | The code, pull requests, CI and releases are on public GitHub, on GitHub's own runners | Anyone can read, download and report. A runner on our network would run a stranger's pull request there | Depends on GitHub |
 | Raspberry Pi later | PCs first | Pi 5 and 4 need their own image and testing |
 | Apple Silicon through Asahi Alarm, tried on one M1 Air | Same `PKGBUILD`; Fedora Asahi Remix would need a second packaging | A volunteer project with its own kernel and repository; no Mac installer image |
+| No Entra ID sign-in for now; managed computers keep local accounts | A trial with SSSD needed a code on a second device at each sign-in, never completed an unlock and has no offline sign-in ([testing.md](testing.md)) | People have a second password, and accounts are disabled with Ansible |
 
 Disk encryption is an option in the installer, off by default: LUKS1 with `/boot` inside, so that GRUB can boot a
 snapshot with its own kernel.
