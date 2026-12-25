@@ -160,6 +160,11 @@ fi
 
 systemctl enable "${now[@]}" power-profiles-daemon.service bluetooth.service systemd-timesyncd.service
 
+# The daily security check (guard/). Masking the timer turns it off for good.
+if [[ $(systemctl is-enabled rescape-guard-check.timer 2>/dev/null) != masked* ]]; then
+  systemctl enable "${now[@]}" rescape-guard-check.timer
+fi
+
 # Blocks incoming connections except SSH (firewalld's "public" zone). Another firewall stays in charge, and
 # `systemctl mask firewalld` turns ours off for good.
 if [[ $(systemctl is-enabled firewalld.service 2>/dev/null) == masked* ]]; then

@@ -32,7 +32,7 @@ sudo mkarchiso -v -r -w "$work/mkarchiso" -o "$work/out" "$work/profile"
 version=$(sed -n 's/^pkgver=//p' "$root/PKGBUILD")
 sudo chown "$(id -u):$(id -g)" "$work"/out/*.iso
 mv "$work"/out/*.iso "$out/rescape-linux-$version-x86_64.iso"
-# For updating an installed system: sudo pacman -U <file>.
-cp "$work"/repo/rescape-linux-*.pkg.tar.* "$out/"
-(cd "$out" && sha256sum rescape-linux-*.iso rescape-linux-*.pkg.tar.* >SHA256SUMS)
+# For updating an installed system: sudo pacman -U <files>.
+cp "$work"/repo/rescape-{linux,guard}-*.pkg.tar.* "$out/"
+(cd "$out" && sha256sum rescape-linux-*.iso rescape-{linux,guard}-*.pkg.tar.* >SHA256SUMS)
 ls -lh "$out"

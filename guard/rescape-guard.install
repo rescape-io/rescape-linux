@@ -1,0 +1,8 @@
+pre_remove() {
+  systemctl disable --now rescape-guard-check.timer 2>/dev/null || true
+}
+
+post_remove() {
+  # Its own notes: the last results and what it has seen.
+  rm -rf /var/lib/rescape-guard
+}
