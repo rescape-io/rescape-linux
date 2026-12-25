@@ -124,3 +124,34 @@ entry.error {
   font-weight: 500;
   margin-top: 12px;
 }
+
+/* Messages from PAM, such as a locked account. Without this they use GTK's own grey bar. */
+infobar > revealer > box {
+  background-image: none;
+  background-color: rgba(255, 255, 255, 0.92);
+  border: 1px solid rgba(4, 7, 10, 0.16);
+  border-radius: 12px;
+  margin-top: 4px;
+  padding: 0 4px 0 8px;
+}
+
+infobar label {
+  color: #04070a;
+  text-shadow: none;
+  font-size: 12px;
+}
+
+infobar button {
+  background-image: none;
+  background-color: transparent;
+  border: none;
+  box-shadow: none;
+  color: #4b5a60;
+  min-width: 24px;
+  min-height: 24px;
+  padding: 0;
+}
+
+infobar button:hover {
+  color: #0b7a6b;
+}
