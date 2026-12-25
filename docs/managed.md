@@ -13,7 +13,7 @@ computer. There is no server to run. Read [testing.md](testing.md) first for wha
 | Screen lock | After 300 seconds | `rescape_lock_after_seconds` (0 = Rescape Linux's own) |
 | Power settings | Locked, presentation mode included | `rescape_lock_power_settings` |
 | Firefox | No telemetry, no default browser question | `rescape_firefox_policies` ([the list](https://mozilla.github.io/policy-templates/)) |
-| Apps | Any | `rescape_allowed_apps`: Flatpak IDs allowed from Flathub |
+| Apps | Any | `rescape_allowed_apps`: Flatpak IDs allowed from Flathub. Apps already installed stay allowed, so they keep updating |
 | Audit log | Off | `rescape_audit`: records changes to accounts, `sudo`, SSH settings and kernel modules |
 
 The last step reports each computer's version, whether its disk is encrypted and its firewall is on, and whether it needs
