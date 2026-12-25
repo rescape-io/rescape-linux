@@ -3,9 +3,11 @@
 import argparse
 import json
 import os
+import shutil
+import subprocess
 import sys
 
-from . import status, userdata
+from . import fixes, status, userdata
 from .checks import SYSTEM_CHECKS, USER_CHECKS
 from .result import GOOD, Result
 from .system import STATE_DIR, System
@@ -51,12 +53,38 @@ def show(system, as_json):
     return 0
 
 
+HELPERS = "/usr/lib/rescape-guard"
+
+
+def as_root(helper, *words):
+    """Run one of our helpers through pkexec, which asks for a password where the policy says so."""
+    return subprocess.run(["pkexec", f"{HELPERS}/{helper}", *words], check=False).returncode
+
+
+def fix(fix_id, undo=False):
+    if fix_id in fixes.SYSTEM_FIXES:
+        return as_root("apply", "undo" if undo else "fix", fix_id)
+    if undo:
+        print("This cannot be undone here.", file=sys.stderr)
+        return 2
+    if fix_id == "screen-lock":
+        return subprocess.run(["systemctl", "--user", "start", "rescape-idle.service"], check=False).returncode
+    if fix_id == "update":
+        if shutil.which("rescape-update"):
+            return subprocess.run(["rescape-update"], check=False).returncode
+        print("Update with: sudo pacman -Syu")
+        return 0
+    print(f"No fix is called {fix_id}.", file=sys.stderr)
+    return 2
+
+
 def parser():
     top = argparse.ArgumentParser(prog="rescape-guard", description="Check this computer's security settings.")
     commands = top.add_subparsers(dest="command", metavar="command")
     commands.add_parser("status", help="show what the checks found").add_argument("--json", action="store_true")
     commands.add_parser("check", help="run the system checks now (as root)")
-    for name, text in (("hide", "stop showing a piece of advice"), ("unhide", "show it again")):
+    commands.add_parser("refresh", help="check the computer again")
+    for name, text in (("fix", "put something right"), ("undo", "take a fix back"), ("hide", "stop showing a piece of advice"), ("unhide", "show it again")):
         commands.add_parser(name, help=text).add_argument("id")
     return top
 
@@ -72,6 +100,10 @@ def main(argv=None):
             return 1
         check_system(system)
         return 0
+    if args.command == "refresh":
+        return as_root("refresh")
+    if args.command in ("fix", "undo"):
+        return fix(args.id, undo=args.command == "undo")
     if args.command in ("hide", "unhide"):
         known = {check_id for check_id, _, _ in SYSTEM_CHECKS + USER_CHECKS}
         if args.id not in known:

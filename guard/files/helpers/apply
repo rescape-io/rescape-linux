@@ -1,0 +1,8 @@
+#!/usr/bin/python -I
+import sys
+
+sys.path.insert(0, "/usr/lib/rescape-guard")
+
+from rescape_guard.helpers import apply  # noqa: E402
+
+sys.exit(apply(sys.argv[1:]))
