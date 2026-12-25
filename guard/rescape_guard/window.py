@@ -12,7 +12,9 @@ from gi.repository import Gio, GLib, Gtk  # noqa: E402
 
 from . import cli, fixes, overview, userdata  # noqa: E402
 from .result import ADVICE  # noqa: E402
+from .scan_page import ScanPage  # noqa: E402
 from .system import System  # noqa: E402
+from .widgets import box, button, label  # noqa: E402
 
 # Asked before these, since they are easy to regret or to press by mistake.
 CONFIRM = {
@@ -22,27 +24,9 @@ CONFIRM = {
 CANCELLED = (126, 127)  # pkexec: the password window was closed, or it was refused.
 
 
-def label(text, *, bold=False, dim=False, large=False):
-    widget = Gtk.Label(label=text, xalign=0, wrap=True, max_width_chars=60)
-    if bold or large:
-        size = ' size="x-large"' if large else ""
-        widget.set_markup(f'<span weight="bold"{size}>{GLib.markup_escape_text(text)}</span>')
-    if dim:
-        widget.get_style_context().add_class("dim-label")
-    return widget
-
-
-def button(text, action, *args):
-    widget = Gtk.Button(label=text, valign=Gtk.Align.CENTER)
-    widget.connect("clicked", lambda _: action(*args))
-    return widget
-
-
-def box(vertical=True, spacing=6):
-    return Gtk.Box(orientation=Gtk.Orientation.VERTICAL if vertical else Gtk.Orientation.HORIZONTAL, spacing=spacing)
-
-
 class Window(Gtk.ApplicationWindow):
+    helpers = cli.HELPERS
+
     def __init__(self, app):
         super().__init__(application=app, title="Security", default_width=620, default_height=520)
         self.system = System()
@@ -57,7 +41,9 @@ class Window(Gtk.ApplicationWindow):
 
         self.tabs = Gtk.Notebook()
         self.overview = self.page("Overview")
+        self.scan_page = ScanPage(self, self.page("Scan"))
         self.put_away = self.page("Hidden")
+        self.connect("destroy", lambda _: self.scan_page.close())
 
         outer = box(spacing=0)
         outer.pack_start(self.bar, False, False, 0)
@@ -178,22 +164,14 @@ class Window(Gtk.ApplicationWindow):
     def check_again(self):
         self.as_root("Checked.", "refresh")
 
-    def as_root(self, done, helper, *words, undo=""):
-        self.run(["pkexec", f"{cli.HELPERS}/{helper}", *words], done, undo=undo)
+    def as_root(self, done, helper, *words, undo="", after=None):
+        self.run(["pkexec", f"{self.helpers}/{helper}", *words], done, undo=undo, after=after)
 
     def run(self, argv, done, undo="", after=None):
         """Run a command without freezing the window."""
         self.busy = True
         self.say("Working…")
         self.reload()
-
-        def work():
-            try:
-                ended = subprocess.run(argv, capture_output=True, text=True, errors="replace", check=False)
-                code, error = ended.returncode, ended.stderr.strip()
-            except OSError as failure:
-                code, error = 1, str(failure)
-            GLib.idle_add(finished, code, error)
 
         def finished(code, error):
             self.busy = False
@@ -206,7 +184,18 @@ class Window(Gtk.ApplicationWindow):
             else:
                 self.say(error.splitlines()[-1] if error else "That did not work.", error=True)
             self.reload()
-            return False
+
+        self.background(argv, finished)
+
+    def background(self, argv, finished):
+        """Run a command in a thread, then call finished(exit code, what it printed as errors)."""
+        def work():
+            try:
+                ended = subprocess.run(argv, capture_output=True, text=True, errors="replace", check=False)
+                code, error = ended.returncode, ended.stderr.strip()
+            except OSError as failure:
+                code, error = 1, str(failure)
+            GLib.idle_add(lambda: finished(code, error) and False)
 
         threading.Thread(target=work, daemon=True).start()
 
