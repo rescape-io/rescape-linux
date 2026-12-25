@@ -29,5 +29,6 @@ Taken 2026-12-23.
 
 Disk encryption is an option in the installer, off by default: LUKS1 with `/boot` inside, so that GRUB can boot a
 snapshot with its own kernel.
+Planned: encryption will later be the only choice. No date is set, and computers installed without it stay as they are.
 
 Not decided: the Raspberry Pi base (Raspberry Pi OS with our look, or Arch Linux ARM).

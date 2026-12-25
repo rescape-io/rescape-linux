@@ -134,7 +134,6 @@ a.eyebrow:hover { border-color: var(--aqua); }
 .bento { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin: 40px 0 0; padding: 0; list-style: none; }
 .bento li { display: flex; flex-direction: column; padding: 24px; border: 1px solid var(--hair); border-radius: 16px; background: var(--ink2); }
 .bento .wide { grid-column: span 2; }
-.bento .full { grid-column: 1 / -1; }
 .bento p { margin-top: 8px; color: var(--fg3); font-size: .95rem; }
 .art { display: flex; align-items: center; gap: 10px; height: 96px; margin-bottom: 20px; }
 .art svg { display: block; height: 96px; max-width: 100%; margin-left: -18px; fill: none; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
@@ -178,6 +177,10 @@ a.eyebrow:hover { border-color: var(--aqua); }
 .steps .next::before { border-color: var(--aqua); background: var(--aqua); color: var(--ink); }
 .steps span { display: block; margin-bottom: 4px; font: 500 .72rem var(--mono); letter-spacing: .2em; text-transform: uppercase; color: var(--fg4); }
 .hw { margin-top: 64px; }
+.guard { display: flex; flex-wrap: wrap; align-items: center; gap: 32px; margin: 20px 0 0; }
+.guard img { width: min(100%, 420px); height: auto; border: 1px solid var(--hair2); border-radius: 16px; box-shadow: 0 30px 80px -20px var(--shade); }
+.guard figcaption { flex: 1 1 18rem; color: var(--fg3); }
+.guard strong { color: var(--fg); }
 .cards.three { margin-top: 20px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); }
 
 .guide { margin: 0; padding: 0; list-style: none; counter-reset: step; }
@@ -235,7 +238,7 @@ details .terminal { margin-top: 10px; }
   .aside { position: static; }
   .taskbar { height: 64px; gap: 0; padding: 0 6px; }
   .taskbar nav { flex: 1; justify-content: space-around; gap: 0; margin: 0; }
-  .taskbar nav a { flex-direction: column; justify-content: center; gap: 2px; height: 52px; padding: 0 6px; font-size: .68rem; }
+  .taskbar nav a { flex-direction: column; justify-content: center; gap: 2px; height: 52px; padding: 0 2px; font-size: .64rem; }
   .taskbar nav a[aria-current]::after { left: 10px; right: 10px; bottom: 0; }
   .taskbar .orb, .taskbar time { display: none; }
   .taskbar .theme { flex: none; width: 44px; height: 44px; }
