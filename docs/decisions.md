@@ -24,6 +24,8 @@ Taken 2026-12-23.
 | The code, pull requests, CI and releases are on public GitHub, on GitHub's own runners | Anyone can read, download and report. A runner on our network would run a stranger's pull request there | Depends on GitHub |
 | Raspberry Pi later | PCs first | Pi 5 and 4 need their own image and testing |
 | Apple Silicon through Asahi Alarm, tried on one M1 Air | Same `PKGBUILD`; Fedora Asahi Remix would need a second packaging | A volunteer project with its own kernel and repository; no Mac installer image |
+| A security check, Rescape Guard, on by default, as its own package built from this repository (`guard/`) | A home user is otherwise never told that a default no longer holds. It needs system access, so it cannot be a Flatpak. Its own folder and package let it move to its own repository later | Code of ours that runs as root once a day and has to follow Arch's changes |
+| It checks settings; no threat detection, no background daemon, malware scan only on request | Little memory and upkeep, and few false alarms | It cannot say whether someone has already broken in |
 
 Disk encryption is an option in the installer, off by default: LUKS1 with `/boot` inside, so that GRUB can boot a
 snapshot with its own kernel.

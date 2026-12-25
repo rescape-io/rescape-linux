@@ -8,10 +8,8 @@ pkgdesc="Rescape Linux: an Xfce desktop on Wayfire"
 arch=(any)
 license=('custom')
 options=(!strip)
-
-package_rescape-linux() {
-  depends=("rescape-guard=$pkgver-$pkgrel"
-  wayfire labwc xfce4-panel xfce4-docklike-plugin xfce4-whiskermenu-plugin xfce4-clipman-plugin
+# The dependencies, here so that tools/check-packages.sh can read them.
+_desktop=(wayfire labwc xfce4-panel xfce4-docklike-plugin xfce4-whiskermenu-plugin xfce4-clipman-plugin
   xfce4-pulseaudio-plugin pavucontrol xfce4-notifyd xfce4-settings xfce4-terminal thunar
   greetd greetd-regreet cage gtklock swayidle xfdesktop kanshi grim slurp brightnessctl
   networkmanager network-manager-applet firewalld polkit-gnome pipewire pipewire-pulse wireplumber rtkit
@@ -19,6 +17,10 @@ package_rescape-linux() {
   gnome-keyring gvfs thunar-volman tumbler xdg-user-dirs xorg-xwayland
   flatpak gnome-software xdg-desktop-portal-gtk xdg-desktop-portal-wlr
   orchis-theme papirus-icon-theme capitaine-cursors ttf-jetbrains-mono noto-fonts mesa pacman-contrib)
+_guard=(python python-gobject gtk3 polkit pacman-contrib fakeroot bubblewrap libnotify)
+
+package_rescape-linux() {
+  depends=("rescape-guard=$pkgver-$pkgrel" "${_desktop[@]}")
   install=rescape-linux.install
   backup=(etc/UPower/UPower.conf.d/50-rescape.conf)
   cd "$startdir"
@@ -64,7 +66,7 @@ package_rescape-linux() {
 # The security check. Everything it needs is in guard/, which imports nothing from the desktop.
 package_rescape-guard() {
   pkgdesc="Rescape Guard: a light security check for home users"
-  depends=(python python-gobject gtk3 polkit pacman-contrib fakeroot bubblewrap libnotify)
+  depends=("${_guard[@]}")
   optdepends=('firewalld: the firewall check' 'flatpak: app updates and sources' 'clamav: the malware scan')
   install=guard/rescape-guard.install
 
