@@ -1,0 +1,23 @@
+[Unit]
+Description=First start questions
+ConditionPathExists=!/var/lib/rescape-linux/first-start-done
+After=systemd-user-sessions.service systemd-vconsole-setup.service dbus.socket local-fs.target
+Before=greetd.service getty@tty1.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/lib/rescape-pi/first-start
+StandardInput=tty
+StandardOutput=tty
+StandardError=tty
+TTYPath=/dev/tty1
+TTYReset=yes
+TTYVHangup=yes
+# A step that failed is tried again, rather than leaving a login screen nobody can use.
+Restart=on-failure
+RestartSec=5
+# Waits for a person.
+TimeoutStartSec=infinity
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,23 @@
+# What the Raspberry Pi image installs, from Arch Linux ARM. Like iso/profile/packages.x86_64, without the PC's
+# graphics drivers, microcode and GRUB.
+base
+linux-rpi
+firmware-raspberrypi
+raspberrypi-bootloader
+linux-firmware
+wireless-regdb
+archlinuxarm-keyring
+mkinitcpio
+btrfs-progs
+dosfstools
+e2fsprogs
+snapper
+snap-pac
+zram-generator
+sudo
+nano
+# The browser, so that there is one before and without a network. Other apps come from Flatpak.
+firefox
+noto-fonts
+noto-fonts-emoji
+rescape-linux

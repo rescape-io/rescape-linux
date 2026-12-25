@@ -7,7 +7,8 @@ Guidance for AI agents working on or reviewing this repository. Read [docs/decis
 - **Low upkeep beats features.** Before adding a script, daemon or dependency, check that a standard Arch package
   does not already do the job.
 - Depend only on official Arch packages. The one exception is Calamares, built from a pinned release with a checksum
-  while the installer image is built, and removed from the installed system.
+  while the installer image is built, and removed from the installed system. The Raspberry Pi image alone uses Arch
+  Linux ARM's packages.
 - No third-party plugin inside the compositor.
 - Any way of starting a compositor must drop ambient capabilities first, as `bin/rescape-session` and the greetd
   drop-in do, or image loading breaks ([docs/testing.md](docs/testing.md)).

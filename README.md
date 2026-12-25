@@ -17,7 +17,7 @@ the image or install on Arch, see [docs/install.md](docs/install.md). To look af
 | Laptops | Power saver on battery, dimming, screen off, suspend on lid close or idle, low battery warning ([details](docs/install.md#power)) |
 | Security | A daily check of the settings, with plain explanations and fixes, and an optional malware scan ([details](docs/guard.md)) |
 | Undo | btrfs snapshot before every system update, selectable at boot |
-| Hardware | PCs with UEFI and Intel, AMD or NVIDIA graphics. Raspberry Pi 5 and 4 later. MacBook Air M1: [being tried](docs/mac.md) |
+| Hardware | PCs with UEFI and Intel, AMD or NVIDIA graphics. Raspberry Pi 4: [being tried](docs/raspberry-pi.md). MacBook Air M1: [being tried](docs/mac.md) |
 
 ## Order of work
 

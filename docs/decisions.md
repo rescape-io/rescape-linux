@@ -22,7 +22,7 @@ Taken 2026-12-23.
 | NVIDIA's open driver, downloaded during installation | It is about 340 MB and only some computers need it. Only GTX 16, RTX 20 and later: Arch has no driver for older ones | Needs a network during installation, or `sudo rescape-setup --drivers` later |
 | The website (`site/` and `docs/`) lives here; GitHub Pages publishes it at linux.rescape.io when a version is released | The page changes in the same pull request as the feature, and there is no web server to keep | A fix between versions is published by hand; Pages cannot send our security headers |
 | The code, pull requests, CI and releases are on public GitHub, on GitHub's own runners | Anyone can read, download and report. A runner on our network would run a stranger's pull request there | Depends on GitHub |
-| Raspberry Pi later | PCs first | Pi 5 and 4 need their own image and testing |
+| Raspberry Pi 4 gets its own SD card image, on Arch Linux ARM | Same `PKGBUILD` and package versions as PCs; Raspberry Pi OS would need a second packaging | A volunteer project, separate from Arch; no snapshot boot menu |
 | Apple Silicon through Asahi Alarm, tried on one M1 Air | Same `PKGBUILD`; Fedora Asahi Remix would need a second packaging | A volunteer project with its own kernel and repository; no Mac installer image |
 | No Entra ID sign-in for now; managed computers keep local accounts | A trial with SSSD needed a code on a second device at each sign-in, never completed an unlock and has no offline sign-in ([testing.md](testing.md)) | People have a second password, and accounts are disabled with Ansible |
 | A security check, Rescape Guard, on by default, as its own package built from this repository (`guard/`) | A home user is otherwise never told that a default no longer holds. It needs system access, so it cannot be a Flatpak. Its own folder and package let it move to its own repository later | Code of ours that runs as root once a day and has to follow Arch's changes |
@@ -34,6 +34,5 @@ Planned: encryption will later be the only choice. No date is set, and computers
 
 The promise, for people leaving Windows who never want a terminal: **every system update is tried before it reaches
 yours**. It is not made in public until the rehearsal has run for 30 days. System updates are Arch's packages, not Flatpak
-apps or packages a user adds. [testing.md](testing.md) says how far the proof is.
-
-Not decided: the Raspberry Pi base (Raspberry Pi OS with our look, or Arch Linux ARM).
+apps or packages a user adds. It covers x86_64 computers only: the
+Raspberry Pi follows Arch Linux ARM. [testing.md](testing.md) says how far the proof is.

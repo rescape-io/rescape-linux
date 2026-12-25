@@ -1,0 +1,83 @@
+#!/bin/bash
+# The first start of a Raspberry Pi image: use the whole card, make this computer's keys, and ask who uses it.
+# Runs until it finishes once. Every step is safe to repeat, so that pulling the plug halfway does no harm.
+set -euo pipefail
+
+done_marker=/var/lib/rescape-linux/first-start-done
+
+# Kernel messages would be written over the questions.
+dmesg --console-off 2>/dev/null || true
+
+# The image is as small as it can be; the card is not.
+grow() {
+  local part disk number
+  part=$(findmnt -no SOURCE / | sed 's/\[.*//')
+  [[ -b $part ]] || return 0
+  disk=$(lsblk -no PKNAME "$part") &&
+    number=$(cat "/sys/class/block/${part##*/}/partition") &&
+    echo ', +' | sfdisk --no-reread --no-tell-kernel --force -N "$number" "/dev/$disk" >/dev/null &&
+    partx -u -n "$number" "/dev/$disk" &&
+    btrfs filesystem resize max / >/dev/null
+}
+
+# Each computer gets its own package signing master key.
+keyring() {
+  rm -rf /etc/pacman.d/gnupg &&
+    pacman-key --init &&
+    pacman-key --populate archlinuxarm rescape &&
+    gpgconf --homedir /etc/pacman.d/gnupg --kill all
+}
+
+machine() {
+  systemd-firstboot --force --welcome=no --prompt-keymap --prompt-timezone --prompt-hostname
+  local keymap=""
+  [[ ! -f /etc/vconsole.conf ]] || keymap=$(sed -n 's/^KEYMAP=//p' /etc/vconsole.conf | tr -d '"')
+  if [[ -n $keymap ]]; then
+    # Also writes the desktop's keyboard layout. The console needs it now, before a password is typed.
+    localectl set-keymap "$keymap" || echo "The desktop keeps the US keyboard layout."
+    loadkeys "$keymap" 2>/dev/null || true
+  fi
+  [[ ! -s /etc/hostname ]] || hostnamectl set-hostname "$(cat /etc/hostname)" || true
+}
+
+account() {
+  local name password again
+  # An earlier try may have stopped between making the user and setting the password.
+  name=$(getent passwd | awk -F: '$3 >= 1000 && $3 < 60000 { print $1; exit }')
+  while [[ -z $name ]]; do
+    read -r -p "Your user name (small letters and digits): " name
+    if [[ ! $name =~ ^[a-z_][a-z0-9_-]{0,30}$ || $name == greeter ]] || getent passwd "$name" >/dev/null; then
+      echo "That name cannot be used."
+      name=""
+    elif ! useradd -m -G wheel -s /bin/bash "$name"; then
+      name=""
+    fi
+  done
+  while :; do
+    read -r -s -p "Password for $name (8 characters or more): " password
+    echo
+    read -r -s -p "The same password again: " again
+    echo
+    if ((${#password} < 8)); then
+      echo "Too short."
+    elif [[ $password != "$again" ]]; then
+      echo "They are not the same."
+    elif printf '%s:%s\n' "$name" "$password" | chpasswd; then
+      return 0
+    fi
+  done
+}
+
+echo
+echo "Welcome to Rescape Linux. A few questions, then you can log in."
+echo
+grow || echo "Could not use the whole card. The rest of the setup goes on."
+keyring >/var/log/rescape-first-start.log 2>&1 || {
+  cat /var/log/rescape-first-start.log
+  exit 1
+}
+machine
+account
+install -Dm644 /dev/null "$done_marker"
+sync
+dmesg --console-on 2>/dev/null || true
