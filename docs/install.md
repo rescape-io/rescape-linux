@@ -72,7 +72,7 @@ stays in charge; otherwise NetworkManager is enabled. To boot `linux-lts`, check
 
 ## Secure Boot
 
-Secure Boot lets a computer start only what it has a key for. Releases after 0.4.0 start with it on. You confirm two keys,
+Secure Boot lets a computer start only what it has a key for. Releases after 0.4.1 start with it on. You confirm two keys,
 once each, on a blue screen that works with the arrow keys and Enter. With Secure Boot off, none of this appears.
 
 ### Starting the USB stick
