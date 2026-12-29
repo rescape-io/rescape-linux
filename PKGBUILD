@@ -1,13 +1,17 @@
 # shellcheck shell=bash
 # Built from this checkout: run `makepkg -si` in the repository root.
 pkgbase=rescape-linux
-pkgname=(rescape-linux rescape-guard)
+pkgname=(rescape-linux rescape-guard rescape-secureboot)
 pkgver=0.4.0
 pkgrel=1
 pkgdesc="Rescape Linux: an Xfce desktop on Wayfire"
 arch=(any)
 license=('custom')
 options=(!strip)
+# Fedora's shim, signed by Microsoft (docs/decisions.md). Raising it needs both numbers and the checksum.
+_shim=16.1-7
+source=("https://kojipkgs.fedoraproject.org/packages/shim/${_shim/-//}/x86_64/shim-x64-$_shim.x86_64.rpm")
+sha512sums=('642f7bd66f9d420fed5d5686d968a2065af445b4e7ba3d27a0a4f5852aefadd1835c485968e7bdc7cea5f377095bd3efcc8636837e3059a19cfab1c777e218f0')
 # The dependencies, here so that tools/check-packages.sh can read them.
 _desktop=(wayfire labwc xfce4-panel xfce4-docklike-plugin xfce4-whiskermenu-plugin xfce4-clipman-plugin
   xfce4-pulseaudio-plugin pavucontrol xfce4-notifyd xfce4-settings xfce4-terminal thunar
@@ -93,4 +97,13 @@ package_rescape-guard() {
   install -Dm644 -t "$pkgdir/usr/share/polkit-1/actions" files/polkit/*
   install -Dm644 -t "$pkgdir/usr/lib/sysctl.d" files/sysctl/*
   install -Dm644 -t "$pkgdir/usr/share/applications" files/applications/*
+}
+
+# What lets a PC start us with Secure Boot on. rescape-setup --secure-boot and the installer image use it; it does nothing
+# by itself, so it is not a dependency.
+package_rescape-secureboot() {
+  pkgdesc="Fedora's shim, signed by Microsoft, for Rescape Linux with Secure Boot"
+  license=('BSD-2-Clause')
+  optdepends=('sbctl: makes this computer'"'"'s key and signs with it' 'mokutil: asks the firmware to accept the key')
+  install -Dm644 -t "$pkgdir/usr/lib/rescape-secureboot" "$srcdir/usr/lib/efi/shim/$_shim/EFI/fedora"/{shimx64,mmx64}.efi
 }

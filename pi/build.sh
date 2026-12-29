@@ -55,7 +55,7 @@ sudo mount --mkdir -o umask=0077 "${loop}p1" "$mnt/boot"
 
 mapfile -t packages < <(grep -vE '^(#|$)' "$root/pi/packages")
 # An earlier build of the same version may be cached, and would not match.
-sudo rm -f /var/cache/pacman/pkg/rescape-{linux,guard}-*
+sudo rm -f /var/cache/pacman/pkg/rescape-{linux,guard,secureboot}-*
 # -c keeps downloads on this machine, not in the image; -G and -M leave our keys and mirror list out of it.
 sudo pacstrap -C "$work/pacman.conf" -c -G -M "$mnt" "${packages[@]}"
 

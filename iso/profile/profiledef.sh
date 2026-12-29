@@ -1,5 +1,5 @@
 # shellcheck shell=bash disable=SC2034
-# archiso profile. UEFI only; Secure Boot must be off.
+# archiso profile. UEFI only; secure-boot.sh signs the finished image for Secure Boot.
 iso_name="rescape-linux"
 iso_label="RESCAPE_$(date +%Y%m)"
 iso_publisher="Rescape <https://rescape.io>"

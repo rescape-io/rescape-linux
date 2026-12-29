@@ -45,8 +45,8 @@ gh release create arch --repo rescape-io/rescape-linux --latest=false --title 'P
 Until version 1, every release is marked as a pre-release on GitHub: pass `--prerelease` to `gh release create`.
 
 1. Raise the version in `PKGBUILD`, the installer and the landing page, and merge that.
-2. On an Arch machine, with that commit checked out: `make package`. It builds `rescape-linux` and `rescape-guard`, which
-   are always published together.
+2. On an Arch machine, with that commit checked out: `make package`. It builds `rescape-linux`, `rescape-guard` and
+   `rescape-secureboot`, which are always published together.
 3. Copy its `out/arch` folder to `out/arch` on the computer with the key, on the same commit.
 4. Run `tools/publish.sh`. It signs, checks the signatures with the public key, asks, and uploads.
 5. On a test machine: `sudo pacman -Syu`.
@@ -58,7 +58,7 @@ try works.
 ## The installer image
 
 After the steps above, so that a new installation finds the package repository. On an Arch x86_64 machine, with the same
-commit checked out, run `make iso`. Copy the `.iso`, the two packages and `SHA256SUMS` from `out/` to `out/` on the computer
+commit checked out, run `make iso`. Copy the `.iso`, the three packages and `SHA256SUMS` from `out/` to `out/` on the computer
 with the key. Check that the copy arrived whole, then sign the list, so that people can tell our image from someone else's:
 
 ```bash

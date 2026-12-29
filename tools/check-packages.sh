@@ -34,7 +34,7 @@ check() {
   done
   sort -u "$dir/names" >"$dir/have"
   # Built here, not by Arch.
-  printf '%s\n' calamares rescape-guard rescape-linux >"$dir/ours"
+  printf '%s\n' calamares rescape-guard rescape-linux rescape-secureboot >"$dir/ours"
   missing=$(comm -23 <(echo "$wanted") "$dir/have" | comm -23 - "$dir/ours")
   if [[ -n $missing ]]; then
     printf 'Not in %s any more, or renamed:\n%s\n' "$name" "$missing" >&2
