@@ -1,8 +1,9 @@
 import datetime
+import json
 import unittest
 
 from fake import NOW, FakeSystem
-from rescape_guard.checks import accounts, disk, firewall, remote_login, restart, screen_lock, sources, updates
+from rescape_guard.checks import accounts, disk, firewall, remote_login, restart, screen_lock, secure_boot, sources, updates
 from rescape_guard.system import CheckError
 
 
@@ -47,6 +48,48 @@ class Updates(unittest.TestCase):
         result = updates.check(system)
         self.assertEqual(result.state, "advice")
         self.assertIn("Apps", result.detail)
+
+
+class SecureBoot(unittest.TestCase):
+    GRUB, KERNEL = "/boot/efi/EFI/Rescape_Linux/grubx64.efi", "/boot/vmlinuz-linux-lts"
+
+    def system(self, state="SecureBoot enabled\n", signed=(1, 1), verified=None):
+        files = [self.GRUB, self.KERNEL]
+        if verified is None:
+            verified = json.dumps([{"file_name": n, "is_signed": s} for n, s in zip(files, signed)])
+        return FakeSystem({
+            "mokutil --sb-state": (0, state),
+            "sbctl list-files --json": (0, json.dumps([{"file": self.GRUB}])),
+            "find /boot -maxdepth 1 -name vmlinuz-*": (0, self.KERNEL + "\n"),
+            f"sbctl --disable-landlock verify --json {self.GRUB} {self.KERNEL}": (0, verified),
+        }, {secure_boot.KEY: ""})
+
+    def test_never_set_up_says_nothing(self):
+        self.assertIsNone(secure_boot.check(FakeSystem()))
+
+    def test_on_and_signed_is_good(self):
+        self.assertEqual(secure_boot.check(self.system()).state, "good")
+
+    def test_off_is_advice(self):
+        self.assertEqual(secure_boot.check(self.system("SecureBoot disabled\n")).state, "advice")
+
+    def test_unsigned_is_a_problem_and_named(self):
+        for signed, name in (((0, 1), self.GRUB), ((1, 0), self.KERNEL)):
+            with self.subTest(name=name):
+                result = secure_boot.check(self.system(signed=signed))
+                self.assertEqual(result.state, "problem")
+                self.assertIn(name, result.detail)
+
+    def test_a_removed_kernel_is_not_a_problem(self):
+        self.assertEqual(secure_boot.check(self.system(signed=(1, -1))).state, "good")
+
+    def test_what_cannot_be_read_is_never_good(self):
+        left_out = json.dumps([{"file_name": self.GRUB, "is_signed": 1}])
+        for system in (self.system("EFI variables are not supported on this system\n"), self.system(verified="null"),
+                       self.system(verified=""), self.system(verified=left_out), self.system(signed=(-1, -1)),
+                       FakeSystem(files={secure_boot.KEY: ""})):
+            with self.assertRaises(CheckError):
+                secure_boot.check(system)
 
 
 class Restart(unittest.TestCase):
