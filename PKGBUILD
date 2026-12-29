@@ -39,6 +39,14 @@ package_rescape-linux() {
       sed 's/@define-color /@define-color rs_/' "files/themes/tokens-${t,,}.css"
       cat files/themes/panel.css
     } >"$share/rescape-linux/gtk3-${t,,}.css"
+    # For Flatpak apps, which cannot see Orchis: the same colours on the theme that is built into GTK.
+    f=
+    [ "$t" = Light ] || f=-dark
+    {
+      echo "/* Managed by rescape-theme. Delete this line to keep your own edits. */"
+      echo "@import url(\"resource:///org/gtk/libgtk/theme/Adwaita/gtk-contained$f.css\");"
+      cat "files/themes/tokens-${t,,}.css" files/themes/common.css
+    } >"$share/rescape-linux/flatpak-gtk3-${t,,}.css"
   done
   cp -R files/icons/Rescape-Dark files/icons/Rescape-Light "$share/icons/"
   # The blurred lock screen pictures are kept apart, so that they are not offered as wallpapers.

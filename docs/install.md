@@ -137,7 +137,7 @@ first.
 ## Light and dark
 
 Switch with the button in the taskbar or `Super+T`. Your open apps stay open; one already running may keep its old
-colours until you open it again.
+colours until you open it again. An app installed from Software gets our colours at the next login or switch.
 
 ## Disk space and health
 
@@ -163,6 +163,13 @@ else too.
 
 Files in `~/.config` win over Rescape's defaults. For Wayfire, copy `/usr/share/rescape-linux/wayfire.ini` to
 `~/.config/wayfire.ini` and edit the copy.
+
+If an app shows no title bar and no buttons of its own, add a line under `[decoration]` in that copy, with the app's own
+name in place of `steam`, and log in again:
+
+```ini
+forced_views = app_id is "steam"
+```
 
 Mouse, touchpad and keyboard settings are in that file too, because Xfce's windows for them work only on X11. To
 scroll the other way on a touchpad, add this line under the `[input]` section that is already there:

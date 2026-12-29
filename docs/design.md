@@ -20,7 +20,9 @@ Plus Jakarta Sans for reading; JetBrains Mono for the clock, terminal and the pr
 ## Shape and motion
 
 - Buttons and fields are pills; 16 for menus and cards, 14 for windows, 24 for the floating taskbar. Hairline borders.
-- Apps draw their own window frames, so the theme styles them. An app that cannot do that gets no frame.
+- Apps draw their own window frames, so the theme styles them. An app that leaves its frame to the desktop, such as Teams,
+  gets one from Wayfire's `decoration` plugin in our colours, with minimise, maximise and close. The plugin sets the
+  button symbols and square corners itself. An app that says it wants no frame gets none.
 - Spacing: 4, 8, 12, 16, 24.
 - Easing: `cubic-bezier(0.22, 1, 0.36, 1)`. Windows open, close, minimise and
   snap over 180 ms; workspaces slide over 260 ms. `Super+Tab` shows all windows, `Super+W` all workspaces.
@@ -56,6 +58,8 @@ the network icon.
 | `files/themes/common.css` | The GTK 3 theme, on top of Orchis (focused window hairline, controls, menus) |
 | `files/themes/panel.css` | Taskbar (specular glass rim, dock state indicators), Start menu, notifications. Installed as the user's `gtk.css`, the only way to override the theme's panel |
 | `files/themes/gtk4-*.css` | libadwaita colours, copied into each Flatpak app's own config folder |
+| `flatpak-gtk3-*.css`, made by `PKGBUILD` | `common.css` on GTK's built-in theme, copied into each Flatpak app's data folder for GTK 3 apps, which cannot see Orchis |
+| `files/wayfire/wayfire.ini`, `[decoration]` | The frame for apps without their own; `rescape-theme` swaps its colours for light mode |
 | `files/themes/gtklock-*.css` | Lock screen (wordmark, clock, pill password field, amber unlock button, and compact boxes for messages such as a locked account) |
 
 A Flatpak app installed after login gets the colours at the next login or theme switch.
