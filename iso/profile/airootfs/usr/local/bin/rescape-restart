@@ -1,0 +1,24 @@
+#!/bin/sh
+# Restart after installing. With Secure Boot on, first say what the blue screen will ask: nobody can look it up there.
+if mokutil --sb-state 2>/dev/null | grep -q 'SecureBoot enabled'; then
+  python3 -I - <<'PY'
+import gi
+gi.require_version("Gtk", "3.0")
+from gi.repository import Gtk
+
+dialog = Gtk.MessageDialog(message_type=Gtk.MessageType.INFO, text="One question on a blue screen comes next")
+dialog.set_position(Gtk.WindowPosition.CENTER)
+dialog.format_secondary_markup(
+    "Secure Boot is on, so this computer asks once about its new key. Use the arrow keys and Enter:\n\n"
+    "1.  <b>Enroll MOK</b>\n"
+    "2.  <b>Continue</b>, then <b>Yes</b>\n"
+    "3.  Password: <b>linux</b>  (nothing shows while you type)\n"
+    "4.  <b>Reboot</b>\n\n"
+    "Take a photo of this if you like. The blue screen waits for you: do not switch the computer off there."
+)
+dialog.add_button("Restart", Gtk.ResponseType.OK)
+dialog.set_default_response(Gtk.ResponseType.OK)
+dialog.run()
+PY
+fi
+exec systemctl -i reboot

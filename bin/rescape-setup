@@ -3,6 +3,8 @@
 #   rescape-setup            everything, on a running system
 #   rescape-setup --offline  inside the installer: nothing is started; downloads and installs drivers if online
 #   rescape-setup --drivers  only the graphics drivers (updates the system if an NVIDIA driver is needed)
+#   rescape-setup --secure-boot
+#                            start with Secure Boot on: a key of this computer's own signs the boot loader and the kernels
 #   rescape-setup --apps     only the Flatpak apps (first boot after installing)
 #   rescape-setup --updates | --no-updates
 #                            get new versions of Rescape Linux with `pacman -Syu`, or not
@@ -66,6 +68,88 @@ drivers() {
   fi
 }
 
+# The firmware starts shim, which Microsoft signed; shim starts what this computer's own key signed. sbctl's pacman hook
+# signs every new kernel. The person at the computer accepts the key once, on a blue screen at the next start.
+secure_boot() {
+  local shim=/usr/lib/rescape-secureboot esp dir id sbat=/usr/share/grub/sbat.csv module modules=() file number disk part
+  local cert=rescape-linux.cer
+  # GRUB may not load modules from the disk then, so all it may need goes into its one signed file.
+  local wanted=(all_video bli boot btrfs cat chain configfile cryptodisk echo efi_gop efibootnext efifwsetup ext2 fat
+    font gcry_rijndael gcry_rsa gcry_sha1 gcry_sha256 gcry_sha512 gettext gfxterm gzio halt help jpeg keystatus linux
+    loadenv loopback ls luks luks2 minicmd normal part_gpt part_msdos password_pbkdf2 png probe read reboot regexp
+    search search_fs_file search_fs_uuid search_label sleep test tga tpm true video xfs zstd)
+  [[ $(uname -m) == x86_64 && -d /sys/firmware/efi && -d /boot/grub ]] || {
+    echo "Secure Boot needs a PC with UEFI and GRUB." >&2
+    return 1
+  }
+  pacman -Qq rescape-secureboot sbctl mokutil >/dev/null 2>&1 || \
+    pacman -S --needed --noconfirm rescape-secureboot sbctl mokutil
+  for esp in /boot/efi /efi /boot ""; do
+    [[ -n $esp && $(findmnt -no FSTYPE "$esp") == vfat ]] && break
+  done
+  [[ -n $esp ]] || { echo "No EFI partition is mounted at /boot/efi, /efi or /boot." >&2; return 1; }
+
+  # The folder the installer made, or one of our own.
+  dir=$esp/EFI/Rescape_Linux
+  for file in "$esp"/EFI/Rescape*/; do
+    [[ -d $file ]] && dir=${file%/}
+  done
+  id=${dir##*/}
+
+  [[ -f /var/lib/sbctl/keys/db/db.key ]] || sbctl create-keys
+  for module in "${wanted[@]}"; do
+    [[ -f /usr/lib/grub/x86_64-efi/$module.mod ]] && modules+=("$module")
+  done
+  # shim refuses a GRUB whose number is lower than what it, or Windows, was told to accept. Arch still says 4, but 2.16 has
+  # the fixes up to 7: https://github.com/rhboot/shim/blob/main/SbatLevel_Variable.txt
+  if (($(sed -n 's/^grub,\([0-9]*\),.*/\1/p' "$sbat") < 7)) && \
+    (($(vercmp "$(pacman -Q grub | cut -d' ' -f2)" 2:2.16-1) >= 0)); then
+    sbat=$(mktemp)
+    sed 's/^grub,[0-9]*,/grub,7,/' /usr/share/grub/sbat.csv >"$sbat"
+  fi
+  grub-install --target=x86_64-efi --efi-directory="$esp" --bootloader-id="$id" --no-nvram \
+    --modules="${modules[*]}" --sbat="$sbat"
+  [[ $sbat == /usr/* ]] || rm "$sbat"
+
+  # A second copy where firmware looks when it has forgotten its list.
+  install -d "$esp/EFI/BOOT"
+  install -m644 "$shim/shimx64.efi" "$dir/shimx64.efi"
+  install -m644 "$shim/shimx64.efi" "$esp/EFI/BOOT/BOOTX64.EFI"
+  install -m644 "$dir/grubx64.efi" "$esp/EFI/BOOT/grubx64.efi"
+  install -m644 "$shim/mmx64.efi" "$dir/"
+  install -m644 "$shim/mmx64.efi" "$esp/EFI/BOOT/"
+  for file in "$dir/grubx64.efi" "$esp/EFI/BOOT/grubx64.efi" /boot/vmlinuz-*; do
+    sbctl sign -s "$file"
+  done
+  # For accepting the key from the blue screen, if the question was missed.
+  openssl x509 -in /var/lib/sbctl/keys/db/db.pem -outform der -out "$esp/$cert"
+
+  # Start shim, not GRUB. Our earlier entries go.
+  for number in $(efibootmgr | sed -n "s/^Boot\([0-9A-F]\{4\}\)\*\{0,1\} *$id\t.*/\1/p"); do
+    efibootmgr -q -b "$number" -B
+  done
+  part=$(findmnt -no SOURCE "$esp")
+  disk=/dev/$(lsblk -no PKNAME "$part")
+  efibootmgr -q -c -d "$disk" -p "$(<"/sys/class/block/${part##*/}/partition")" -L "$id" -l "\\EFI\\$id\\shimx64.efi"
+
+  # GRUB refuses to load a font then, and would draw the menu's frame as question marks. The firmware's own text has one.
+  # The menu also lists the firmware's entries by number, and ours is new.
+  sed -i '/^GRUB_TERMINAL_OUTPUT=/d' /etc/default/grub
+  echo 'GRUB_TERMINAL_OUTPUT=console' >>/etc/default/grub
+  grub-mkconfig -o /boot/grub/grub.cfg
+
+  if [[ $(mokutil --test-key "$esp/$cert" 2>/dev/null) == *'already enrolled'* ]]; then
+    echo "Done. This computer already accepts its key."
+    return 0
+  fi
+  # The password only shows that whoever accepts the key is the one who read this. Its letters are in the same place on
+  # US, German and French keyboards.
+  mokutil --import "$esp/$cert" --hash-file <(mokutil --generate-hash=linux)
+  # Wait for an answer instead of starting without one after ten seconds.
+  mokutil --timeout -1
+  echo "Restart now. On the blue screen choose: Enroll MOK, Continue, Yes. The password is: linux. Then Reboot."
+}
+
 # Our package repository, for this package only. One line in pacman.conf, so that its address can change with an update.
 # It must be last: pacman takes a package from the first repository that has it.
 include='Include = /usr/share/rescape-linux/pacman/rescape.conf'
@@ -90,6 +174,10 @@ case ${1:-} in
     drivers
     exit
     ;;
+  --secure-boot)
+    secure_boot
+    exit
+    ;;
   --apps)
     apps
     exit
@@ -108,7 +196,7 @@ case ${1:-} in
     exit
     ;;
   *)
-    echo "usage: rescape-setup [--offline|--drivers|--apps|--updates|--no-updates]" >&2
+    echo "usage: rescape-setup [--offline|--drivers|--secure-boot|--apps|--updates|--no-updates]" >&2
     exit 2
     ;;
 esac
