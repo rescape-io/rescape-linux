@@ -1,7 +1,7 @@
 # Security check
 
-Rescape Guard comes with Rescape Linux. It looks at the computer's security settings once a day, says in plain words what
-is wrong, and fixes what is safe to fix. Open **Security** from the Start menu or from Settings.
+Rescape Guard comes with Rescape Linux. It looks at the computer's security settings after each start and once a day, says in
+plain words what is wrong, and fixes what is safe to fix. Open **Security** from the Start menu or from Settings.
 
 The shield at the top shows the worst state found, and the ring around it has one piece for each check. A check that
 could not be made is shown as **Not checked**, never as good. A notification comes once when something gets worse.
@@ -19,8 +19,8 @@ could not be made is shown as **Not checked**, never as good. A notification com
 | Screen lock | The screen would not lock by itself | Turns it on |
 | Disk encryption | The disk is not encrypted | |
 
-Changing a setting asks for an administrator's password. Looking again does not. A firewall that was masked, or another
-firewall you turned on, is left alone.
+Changing a system setting asks for an administrator's password. Turning the screen lock on and looking again do not. A
+firewall that was masked, or another firewall you turned on, is left alone.
 
 Advice can be hidden, and is then kept under **Hidden**. A problem cannot.
 
