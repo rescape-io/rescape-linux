@@ -419,3 +419,21 @@ snapshot `main` is that upgraded with packages built from `main` at 7c2f532 (0.4
 | The login permission bug, put back | **Nothing breaks.** Without our two protections a login no longer gets `CAP_WAKE_ALARM` here; forced onto the compositor, icons and wallpaper still show. Why is not established, and the protections stay. `no-images` replaces this fault |
 
 Not done: the 13-week replay, and falling back by itself at boot.
+
+## Window frames and taskbar fixes, 2026-12-29
+
+VM 204 at its `main` snapshot, with the package built from this change by `makepkg` and installed over it. The session was
+started by `greetd` without a password.
+
+| Check | Result |
+|---|---|
+| Teams (Flatpak, `teams_for_linux`) before | No title bar, buttons or border |
+| Teams after | Has a frame. Minimise, maximise, close, double-click and dragging by the title work. Closing leaves it running in the tray, which is Teams's own choice |
+| `mpv` and `xterm` | Get the same frame. Fullscreen in `mpv` hides it and brings it back |
+| Files, Firefox, Text Editor, Settings | Keep their own frame, with no second one |
+| Light and dark switch with windows open | The frame and its title change colour |
+| Mousepad (Flatpak, GTK 3) in dark mode | Was white, now dark, and follows a switch while open |
+| Taskbar | A closed app no longer stays marked as open; one underline instead of two; the battery percentage no longer touches its icon (battery simulated with `test_power`) |
+| Memory after login, nothing open | 648 MB used in all, of 3.8 GB. Teams alone added about 450 MB |
+| Steam | **Not seen.** Its updater cannot get through this network's web filter. An `xterm` made to refuse a frame, as Steam may, got none, and got one with `forced_views` |
+| Not tried | Labwc, a scaled screen, touch, a new installer image, real hardware |

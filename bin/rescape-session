@@ -71,6 +71,12 @@ fi
 # The same for the panel's light/dark button: a launcher reads only its own folder.
 toggle="${XDG_CONFIG_HOME:-$HOME/.config}/xfce4/panel/launcher-4/rescape-theme-toggle.desktop"
 [ -f "$toggle" ] || install -Dm644 /usr/share/applications/rescape-theme-toggle.desktop "$toggle"
+# Turn off, once, the taskbar's own underline: it falls below the bar, and the theme draws one.
+marker="${marker%/*}/underline-off"
+if [ ! -e "$marker" ]; then
+  sed -i -e '/^inactiveIndicatorStyle=/d' -e 's/^indicatorStyle=3$/indicatorStyle=5\ninactiveIndicatorStyle=5/' "$docklike"
+  mkdir -p "${marker%/*}" && : >"$marker"
+fi
 
 # Documents, Downloads and the other home folders.
 xdg-user-dirs-update

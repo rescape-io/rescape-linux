@@ -39,8 +39,20 @@ apply_motion() {
   else
     ini=$(cat "$share/wayfire.ini")
   fi
+  # The frame that Wayfire draws for apps that leave it to the desktop. The file has the dark colours.
+  if [[ $theme == light ]]; then
+    ini=$(sed -E \
+      -e 's/^(font_color = ).*/\1\\#04070AFF/' \
+      -e 's/^(active_color = ).*/\1\\#CFE9E3FF/' \
+      -e 's/^(inactive_color = ).*/\1\\#EAF1EFFF/' <<<"$ini")
+  fi
   # Written in place so that a running Wayfire reloads it, and only on a change: every write is a reload.
   if [[ ! -f $config/wayfire.ini || $ini != "$(cat "$config/wayfire.ini")" ]]; then
+    # Wayfire draws a title once and keeps its colour, so take the frames off open windows for a moment.
+    if [[ -n ${WAYLAND_DISPLAY:-} ]] && ! grep -qsxF "$(grep '^font_color = ' <<<"$ini")" "$config/wayfire.ini"; then
+      printf '%s\n' "${ini/ decoration / }" >"$config/wayfire.ini"
+      sleep 0.3
+    fi
     printf '%s\n' "$ini" >"$config/wayfire.ini"
   fi
   [[ -z ${WAYLAND_DISPLAY:-} ]] || xfconf-query -c xsettings -p /Gtk/EnableAnimations -n -t bool -s "$anim"
@@ -188,6 +200,10 @@ apps=$(flatpak list --app --columns=application 2>/dev/null || true)
 while IFS= read -r app; do
   [[ -n $app ]] || continue
   put "$share/gtk4-$theme.css" "$HOME/.var/app/$app/config/gtk-4.0/gtk.css"
+  # A GTK 3 app is told the theme's name but cannot see the system's copy, and would turn white in dark mode.
+  for t in Dark Light; do
+    put "$share/flatpak-gtk3-${t,,}.css" "$HOME/.var/app/$app/data/themes/Rescape-$t/gtk-3.0/gtk.css"
+  done
 done <<<"$apps"
 
 apply_motion "$motion"
