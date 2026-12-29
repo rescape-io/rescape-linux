@@ -6,18 +6,33 @@ Download the `.iso` from the [newest release](https://github.com/rescape-io/resc
 against `SHA256SUMS`. Steps for making the USB stick on Linux,
 macOS and Windows are on the [front page](https://linux.rescape.io/#install).
 
+`SHA256SUMS` alone shows that the download is complete, not who made it. Releases after 0.4.0 also have
+`SHA256SUMS.sig`, made with the key that signs our updates. To check it on Linux, with both files in the same folder:
+
+```bash
+curl -fLO https://raw.githubusercontent.com/rescape-io/rescape-linux/198e848bda6f29e78639aa82985faf3ca949c428/files/keyring/rescape.gpg
+```
+
+```bash
+gpgv --keyring ./rescape.gpg SHA256SUMS.sig SHA256SUMS
+```
+
+It must say `Good signature` and name the key `509BC91DB1B545A947B2C30ACBFAFA34E060164F`. Keep that number: comparing it
+with the one you noted last time is what shows that the key has not been swapped. The first time, it shows only that the
+download fits this page.
+
 UEFI, **Secure Boot off**. Write the image to a USB stick, boot it, try the desktop, then click
 **Install** (the first icon on the taskbar). The disk you pick is erased unless you partition by hand. The installed
 system uses btrfs with snapshots. Firefox is on the image and works without a network; Text Editor downloads on first boot.
 
-Tick **Encrypt system** on the disk page to protect your files if the laptop is lost. You then type that password
-at every start, before the login screen:
+**Encrypt system** is ticked on the disk page, to protect your files if the laptop is lost. You choose a password there
+and type it at every start, before the login screen:
 
 - The boot prompt uses a **US keyboard layout**, so choose a password you can type on it.
 - Unlocking takes a few seconds.
 - A forgotten disk password **cannot be recovered**.
 
-Without it, anyone who has the laptop can read the disk. An installed system cannot be encrypted later.
+You can untick it. Anyone who has the laptop can then read the disk, and an installed system cannot be encrypted later.
 
 Connect to the network before installing, from the taskbar. The Wi-Fi connection is kept in the installed system, and
 an NVIDIA driver can be downloaded. If you connect while the installer is open, its first page notices within a few
@@ -117,6 +132,8 @@ default.
 
 Choose **Update** in the Start menu. It runs `sudo pacman -Syu` for the system and Rescape Linux, and `flatpak update`
 for apps.
+
+**Software** also offers firmware updates, where the computer's maker publishes them for Linux (`fwupd`).
 
 New versions of Rescape Linux come from our own signed package repository on GitHub, which `rescape-setup` adds. It holds
 only Rescape Linux and its security check. If GitHub cannot be reached, `pacman -Syu` stops before changing anything; try again later. To stop

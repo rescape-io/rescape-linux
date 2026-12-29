@@ -58,11 +58,21 @@ try works.
 ## The installer image
 
 After the steps above, so that a new installation finds the package repository. On an Arch x86_64 machine, with the same
-commit checked out, run `make iso`. Copy the `.iso`, the two packages and `SHA256SUMS` from `out/` to `out/` on your computer,
-then publish them as the version's release, for example:
+commit checked out, run `make iso`. Copy the `.iso`, the two packages and `SHA256SUMS` from `out/` to `out/` on the computer
+with the key. Check that the copy arrived whole, then sign the list, so that people can tell our image from someone else's:
 
 ```bash
-gh release create v0.3.0 --repo rescape-io/rescape-linux --prerelease --title 'Rescape Linux 0.3.0' out/*.iso out/*.pkg.tar.zst out/SHA256SUMS
+(cd out && shasum -a 256 -c SHA256SUMS) && gpg --local-user "$(cut -d: -f1 files/keyring/rescape-trusted)" --output out/SHA256SUMS.sig --detach-sign out/SHA256SUMS
+```
+
+```bash
+gpgv --keyring "$PWD/files/keyring/rescape.gpg" out/SHA256SUMS.sig out/SHA256SUMS
+```
+
+Then publish them as the version's release, for example:
+
+```bash
+gh release create v0.3.0 --repo rescape-io/rescape-linux --prerelease --title 'Rescape Linux 0.3.0' out/*.iso out/*.pkg.tar.zst out/SHA256SUMS out/SHA256SUMS.sig
 ```
 
 Publishing it also publishes the website, whose download links name the new version. GitHub takes files up to 2 GiB.

@@ -153,8 +153,8 @@
         <li><h3>Signed updates, with a way back</h3><p>Every package is checked against a signature before it is installed. On an installed computer, a snapshot taken before each system update lets you undo it.</p></li>
         <li><h3>Apps from known places</h3><p>The system comes from Arch Linux's own repositories and ours; apps come from Flathub, kept apart from the system.</p></li>
         <li><h3>Locks itself</h3><p>After a few minutes away, the screen locks. Closing the lid locks it too.</p></li>
-        <li><h3>Encrypted disk, if you tick it</h3><p>Choose <em>Encrypt system</em> while installing, and a lost laptop keeps your files to itself. It cannot be added later.</p></li>
-        <li><h3>A few kernel settings</h3><p>Hidden kernel addresses, no network redirects, and protection against old tricks in shared folders.</p></li>
+        <li><h3>Encrypted disk</h3><p>Leave <em>Encrypt system</em> ticked while installing, and a lost laptop keeps your files to itself. It cannot be added later.</p></li>
+        <li><h3>A few kernel settings</h3><p>Hidden kernel addresses, no swapping the running kernel, no network redirects, and protection against old tricks in shared folders.</p></li>
       </ul>
 
       <h3 class="hw">Checked every day</h3>
@@ -208,7 +208,7 @@
         <p class="sub">You need a PC laptop or desktop (not a Mac), a USB stick of 4&nbsp;GB or more, and internet.
           Set aside about half an hour.</p>
         <p class="note"><strong>Installing erases everything on that computer.</strong> Copy your files somewhere safe
-          first. You can encrypt the new disk, so that nobody can read it without your password.</p>
+          first. The new disk is encrypted unless you untick it, so that nobody can read it without your password.</p>
         <p class="hint"><strong>Installing on this very computer?</strong> Open this page on your phone too. Step 3 restarts
           the computer, and the steps go with it.</p>
       </div>
@@ -253,7 +253,8 @@
           </div>
           <details>
             <summary>Advanced: check the download, or use a terminal</summary>
-            <p>Compare the file with <a href="https://github.com/rescape-io/rescape-linux/releases/download/v0.4.0/SHA256SUMS">SHA256SUMS</a>.</p>
+            <p>Compare the file with <a href="https://github.com/rescape-io/rescape-linux/releases/download/v0.4.0/SHA256SUMS">SHA256SUMS</a>.
+              <a href="/docs/install.html">How to check who made it</a>.</p>
             <div class="terminal"><div class="terminal-bar"><span>Linux</span><button type="button" data-copy="cmd-check-linux" hidden>Copy</button></div>
 <pre><code id="cmd-check-linux">sha256sum -c --ignore-missing SHA256SUMS</code></pre></div>
             <div class="terminal"><div class="terminal-bar"><span>Mac</span><button type="button" data-copy="cmd-check-mac" hidden>Copy</button></div>
