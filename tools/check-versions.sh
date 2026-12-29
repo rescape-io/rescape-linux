@@ -20,8 +20,8 @@ branding=iso/profile/airootfs/etc/calamares/branding/rescape/branding.desc
 check "$branding" '^  version: "\K[^"]+'
 check "$branding" '^  shortVersion: "\K[^"]+'
 check site/index.html 'Early preview · version \K[0-9.]+[0-9]'
-check site/index.html 'releases/download/v\K[^/]+'
+# The Raspberry Pi image is left out: it is published only after a trial on a Pi, so it may be of an older version.
+check site/index.html 'releases/download/v\K[^/]+(?=/(SHA256SUMS|rescape-linux-[0-9.]+-x86_64))'
 check site/index.html 'rescape-linux-\K[0-9.]+(?=-x86_64\.iso)'
-check site/index.html 'rescape-linux-\K[0-9.]+(?=-raspberrypi\.img)'
 [[ $bad -eq 0 ]] && echo "Every version is $want."
 exit "$bad"
