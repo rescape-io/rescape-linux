@@ -31,6 +31,7 @@ the image or install on Arch, see [docs/install.md](docs/install.md). To look af
 What a VM cannot show stays unverified until Rescape runs on a real PC.
 
 The decisions behind this are in [docs/decisions.md](docs/decisions.md); the look is in [docs/design.md](docs/design.md).
+To report a security problem, see [SECURITY.md](SECURITY.md).
 
 ## Layout
 
