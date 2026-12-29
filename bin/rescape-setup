@@ -68,11 +68,18 @@ drivers() {
   fi
 }
 
+# Swap a finished file in, so that a power cut has as little time as possible to leave none.
+put() {
+  install -m644 "$1" "$2.new"
+  sync "$2.new"
+  mv -f "$2.new" "$2"
+}
+
 # The firmware starts shim, which Microsoft signed; shim starts what this computer's own key signed. sbctl's pacman hook
 # signs every new kernel. The person at the computer accepts the key once, on a blue screen at the next start.
 secure_boot() {
   local shim=/usr/lib/rescape-secureboot esp dir id sbat=/usr/share/grub/sbat.csv module modules=() file number disk part
-  local cert=rescape-linux.cer
+  local cert=rescape-linux.cer new folder old
   # GRUB may not load modules from the disk then, so all it may need goes into its one signed file.
   local wanted=(all_video bli boot btrfs cat chain configfile cryptodisk echo efi_gop efibootnext efifwsetup ext2 fat
     font gcry_rijndael gcry_rsa gcry_sha1 gcry_sha256 gcry_sha512 gettext gfxterm gzio halt help jpeg keystatus linux
@@ -107,30 +114,39 @@ secure_boot() {
     sbat=$(mktemp)
     sed 's/^grub,[0-9]*,/grub,7,/' /usr/share/grub/sbat.csv >"$sbat"
   fi
-  grub-install --target=x86_64-efi --efi-directory="$esp" --bootloader-id="$id" --no-nvram \
+  # Made and signed in a folder of its own: with Secure Boot on, a computer that lost power before GRUB was signed would
+  # not start again.
+  new=$esp/EFI/new-grub
+  rm -rf "$new"
+  grub-install --target=x86_64-efi --efi-directory="$esp" --bootloader-id="${new##*/}" --no-nvram \
     --modules="${modules[*]}" --sbat="$sbat"
   [[ $sbat == /usr/* ]] || rm "$sbat"
-
-  # A second copy where firmware looks when it has forgotten its list.
-  install -d "$esp/EFI/BOOT"
-  install -m644 "$shim/shimx64.efi" "$dir/shimx64.efi"
-  install -m644 "$shim/shimx64.efi" "$esp/EFI/BOOT/BOOTX64.EFI"
-  install -m644 "$dir/grubx64.efi" "$esp/EFI/BOOT/grubx64.efi"
-  install -m644 "$shim/mmx64.efi" "$dir/"
-  install -m644 "$shim/mmx64.efi" "$esp/EFI/BOOT/"
-  for file in "$dir/grubx64.efi" "$esp/EFI/BOOT/grubx64.efi" /boot/vmlinuz-*; do
+  sbctl sign "$new/grubx64.efi"
+  for file in /boot/vmlinuz-*; do
     sbctl sign -s "$file"
   done
+
+  # GRUB before shim, because a newer shim may refuse the old GRUB. EFI/BOOT is where firmware looks when it has forgotten
+  # its list.
+  install -d "$dir" "$esp/EFI/BOOT"
+  for folder in "$dir" "$esp/EFI/BOOT"; do
+    put "$new/grubx64.efi" "$folder/grubx64.efi"
+    put "$shim/mmx64.efi" "$folder/mmx64.efi"
+  done
+  put "$shim/shimx64.efi" "$dir/shimx64.efi"
+  put "$shim/shimx64.efi" "$esp/EFI/BOOT/BOOTX64.EFI"
+  rm -rf "$new"
   # For accepting the key from the blue screen, if the question was missed.
   openssl x509 -in /var/lib/sbctl/keys/db/db.pem -outform der -out "$esp/$cert"
 
-  # Start shim, not GRUB. Our earlier entries go.
-  for number in $(efibootmgr | sed -n "s/^Boot\([0-9A-F]\{4\}\)\*\{0,1\} *$id\t.*/\1/p"); do
-    efibootmgr -q -b "$number" -B
-  done
+  # Start shim, not GRUB. Our earlier entries go once the new one is there.
+  old=$(efibootmgr | sed -n "s/^Boot\([0-9A-F]\{4\}\)\*\{0,1\} *$id\t.*/\1/p")
   part=$(findmnt -no SOURCE "$esp")
   disk=/dev/$(lsblk -no PKNAME "$part")
   efibootmgr -q -c -d "$disk" -p "$(<"/sys/class/block/${part##*/}/partition")" -L "$id" -l "\\EFI\\$id\\shimx64.efi"
+  for number in $old; do
+    efibootmgr -q -b "$number" -B
+  done
 
   # GRUB refuses to load a font then, and would draw the menu's frame as question marks. The firmware's own text has one.
   # The menu also lists the firmware's entries by number, and ours is new.
