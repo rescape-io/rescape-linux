@@ -6,8 +6,8 @@ Download the `.iso` from the [newest release](https://github.com/rescape-io/resc
 against `SHA256SUMS`. Steps for making the USB stick on Linux,
 macOS and Windows are on the [front page](https://linux.rescape.io/#install).
 
-`SHA256SUMS` alone shows that the download is complete, not who made it. Releases after 0.4.0 also have
-`SHA256SUMS.sig`, made with the key that signs our updates. To check it on Linux, with both files in the same folder:
+`SHA256SUMS` alone shows that the download is complete, not who made it. A release that also lists `SHA256SUMS.sig` can
+be checked for that too: it is made with the key that signs our updates. On Linux, with both files in the same folder:
 
 ```bash
 curl -fLO https://raw.githubusercontent.com/rescape-io/rescape-linux/198e848bda6f29e78639aa82985faf3ca949c428/files/keyring/rescape.gpg
@@ -72,7 +72,7 @@ stays in charge; otherwise NetworkManager is enabled. To boot `linux-lts`, check
 
 ## Secure Boot
 
-Secure Boot lets a computer start only what it has a key for. Releases after 0.4.0 start with it on. You confirm two keys,
+Secure Boot lets a computer start only what it has a key for. Releases after 0.4.1 start with it on. You confirm two keys,
 once each, on a blue screen that works with the arrow keys and Enter. With Secure Boot off, none of this appears.
 
 ### Starting the USB stick

@@ -481,3 +481,18 @@ started by `greetd` without a password.
 | Memory after login, nothing open | 648 MB used in all, of 3.8 GB. Teams alone added about 450 MB |
 | Steam | **Not seen.** Its updater cannot get through this network's web filter. An `xterm` made to refuse a frame, as Steam may, got none, and got one with `forced_views` |
 | Not tried | Labwc, a scaled screen, touch, a new installer image, real hardware |
+
+## Release 0.4.1, 2026-12-29
+
+Packages and image built on VM 204 from 0fae9b9 with that day's Arch packages. The image is 1,676,904,448 bytes. It was
+installed on VM 201 (UEFI without Secure Boot, 32 GB) by clicking through the installer: "Erase disk", unencrypted.
+
+| Check | Result |
+|---|---|
+| Update from 0.4.0 | The published 0.4.0 packages were updated with `pacman -U`. After a restart, login through the login screen works, and the taskbar's own underline is turned off. No failed units or crashes |
+| Contents | Only the files changed since 0.4.0 differ from its packages |
+| Arch updates | 32 packages updated after that; the login screen comes back on the new kernel |
+| Live session and install | Boots to the desktop; the installer has the new title bar and completes in about three minutes |
+| Installed system | Login works; both packages are 0.4.1; the firewall and the security check's timer are on; Text Editor downloads after the first login; no failed units or crashes |
+| Update repository | The installed system reads the signed list |
+| Not tried | An encrypted install, an offline install, manual partitioning, a snapshot boot, Steam, Labwc, Wi-Fi, a Raspberry Pi, real hardware |
