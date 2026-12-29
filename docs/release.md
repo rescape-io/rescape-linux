@@ -72,7 +72,8 @@ Publishing it also publishes the website, whose download links name the new vers
 On Arch Linux ARM (aarch64), with the same commit checked out, run `make pi-image`. Copy the `.img.xz` and its
 `.sha256` from `out/` and add them to the version's release. Publish it only once that image has passed the trial in
 [raspberry-pi.md](raspberry-pi.md) on a real Pi 4. The 0.4.0 pre-release is an exception: it was published without the trial,
-and says so.
+and says so. A release without a new Pi image leaves the site's Pi links at the last version that has one; Pis in use
+still get the update through `pacman`.
 
 ## If the key leaks
 
