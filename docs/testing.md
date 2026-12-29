@@ -431,12 +431,16 @@ a virtual TPM. The blue screens were answered as the website says.
 | An unsigned kernel | Security reports it before the restart and names the file; GRUB then refuses it; a snapshot still starts |
 | Switching the computer off at the question | The question is gone; accepting `rescape-linux.cer` from the disk repairs it |
 | `rescape-setup --secure-boot` twice | No second firmware entry, no second question |
+| Signing made to fail during a second run | The boot loader in use and its copy stay signed; VM 206 restarts |
+| GRUB, its copy, the kernel or a snapshot's kernel unsigned, one at a time | Security reports each: the first three as a problem, the snapshot as advice |
 | Turning it on later, on VM 207, with no folder of ours on the EFI partition | Works |
 | Firmware reset to factory settings after that | Starts through the fallback folder, once the certificate is accepted |
 | Not tried | Real hardware, NVIDIA's driver, a computer that also has Windows, sticks made by copying files, a `shim` update |
 
 Found and fixed on the way: the notice about the question covered the installer's buttons, GRUB drew its menu frame as
-question marks, and running the setup twice left an old entry in that menu.
+question marks, and running the setup twice left an old entry in that menu. Codex's review then found that a power cut
+during a second run left the boot loader unsigned, and that Security did not look at snapshots. The installer images were
+built before those two fixes; the fixed setup was run on VM 206, also in a chroot as the installer does.
 
 GRUB's menu also lists the firmware's own entries as "(EFI BootNext)", with Secure Boot on or off. Arch's `grub` package
 adds them, not we.
