@@ -2,7 +2,7 @@
 # Built from this checkout: run `makepkg -si` in the repository root.
 pkgbase=rescape-linux
 pkgname=(rescape-linux rescape-guard)
-pkgver=0.4.0
+pkgver=0.4.1
 pkgrel=1
 pkgdesc="Rescape Linux: an Xfce desktop on Wayfire"
 arch=(any)
