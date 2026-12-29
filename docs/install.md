@@ -21,7 +21,8 @@ It must say `Good signature` and name the key `509BC91DB1B545A947B2C30ACBFAFA34E
 with the one you noted last time is what shows that the key has not been swapped. The first time, it shows only that the
 download fits this page.
 
-UEFI, **Secure Boot off**. Write the image to a USB stick, boot it, try the desktop, then click
+UEFI, **Secure Boot off** to install. The stick itself also starts [with Secure Boot on](#secure-boot).
+Write the image to a USB stick, boot it, try the desktop, then click
 **Install** (the first icon on the taskbar). The disk you pick is erased unless you partition by hand. The installed
 system uses btrfs with snapshots. Firefox is on the image and works without a network; Text Editor downloads on first boot.
 
@@ -68,6 +69,23 @@ reboot
 `rescape-setup` adds `linux-lts` (x86_64) and snapshot tools, adds Flathub with Firefox (unless Arch's is installed) and Text Editor, and replaces
 the greetd configuration (the old files are kept as `*.before-rescape`). If `systemd-networkd` manages the network it
 stays in charge; otherwise NetworkManager is enabled. To boot `linux-lts`, check the GRUB menu's default.
+
+## Secure Boot
+
+Secure Boot lets a computer start only what it has a key for. The stick starts with it on, once you have confirmed its key.
+The installed system does not yet: turn Secure Boot off before you restart into it.
+
+### Starting the USB stick
+
+The first start stops at *Verification failed: (0x1A) Security Violation*. That is expected.
+
+1. Press Enter on **OK**, then any key within ten seconds.
+2. Choose **Enroll key from disk**, then the disk **RESCAPE**.
+3. Choose **rescape-linux-installer.cer**, at the end of the list.
+4. Choose **Continue**, **Yes**, then **Reboot**.
+5. Start from the stick again.
+
+Each release has its own key, so a stick with a newer release asks again.
 
 ## Graphics drivers
 
