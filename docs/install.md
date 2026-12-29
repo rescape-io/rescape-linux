@@ -6,8 +6,8 @@ Download the `.iso` from the [newest release](https://github.com/rescape-io/resc
 against `SHA256SUMS`. Steps for making the USB stick on Linux,
 macOS and Windows are on the [front page](https://linux.rescape.io/#install).
 
-`SHA256SUMS` alone shows that the download is complete, not who made it. Releases after 0.4.0 also have
-`SHA256SUMS.sig`, made with the key that signs our updates. To check it on Linux, with both files in the same folder:
+`SHA256SUMS` alone shows that the download is complete, not who made it. A release that also lists `SHA256SUMS.sig` can
+be checked for that too: it is made with the key that signs our updates. On Linux, with both files in the same folder:
 
 ```bash
 curl -fLO https://raw.githubusercontent.com/rescape-io/rescape-linux/198e848bda6f29e78639aa82985faf3ca949c428/files/keyring/rescape.gpg
