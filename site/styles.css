@@ -227,7 +227,9 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
 .tech .terminal { max-width: 44rem; }
 details { margin-top: 14px; padding: 14px 18px; border: 1px solid var(--hair); border-radius: 14px; background: var(--ink2); }
 summary { cursor: pointer; color: var(--fg); font-weight: 600; }
-details > p { margin-top: 10px; color: var(--fg3); font-size: .95rem; }
+details > p, details > ol { margin-top: 10px; color: var(--fg3); font-size: .95rem; }
+details > ol { padding-left: 1.3em; }
+details > ol li + li { margin-top: 4px; }
 details .terminal { margin-top: 10px; }
 .guide details .terminal pre, details .terminal pre { padding: 12px 16px; font-size: .8rem; }
 

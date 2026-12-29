@@ -21,7 +21,8 @@ It must say `Good signature` and name the key `509BC91DB1B545A947B2C30ACBFAFA34E
 with the one you noted last time is what shows that the key has not been swapped. The first time, it shows only that the
 download fits this page.
 
-UEFI, **Secure Boot off**. Write the image to a USB stick, boot it, try the desktop, then click
+The computer needs UEFI. With Secure Boot on, a blue screen asks one question first: see [Secure Boot](#secure-boot). Write
+the image to a USB stick, boot it, try the desktop, then click
 **Install** (the first icon on the taskbar). The disk you pick is erased unless you partition by hand. The installed
 system uses btrfs with snapshots. Firefox is on the image and works without a network; Text Editor downloads on first boot.
 
@@ -68,6 +69,68 @@ reboot
 `rescape-setup` adds `linux-lts` (x86_64) and snapshot tools, adds Flathub with Firefox (unless Arch's is installed) and Text Editor, and replaces
 the greetd configuration (the old files are kept as `*.before-rescape`). If `systemd-networkd` manages the network it
 stays in charge; otherwise NetworkManager is enabled. To boot `linux-lts`, check the GRUB menu's default.
+
+## Secure Boot
+
+Secure Boot lets a computer start only what it has a key for. Releases after 0.4.0 start with it on. You confirm two keys,
+once each, on a blue screen that works with the arrow keys and Enter. With Secure Boot off, none of this appears.
+
+### Starting the USB stick
+
+The first start stops at *Verification failed: (0x1A) Security Violation*. That is expected.
+
+1. Press Enter on **OK**, then any key within ten seconds.
+2. Choose **Enroll key from disk**, then the disk **RESCAPE**.
+3. Choose **rescape-linux-installer.cer**, at the end of the list.
+4. Choose **Continue**, **Yes**, then **Reboot**.
+5. Start from the stick again.
+
+Each release has its own key, so a stick with a newer release asks again.
+
+### First start after installing
+
+The installer sees that Secure Boot is on and makes a key that belongs to this computer only. The first restart asks about
+it, and waits for you:
+
+1. Choose **Enroll MOK**, **Continue**, then **Yes**.
+2. Type the password `linux`. Nothing shows while you type. It is not a secret: it only shows that whoever answers has
+   read this.
+3. Choose **Reboot**.
+
+Do not switch the computer off at that question: it is asked only once.
+
+New kernels are signed by themselves from then on.
+
+### If you missed the question
+
+If you chose **Continue boot** or switched the computer off, each start stops at *Security Violation*. Do the steps for the
+USB stick, but choose the file **rescape-linux.cer**. It is on the disk whose name is a long line starting with `PciRoot`; if
+there are several, look in each. No password is needed.
+
+### Turning it on later
+
+On an installed PC, whether from the image or [on an existing Arch Linux](#on-an-existing-arch-linux) with GRUB:
+
+```bash
+sudo rescape-setup --secure-boot
+```
+
+Restart, turn Secure Boot on in the firmware's setup screen, and answer the blue screen as above. Run the same command
+again if [Security](guard.md) says that something is not signed. Snapshots from before you did this hold unsigned kernels
+and start only with Secure Boot off.
+
+### What it does and does not do
+
+- It refuses a changed boot loader or kernel, such as one swapped by malware.
+- It does not stop someone with the computer in hand from starting another system that Microsoft's key accepts. Disk
+  encryption is what protects your files then.
+- The first file, Fedora's `shim`, is signed by Microsoft. The key for each image is made while it is built and then
+  thrown away. Your computer's own key is in `/var/lib/sbctl` and never leaves it: whoever is administrator there can sign
+  with it.
+- NVIDIA's driver with Secure Boot on has not been tried.
+
+If the firmware has no way to turn Secure Boot off and refuses the stick without showing the blue screen, it does not
+accept Microsoft's key for other systems. Look for a setting named *Microsoft 3rd-party UEFI CA* and turn it on.
 
 ## Graphics drivers
 

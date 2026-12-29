@@ -165,7 +165,8 @@
       </figure>
 
       <p class="note"><strong>What it does not do.</strong> It does not watch running programs, so it cannot tell you that
-        someone has already broken in. Secure Boot is not supported yet and has to be switched off.
+        someone has already broken in. Secure Boot works, but does not stop somebody with your computer in hand from starting
+        another system on it; the encrypted disk is what protects your files.
         <a href="/docs/testing.html">What has been tested</a>.</p>
     </div>
   </section>
@@ -279,20 +280,43 @@ sudo dd if=rescape-linux-0.4.0-x86_64.iso of=/dev/rdiskN bs=4m</code></pre></div
           <div class="os" id="pc-asus"><h4>ASUS</h4><p>Restart and tap <kbd>Esc</kbd> (or <kbd>F8</kbd>) until a menu appears, then pick the USB stick. Setup screen: <kbd>F2</kbd> or <kbd>Delete</kbd>.</p></div>
           <div class="os" id="pc-acer"><h4>Acer</h4><p>Restart and tap <kbd>F12</kbd>, then pick the USB stick. If nothing happens, switch the boot menu on in the setup screen: <kbd>F2</kbd>.</p></div>
           <div class="os" id="pc-other"><h4>Other</h4><p>Restart and watch the first screen for “Boot menu”. It is often <kbd>F12</kbd>, <kbd>F8</kbd> or <kbd>Esc</kbd>.</p></div>
-          <p class="hint">Stick not listed or refused? Open the setup screen and switch <strong>Secure Boot</strong> off.</p>
+          <p class="hint">Stick not listed? Open the setup screen and allow starting from USB.</p>
+          <details id="secure-boot">
+            <summary>A blue screen says “Security Violation”</summary>
+            <p>That is Secure Boot: your computer has not met Rescape Linux yet. You introduce it once per stick, with the arrow
+              keys and <kbd>Enter</kbd>.</p>
+            <ol>
+              <li>Press <kbd>Enter</kbd> on <em>OK</em>, then any key within ten seconds.</li>
+              <li>Choose <em>Enroll key from disk</em>, then <em>RESCAPE</em>.</li>
+              <li>Choose <em>rescape-linux-installer.cer</em>, at the end of the list.</li>
+              <li>Choose <em>Continue</em>, <em>Yes</em>, then <em>Reboot</em>.</li>
+              <li>Start from the stick again, as above.</li>
+            </ol>
+            <p>Too slow? Restart and try again. <a href="/docs/install.html#secure-boot">More about Secure Boot</a>.</p>
+          </details>
         </li>
         <li>
           <h3>Look around, then install</h3>
           <p>You are now running Rescape Linux from the stick. Connect to Wi-Fi from the taskbar, then click its first icon to
             install. It also works without a network, but connect first if you have an NVIDIA card: its driver is downloaded. Follow the
             questions, restart and remove the stick.</p>
+          <details>
+            <summary>With Secure Boot on: a blue screen at the first restart</summary>
+            <p>It asks about a second key, made for this computer alone.</p>
+            <ol>
+              <li>Choose <em>Enroll MOK</em>, <em>Continue</em>, then <em>Yes</em>.</li>
+              <li>Type the password <strong>linux</strong>. Nothing shows while you type.</li>
+              <li>Choose <em>Reboot</em>. Do not switch off before: it asks only once.</li>
+            </ol>
+            <p>Missed it? <a href="/docs/install.html#if-you-missed-the-question">How to get the question back</a>.</p>
+          </details>
         </li>
       </ol>
     </div>
     <div class="wrap">
       <details class="tech">
         <summary>For technical readers</summary>
-        <p>Two packages, the desktop and the security check, on top of Arch Linux: Xfce on Wayfire, with Labwc as the
+        <p>Two packages, the desktop and the security check, and a third for Secure Boot, on top of Arch Linux: Xfce on Wayfire, with Labwc as the
           fallback. PCs need UEFI. Updates come through <code>pacman</code> and Flatpak, with btrfs snapshots; the last ten are
           kept. Snapshots leave out your home folder and are not a backup.</p>
         <p><a href="/docs/install.html">Install guide</a> · <a href="/docs/managed.html">Managed computers</a> · <a href="/docs/testing.html">Test record</a> ·
