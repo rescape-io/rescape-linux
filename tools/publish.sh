@@ -10,7 +10,7 @@ tag=arch
 die() { echo "$*" >&2; exit 1; }
 key=$(cut -d: -f1 files/keyring/rescape-trusted)
 version=$(sed -n 's/^pkgver=//p' PKGBUILD)-$(sed -n 's/^pkgrel=//p' PKGBUILD)
-names=(rescape-linux rescape-guard)
+names=(rescape-linux rescape-guard rescape-secureboot)
 packages=("${names[@]/%/-$version-any.pkg.tar.zst}")
 [[ -f $dir/rescape.db ]] || die "$dir needs rescape.db: run tools/build-repo.sh on Arch"
 # sha256sum is in coreutils; an older Mac only has shasum.

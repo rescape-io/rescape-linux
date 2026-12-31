@@ -27,4 +27,8 @@ firefox
 noto-fonts
 noto-fonts-emoji
 rescape-linux
+# For computers with Secure Boot on.
+rescape-secureboot
+sbctl
+mokutil
 calamares
