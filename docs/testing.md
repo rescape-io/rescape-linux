@@ -435,7 +435,9 @@ a virtual TPM. The blue screens were answered as the website says.
 | GRUB, its copy, the kernel or a snapshot's kernel unsigned, one at a time | Security reports each: the first three as a problem, the snapshot as advice |
 | `shim` missing, damaged, or its copy replaced (2026-12-31) | Security reports a problem, advice and advice |
 | The spare copies in `EFI/BOOT` missing (2026-12-31) | Security reports advice; the command it names puts them back |
-| A new image with all of the above, installed on VM 205, encrypted, Secure Boot on (2026-12-31) | Key accepted, starts, everything signed, Security good |
+| Secure Boot off on VM 207, with the key not accepted, waiting for the blue screen, or GRUB unsigned (2026-12-31) | Security says it is not ready to be turned on; once all is right, it says to turn it on |
+| `shim` told to check nothing (pretended), the key not accepted, or a key that is not ours, on VM 206 (2026-12-31) | Security reports advice, a problem, and nothing |
+| A new image, built from commit e0524c9, installed on VM 205, encrypted, Secure Boot on (2026-12-31) | Key accepted, starts, everything signed, Security good |
 | The installer's Secure Boot step with Secure Boot on, off, missing and unreadable, in a chroot (2026-12-31) | Skipped only when off or missing; if the firmware's settings cannot be read, it fails before it changes anything |
 | Turning it on later, on VM 207, with no folder of ours on the EFI partition | Works |
 | Firmware reset to factory settings after that | Starts through the fallback folder, once the certificate is accepted |
