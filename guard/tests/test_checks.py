@@ -1,8 +1,9 @@
 import datetime
+import json
 import unittest
 
 from fake import NOW, FakeSystem
-from rescape_guard.checks import accounts, disk, firewall, remote_login, restart, screen_lock, sources, updates
+from rescape_guard.checks import accounts, disk, firewall, remote_login, restart, screen_lock, secure_boot, sources, updates
 from rescape_guard.system import CheckError
 
 
@@ -47,6 +48,112 @@ class Updates(unittest.TestCase):
         result = updates.check(system)
         self.assertEqual(result.state, "advice")
         self.assertIn("Apps", result.detail)
+
+
+class SecureBoot(unittest.TestCase):
+    GRUB, KERNEL = "/boot/efi/EFI/Rescape_Linux/grubx64.efi", "/boot/vmlinuz-linux-lts"
+
+    SHIM, SPARE = "/boot/efi/EFI/Rescape_Linux/shimx64.efi", "/boot/efi/EFI/BOOT/BOOTX64.EFI"
+    BOTH = (GRUB, "/boot/efi/EFI/BOOT/grubx64.efi")
+    OLD, NEW = "/.snapshots/3/snapshot/boot/vmlinuz-linux-lts", "/.snapshots/12/snapshot/boot/vmlinuz-linux-lts"
+
+    def system(self, state="SecureBoot enabled\n", signed=(1, 1, 1), verified=None, loaders=BOTH, snapshots=None,
+               shims=None, key="already enrolled"):
+        def answer(files, states):
+            return json.dumps([{"file_name": n, "is_signed": s} for n, s in zip(files, states)])
+
+        verify = "sbctl --disable-landlock verify --json "
+        files = [*loaders, self.KERNEL]
+        commands = {
+            "mokutil --sb-state": (0, state),
+            "mokutil --test-key /boot/efi/rescape-linux.cer": (1, f"/boot/efi/rescape-linux.cer is {key}\n"),
+            "find /boot/efi/EFI -mindepth 2 -maxdepth 2 ( -ipath */EFI/Rescape*/grubx64.efi -o "
+            "-ipath */EFI/BOOT/grubx64.efi )": (0, "\n".join(loaders) + "\n"),
+            "find /boot -maxdepth 1 -name vmlinuz-*": (0, self.KERNEL + "\n"),
+            verify + " ".join(files): (0, answer(files, signed) if verified is None else verified),
+        }
+        there = dict.fromkeys((secure_boot.KEY, secure_boot.SHIM, "/boot", "/boot/efi/EFI", *loaders), "")
+        for shim, code in ({self.SHIM: 0, self.SPARE: 0} if shims is None else shims).items():
+            there[shim] = ""
+            commands[f"cmp -s {secure_boot.SHIM} {shim}"] = (code, "")
+        if snapshots is not None:
+            there["/.snapshots"] = ""
+            kernels = [self.OLD, self.NEW][:len(snapshots)]
+            commands["find /.snapshots -mindepth 4 -maxdepth 4 -path */snapshot/boot/vmlinuz-*"] = (
+                0, "\n".join(kernels) + "\n")
+            commands[verify + " ".join(kernels)] = (0, answer(kernels, snapshots))
+        return FakeSystem(commands, there)
+
+    def test_never_set_up_says_nothing(self):
+        self.assertIsNone(secure_boot.check(FakeSystem()))
+
+    def test_on_and_signed_is_good(self):
+        self.assertEqual(secure_boot.check(self.system()).state, "good")
+
+    def test_someone_elses_key_says_nothing(self):
+        system = self.system(loaders=())
+        del system.files[secure_boot.SHIM]
+        self.assertIsNone(secure_boot.check(system))
+
+    def test_off_says_turn_it_on_only_when_ready(self):
+        off = "SecureBoot disabled\n"
+        result = secure_boot.check(self.system(off))
+        self.assertEqual((result.state, result.notify), ("advice", False))
+        self.assertIn("Turn it on", result.detail)
+        for system in (self.system(off, signed=(0, 1, 1)), self.system(off, signed=(1, 1, 0)),
+                       self.system(off, shims={self.SPARE: 0}), self.system(off, key="not enrolled"),
+                       self.system(off, shims={self.SHIM: 1, self.SPARE: 0}),
+                       self.system(off, key="already in the enrollment request")):
+            result = secure_boot.check(system)
+            self.assertEqual((result.state, result.notify), ("advice", False))
+            self.assertNotIn("Turn it on", result.detail)
+            self.assertIn("sudo rescape-setup --secure-boot", result.detail)
+
+    def test_key_that_is_not_accepted_is_a_problem(self):
+        self.assertEqual(secure_boot.check(self.system(key="not enrolled")).state, "problem")
+
+    def test_shim_that_checks_nothing_is_not_good(self):
+        state = "SecureBoot enabled\nSecureBoot validation is disabled in shim\n"
+        self.assertEqual(secure_boot.check(self.system(state)).state, "advice")
+
+    def test_unsigned_is_a_problem_and_named(self):
+        for signed, name in (((0, 1, 1), self.GRUB), ((1, 0, 1), self.BOTH[1]), ((1, 1, 0), self.KERNEL)):
+            with self.subTest(name=name):
+                result = secure_boot.check(self.system(signed=signed))
+                self.assertEqual(result.state, "problem")
+                self.assertIn(name, result.detail)
+
+    def test_shim(self):
+        for shims, state in (({self.SHIM: 0, self.SPARE: 0}, "good"), ({self.SHIM: 1, self.SPARE: 0}, "advice"),
+                             ({self.SHIM: 0, self.SPARE: 1}, "advice"), ({self.SHIM: 0}, "advice"),
+                             ({self.SPARE: 0}, "problem")):
+            with self.subTest(shims=shims):
+                result = secure_boot.check(self.system(shims=shims))
+                self.assertEqual(result.state, state)
+
+    def test_spare_boot_loader_is_missing(self):
+        result = secure_boot.check(self.system(signed=(1, 1), loaders=self.BOTH[:1]))
+        self.assertEqual(result.state, "advice")
+        self.assertIn(self.BOTH[1], result.detail)
+
+    def test_snapshots(self):
+        for snapshots in ((), (1,), (1, 1)):
+            self.assertEqual(secure_boot.check(self.system(snapshots=snapshots)).state, "good")
+        result = secure_boot.check(self.system(snapshots=(0, 1)))
+        self.assertEqual((result.state, result.notify), ("advice", False))
+        self.assertIn("kernel: 3.", result.detail)
+        self.assertEqual(secure_boot.check(self.system(signed=(1, 1, 0), snapshots=(0, 1))).state, "problem")
+
+    def test_what_cannot_be_read_is_never_good(self):
+        left_out = json.dumps([{"file_name": self.GRUB, "is_signed": 1}])
+        for system in (self.system("EFI variables are not supported on this system\n"), self.system(verified="null"),
+                       self.system(verified=""), self.system(verified=left_out), self.system(signed=(1, 1, -1)),
+                       self.system(loaders=()), self.system(snapshots=(1, -1)), self.system(key="?"),
+                       self.system("SecureBoot disabled\n", verified="null"),
+                       self.system(loaders=self.BOTH[1:]), self.system(shims={self.SHIM: 2}),
+                       FakeSystem(files={secure_boot.KEY: ""})):
+            with self.assertRaises(CheckError):
+                secure_boot.check(system)
 
 
 class Restart(unittest.TestCase):

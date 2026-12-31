@@ -18,6 +18,7 @@ could not be made is shown as **Not checked**, never as good. A notification com
 | Software sources | Signature checks are relaxed, or software comes from other places | |
 | Screen lock | The screen would not lock by itself | Turns it on |
 | Disk encryption | The disk is not encrypted | |
+| Secure Boot | Only on a computer [set up for it](install.md#secure-boot): it is off, or checks nothing; a kernel or boot loader is unsigned, missing or changed, or the key was not accepted, so that the next start may fail. Snapshots with an unsigned kernel are advice | |
 
 Changing a system setting asks for an administrator's password. Turning the screen lock on and looking again do not. A
 firewall that was masked, or another firewall you turned on, is left alone.

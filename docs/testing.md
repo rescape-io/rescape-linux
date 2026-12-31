@@ -397,6 +397,60 @@ The image is 1.4 GB. **It has not run on a Raspberry Pi.**
 Published without a new test of the released commit, on request. The records above are of earlier commits, and the
 Raspberry Pi image has not run on a Pi.
 
+## Secure Boot, 2026-12-29
+
+On Proxmox with UEFI and Microsoft's keys, not on a real computer. **No laptop has been tried yet**, and neither has
+NVIDIA's driver with Secure Boot on.
+
+First by hand, to see whether it can work at all (VM 205, `linux-lts` 6.18.71, GRUB 2.16, Fedora's `shim` 16.1-7), with
+and without a virtual TPM:
+
+| Check | Result |
+|---|---|
+| `shim` starts our signed GRUB, which opens a LUKS1 disk and starts the signed kernel | Works; `mokutil --sb-state` says enabled |
+| A key it does not know | Refused: *Security Violation*. Accepting the certificate from the disk works |
+| An unsigned kernel | Refused by GRUB: *bad shim loader signature* |
+| A snapshot with a signed kernel | Starts |
+| Reinstalling `linux-lts` | `sbctl`'s hook signs the new kernel |
+| Choosing *Continue boot* instead of *Enroll MOK* | The question is gone; accepting `rescape-linux.cer` from the disk repairs it |
+| Kernel lockdown | Stays off, so NVIDIA's module is not ruled out by it |
+
+Then with installer images built by `iso/build.sh`, clicked through Calamares ("Erase disk") on three VMs with 3.5 GB and
+a virtual TPM. The blue screens were answered as the website says.
+
+| Check | Encrypted, Secure Boot on (VM 205) | Not encrypted, on (VM 206) | Encrypted, off (VM 207) |
+|---|---|---|---|
+| Start of the stick | Asks for the key once, then the desktop | The same | No question |
+| Installing, then the first start | Key accepted, login screen | The same, answered with the stick still in | No question, no key, `shim` not used |
+| `linux-lts` reinstalled, restart | Signed, starts | Signed, starts | Not tried |
+| An older snapshot from the GRUB menu | Starts | Starts | Not tried |
+| Security | Good | Good; disk encryption is advice | Says nothing about Secure Boot |
+
+| Further check | Result |
+|---|---|
+| An unsigned kernel | Security reports it before the restart and names the file; GRUB then refuses it; a snapshot still starts |
+| Switching the computer off at the question | The question is gone; accepting `rescape-linux.cer` from the disk repairs it |
+| `rescape-setup --secure-boot` twice | No second firmware entry, no second question |
+| Signing made to fail during a second run | The boot loader in use and its copy stay signed; VM 206 restarts |
+| GRUB, its copy, the kernel or a snapshot's kernel unsigned, one at a time | Security reports each: the first three as a problem, the snapshot as advice |
+| `shim` missing, damaged, or its copy replaced (2026-12-31) | Security reports a problem, advice and advice |
+| The spare copies in `EFI/BOOT` missing (2026-12-31) | Security reports advice; the command it names puts them back |
+| Secure Boot off on VM 207, with the key not accepted, waiting for the blue screen, or GRUB unsigned (2026-12-31) | Security says it is not ready to be turned on; once all is right, it says to turn it on |
+| `shim` told to check nothing (pretended), the key not accepted, or a key that is not ours, on VM 206 (2026-12-31) | Security reports advice, a problem, and nothing |
+| A new image, built from commit e0524c9, installed on VM 205, encrypted, Secure Boot on (2026-12-31) | Key accepted, starts, everything signed, Security good |
+| The installer's Secure Boot step with Secure Boot on, off, missing and unreadable, in a chroot (2026-12-31) | Skipped only when off or missing; if the firmware's settings cannot be read, it fails before it changes anything |
+| Turning it on later, on VM 207, with no folder of ours on the EFI partition | Works |
+| Firmware reset to factory settings after that | Starts through the fallback folder, once the certificate is accepted |
+| Not tried | Real hardware, NVIDIA's driver, a computer that also has Windows, sticks made by copying files, a `shim` update |
+
+Found and fixed on the way: the notice about the question covered the installer's buttons, GRUB drew its menu frame as
+question marks, and running the setup twice left an old entry in that menu. Codex's review then found that a power cut
+during a second run left the boot loader unsigned, and that Security did not look at snapshots. The installer images were
+built before those two fixes; the fixed setup was run on VM 206, also in a chroot as the installer does.
+
+GRUB's menu also lists the firmware's own entries as "(EFI BootNext)", with Secure Boot on or off. Arch's `grub` package
+adds them, not we.
+
 ## Rehearsing updates
 
 `tools/rehearse.sh` resets a Proxmox VM, moves it from one day of Arch's archive to another, restarts, types the password
