@@ -434,6 +434,7 @@ a virtual TPM. The blue screens were answered as the website says.
 | Signing made to fail during a second run | The boot loader in use and its copy stay signed; VM 206 restarts |
 | GRUB, its copy, the kernel or a snapshot's kernel unsigned, one at a time | Security reports each: the first three as a problem, the snapshot as advice |
 | `shim` missing, damaged, or its copy replaced (2026-12-31) | Security reports a problem, advice and advice |
+| The spare copies in `EFI/BOOT` missing (2026-12-31) | Security reports advice; the command it names puts them back |
 | The installer's Secure Boot step with Secure Boot on, off, missing and unreadable, in a chroot (2026-12-31) | Skipped only when off or missing; if the firmware's settings cannot be read, it fails before it changes anything |
 | Turning it on later, on VM 207, with no folder of ours on the EFI partition | Works |
 | Firmware reset to factory settings after that | Starts through the fallback folder, once the certificate is accepted |

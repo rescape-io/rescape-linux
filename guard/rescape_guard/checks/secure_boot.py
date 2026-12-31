@@ -53,7 +53,8 @@ def check(system):
     kernels = find(system, ("/boot",), "-maxdepth", "1", "-name", "vmlinuz-*")
     folders = [os.path.dirname(loader) for loader in loaders]
     shims = [f"{folder}/shimx64.efi" for folder in folders if os.path.basename(folder).upper() != "BOOT"]
-    spares = [f"{folder}/BOOTX64.EFI" for folder in folders if os.path.basename(folder).upper() == "BOOT"]
+    # Where the firmware looks when it has forgotten its list. The setup always puts a copy of both there.
+    spares = sorted({f"{os.path.dirname(folder)}/BOOT" for folder in folders})
     if not shims or not kernels:
         raise CheckError("no boot loader or no kernel was found")
     refused = [shim for shim in shims if not system.exists(shim)] + unsigned(system, loaders + kernels)
@@ -61,10 +62,12 @@ def check(system):
         return Result("secure-boot", PROBLEM, "This computer may not start next time",
                       f"Secure Boot is on, and these are missing or not signed: {', '.join(refused)}. "
                       "Before restarting, open a terminal and run: sudo rescape-setup --secure-boot")
-    other = [shim for shim in shims + spares if not system.exists(shim) or differs(system, shim)]
+    other = [f"{spare}/grubx64.efi" for spare in spares if not system.exists(f"{spare}/grubx64.efi")]
+    other += [shim for shim in shims + [f"{spare}/BOOTX64.EFI" for spare in spares]
+              if not system.exists(shim) or differs(system, shim)]
     if other:
         return Result("secure-boot", ADVICE, "Renew the start-up files",
-                      f"Not the version that came with the last update, or damaged: {', '.join(other)}. "
+                      f"Missing, damaged, or not the version that came with the last update: {', '.join(other)}. "
                       "Open a terminal and run: sudo rescape-setup --secure-boot")
     # The start-up menu offers each snapshot with the kernel it holds.
     kernels = find(system, ("/.snapshots",), "-mindepth", "4", "-maxdepth", "4", "-path", "*/snapshot/boot/vmlinuz-*")
