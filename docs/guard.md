@@ -36,8 +36,10 @@ safe, and very large files are only partly checked.
 
 ## Kernel settings
 
-It also sets a few kernel settings, in `/usr/lib/sysctl.d/60-rescape-guard.conf`: kernel addresses are hidden, network
-redirects are ignored, and `/tmp` tricks are blocked. To change one, set it in a file of your own in `/etc/sysctl.d`.
+It also sets a few kernel settings, in `/usr/lib/sysctl.d/60-rescape-guard.conf`: kernel addresses are hidden, the
+running kernel cannot be swapped for another, the kernel's BPF compiler is hardened, old terminal drivers do not load by
+themselves, network redirects are ignored, and `/tmp` tricks are blocked. To change one, set it in a file of your own in
+`/etc/sysctl.d`. The one for swapping the kernel (`kernel.kexec_load_disabled`) can only be undone by a restart.
 
 ## In a terminal
 

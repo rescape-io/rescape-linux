@@ -20,7 +20,7 @@ a restart. Turning a setting off or back to 0 takes it away again at the next ru
 
 ## Prepare a computer
 
-Install it with **Encrypt system** ticked ([install.md](install.md)). The account made by the installer is the
+Install it and leave **Encrypt system** ticked ([install.md](install.md)). The account made by the installer is the
 administrator. On the computer:
 
 ```bash
