@@ -6,7 +6,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Rescape Linux — a beautiful desktop for your laptop</title>
-<meta name="description" content="A simple, good-looking system for PC laptops that stays out of your way.">
+<meta name="description" content="A good-looking desktop for PCs, built on Arch Linux. Updates you can undo, an encrypted disk, a firewall and a daily security check.">
 <meta name="color-scheme" content="dark light">
 <link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
 <link rel="preload" href="/assets/plus-jakarta-sans.woff2" as="font" type="font/woff2" crossorigin>
@@ -36,8 +36,8 @@
 <div class="taskbar">
   <nav aria-label="Page">
     <a class="orb" href="#top" aria-label="Top of page"><img src="/assets/icon.svg" alt="" width="34" height="34"></a>
-    <a href="#desktop"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2.5"/><path d="M9 21h6M12 17v4"/></svg><span>Desktop</span></a>
     <a href="#features"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.6 5.8 6.400.700-4.800 4.300 1.400 6.200L12 16.800 6.400 20l1.400-6.200L3 9.500l6.400-.7z"/></svg><span>Features</span></a>
+    <a href="#desktop"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2.5"/><path d="M9 21h6M12 17v4"/></svg><span>Desktop</span></a>
     <a href="#security"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7.5 3v5.5c0 4.7-3.2 7.8-7.5 9.5-4.3-1.7-7.5-4.8-7.5-9.5V6z"/><path d="M8.8 12l2.3 2.3 4.2-4.6"/></svg><span>Security</span></a>
     <a href="#keys"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.500" y="6" width="19" height="12" rx="2.500"/><path d="M6.500 10h.01M10 10h.01M14 10h.01M17.500 10h.01M8 14h8"/></svg><span>Shortcuts</span></a>
     <a href="#install"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v11M7.500 10l4.500 4.500L16.500 10M4 20h16"/></svg><span>Install</span></a>
@@ -55,14 +55,30 @@
     <div class="wrap">
       <p><a class="eyebrow" href="#status">Early preview · version 0.4.1</a></p>
       <h1>Open the lid.<br><em>Begin.</em></h1>
-      <p class="lede">Some computers greet you with a list of chores. This one greets you with a quiet desktop and the
-        few things you reach for. Rescape Linux is a new system for your PC laptop, made to be enjoyed often and
-        fussed over rarely.</p>
+      <p class="lede">A good-looking desktop for your PC that mostly looks after itself. Updates can be undone, the disk is
+        encrypted, and it tells you in plain words when something needs attention.</p>
       <div class="actions">
         <a class="button primary" href="#install">Get Rescape Linux</a>
-        <a class="button" href="#desktop">Look around</a>
+        <a class="button" href="#features">See what it does</a>
       </div>
-      <p class="facts">1.7&nbsp;GB download · For PCs, not Macs · Runs from a USB stick before you install</p>
+      <p class="facts">1.7&nbsp;GB download · For PCs, not Macs · Try it from a USB stick first</p>
+    </div>
+  </section>
+
+  <section id="features">
+    <div class="wrap">
+      <p class="kicker">Features</p>
+      <h2>What you get.</h2>
+      <ul class="bento">
+        <li class="wide"><div class="art" aria-hidden="true"><svg viewBox="0 0 320 96"><path class="line" d="M24 66h272"/><path class="back" d="M268 48C250 14 182 14 164 44M164 44l1-14M164 44l13-5"/><circle class="dot" cx="52" cy="66" r="9"/><circle class="dot on" cx="160" cy="66" r="11"/><circle class="dot" cx="272" cy="66" r="9"/></svg></div><h3>Updates you can undo</h3><p>A snapshot is saved before every system update. If one goes wrong, start the snapshot from the start-up menu and <a href="/docs/install.html#when-an-update-breaks-something">undo the update</a>.</p></li>
+        <li class="wide"><div class="art" aria-hidden="true"><svg viewBox="0 0 320 96"><path class="tintbox" d="M56 12l32 12v22c0 20-14 33-32 40-18-7-32-20-32-40V24z"/><path class="back" d="M43 48l10 10 18-20"/><path class="line" d="M120 28h132M120 50h96M120 72h116"/><circle class="fill" cx="280" cy="28" r="6"/><circle class="fill" cx="280" cy="50" r="6"/><circle class="fill" cx="280" cy="72" r="6"/></svg></div><h3>Security that is checked</h3><p>The firewall is on from the start. The Security app checks your settings every day and says what is wrong and why it matters.</p></li>
+        <li><div class="art" aria-hidden="true"><svg viewBox="0 0 140 96"><path class="line" d="M48 44V32a20 20 0 0 1 40 0v12"/><rect class="tintbox" x="36" y="44" width="64" height="42" rx="12"/><path class="back" d="M68 60v10"/></svg></div><h3>Encrypted disk</h3><p>A lost laptop keeps your files to itself. The screen locks after five minutes away.</p></li>
+        <li><div class="art" aria-hidden="true"><svg viewBox="0 0 140 96"><rect class="line" x="20" y="26" width="92" height="46" rx="12"/><path class="line" d="M120 42v14"/><rect class="fill" x="28" y="34" width="60" height="30" rx="6"/></svg></div><h3>Made for laptops</h3><p>Power saver on battery, sleep when you close the lid (unless a monitor is connected), a warning when the battery is low.</p></li>
+        <li><div class="art" aria-hidden="true"><svg viewBox="0 0 140 96"><rect class="line" x="18" y="24" width="104" height="52" rx="26"/><circle class="fill" cx="96" cy="50" r="18"/><path class="line" d="M52 41a10 10 0 1 0 6 14 9 9 0 0 1-6-14z"/></svg></div><h3>Light and dark</h3><p>One click changes the desktop, windows, wallpaper and lock screen.</p></li>
+        <li><div class="art" aria-hidden="true"><img class="only-dark" src="/assets/app-firefox-dark.svg" alt="" width="52" height="52" loading="lazy"><img class="only-light" src="/assets/app-firefox-light.svg" alt="" width="52" height="52" loading="lazy"><img class="only-dark" src="/assets/app-editor-dark.svg" alt="" width="52" height="52" loading="lazy"><img class="only-light" src="/assets/app-editor-light.svg" alt="" width="52" height="52" loading="lazy"><img class="only-dark" src="/assets/app-software-dark.svg" alt="" width="52" height="52" loading="lazy"><img class="only-light" src="/assets/app-software-light.svg" alt="" width="52" height="52" loading="lazy"></div><h3>Apps in one place</h3><p>Firefox and a text editor to begin with. Thousands more in Software. Those without a title bar, such as Teams, get one.</p></li>
+        <li class="wide"><div class="art" aria-hidden="true"><svg viewBox="0 0 320 96"><rect class="tintbox" x="20" y="34" width="74" height="34" rx="8"/><path class="back" d="M94 42h22v18H94"/><path class="line dash" d="M130 51h52"/><rect class="line" x="204" y="18" width="84" height="54" rx="8"/><path class="line" d="M190 82h112"/><path class="back" d="M238 38l16 8-16 8z"/></svg></div><h3>Try before you install</h3><p>Run it from the USB stick. Nothing on your computer changes until you install.</p></li>
+        <li class="wide"><div class="art" aria-hidden="true"><svg viewBox="0 0 320 96"><rect class="line" x="24" y="12" width="52" height="74" rx="8"/><path class="line" d="M38 36l24 26M62 36L38 62"/><path class="line dash" d="M92 50h48"/><rect class="tintbox" x="156" y="12" width="52" height="74" rx="8"/><circle class="fill" cx="196" cy="50" r="4"/></svg></div><h3>A second way in</h3><p>If an update breaks the desktop, choose a plainer one at the login screen: click Cancel, then pick the fallback.</p></li>
+      </ul>
     </div>
   </section>
 
@@ -70,8 +86,7 @@
     <div class="wrap">
       <p class="kicker">The desktop</p>
       <h2>Two moods. One click.</h2>
-      <p class="sub">Morning sun on the table, or one lamp at midnight: there is a look for each, and menu, windows and
-        lock screen change together, down to messages such as a locked account. Drag the line to move between them. Apps, folders, files and the tray wear one set of icons.</p>
+      <p class="sub">Drag the line to compare light and dark.</p>
 
       <div class="tour">
         <div class="tabs" role="tablist" aria-label="Screenshots" hidden>
@@ -88,7 +103,7 @@
             <input type="range" min="0" max="100" value="50" aria-label="How much of the screen is light" hidden>
             <span class="seam" aria-hidden="true"></span>
           </div>
-          <figcaption><strong>Everything starts here.</strong> Your apps on one side, the rest neatly sorted on the other.</figcaption>
+          <figcaption><strong>Start menu.</strong> Your apps, sorted, with search.</figcaption>
         </figure>
         <figure class="screen" id="shot-overview" data-tab="tab-overview">
           <div class="moods">
@@ -97,7 +112,7 @@
             <input type="range" min="0" max="100" value="50" aria-label="How much of the screen is light" hidden>
             <span class="seam" aria-hidden="true"></span>
           </div>
-          <figcaption><strong>Lost something?</strong> Spread everything you have open across the table.</figcaption>
+          <figcaption><strong>All windows.</strong> See everything you have open at once.</figcaption>
         </figure>
         <figure class="screen" id="shot-files" data-tab="tab-files">
           <div class="moods">
@@ -106,7 +121,7 @@
             <input type="range" min="0" max="100" value="50" aria-label="How much of the screen is light" hidden>
             <span class="seam" aria-hidden="true"></span>
           </div>
-          <figcaption><strong>Your files,</strong> in folders with plain names, where you left them.</figcaption>
+          <figcaption><strong>Files.</strong> Your folders, disks and USB sticks.</figcaption>
         </figure>
         <figure class="screen" id="shot-lock" data-tab="tab-lock">
           <div class="moods">
@@ -115,28 +130,10 @@
             <input type="range" min="0" max="100" value="50" aria-label="How much of the screen is light" hidden>
             <span class="seam" aria-hidden="true"></span>
           </div>
-          <figcaption><strong>Off for coffee?</strong> It shuts the door behind you.</figcaption>
+          <figcaption><strong>Lock screen.</strong> It follows your wallpaper.</figcaption>
         </figure>
-        <p class="fine">Real screenshots.</p>
+        <p class="fine">Real screenshots, taken on a virtual computer.</p>
       </div>
-    </div>
-  </section>
-
-  <section id="features">
-    <div class="wrap">
-      <p class="kicker">Features</p>
-      <h2>The chores do themselves.</h2>
-      <p class="sub">A good houseguest tidies up without being asked.</p>
-      <ul class="bento">
-        <li class="wide"><div class="art" aria-hidden="true"><svg viewBox="0 0 320 96"><path class="line" d="M24 66h272"/><path class="back" d="M268 48C250 14 182 14 164 44M164 44l1-14M164 44l13-5"/><circle class="dot" cx="52" cy="66" r="9"/><circle class="dot on" cx="160" cy="66" r="11"/><circle class="dot" cx="272" cy="66" r="9"/></svg></div><h3>Updates you can undo</h3><p>Before each system update, it saves your place. Second thoughts are welcome.</p></li>
-        <li><div class="art" aria-hidden="true"><svg viewBox="0 0 140 96"><rect class="line" x="20" y="26" width="92" height="46" rx="12"/><path class="line" d="M120 42v14"/><rect class="fill" x="28" y="34" width="60" height="30" rx="6"/></svg></div><h3>Kind to your battery</h3><p>Unplugged, it spends less. Close the lid and it dozes off.</p></li>
-        <li><div class="art" aria-hidden="true"><svg viewBox="0 0 140 96"><path class="line" d="M48 44V32a20 20 0 0 1 40 0v12"/><rect class="tintbox" x="36" y="44" width="64" height="42" rx="12"/><path class="back" d="M68 60v10"/></svg></div><h3>Locks itself</h3><p>Wander off for a few minutes and it quietly turns the key.</p></li>
-        <li><div class="art" aria-hidden="true"><img class="only-dark" src="/assets/app-firefox-dark.svg" alt="" width="52" height="52" loading="lazy"><img class="only-light" src="/assets/app-firefox-light.svg" alt="" width="52" height="52" loading="lazy"><img class="only-dark" src="/assets/app-editor-dark.svg" alt="" width="52" height="52" loading="lazy"><img class="only-light" src="/assets/app-editor-light.svg" alt="" width="52" height="52" loading="lazy"><img class="only-dark" src="/assets/app-software-dark.svg" alt="" width="52" height="52" loading="lazy"><img class="only-light" src="/assets/app-software-light.svg" alt="" width="52" height="52" loading="lazy"></div><h3>Apps in one place</h3><p>Firefox and a text editor move in on day one. The rest wait in Software. Apps without a title bar, such as Teams, are given one. Settings has its own taskbar button.</p></li>
-        <li><div class="art" aria-hidden="true"><svg viewBox="0 0 140 96"><rect class="line" x="18" y="24" width="104" height="52" rx="26"/><circle class="fill" cx="96" cy="50" r="18"/><path class="line" d="M52 41a10 10 0 1 0 6 14 9 9 0 0 1-6-14z"/></svg></div><h3>Light or dark</h3><p>Flick one switch and the whole room changes. Your windows tuck away and spring back briskly. New wallpaper? Open Settings, then Desktop.</p></li>
-        <li class="wide"><div class="art" aria-hidden="true"><svg viewBox="0 0 320 96"><rect class="tintbox" x="20" y="34" width="74" height="34" rx="8"/><path class="back" d="M94 42h22v18H94"/><path class="line dash" d="M130 51h52"/><rect class="line" x="204" y="18" width="84" height="54" rx="8"/><path class="line" d="M190 82h112"/><path class="back" d="M238 38l16 8-16 8z"/></svg></div><h3>Try before you install</h3><p>Take it for a walk from the USB stick. Your computer stays as it was.</p></li>
-        <li class="wide"><div class="art" aria-hidden="true"><svg viewBox="0 0 320 96"><rect class="line" x="24" y="12" width="52" height="74" rx="8"/><path class="line" d="M38 36l24 26M62 36L38 62"/><path class="line dash" d="M92 50h48"/><rect class="tintbox" x="156" y="12" width="52" height="74" rx="8"/><circle class="fill" cx="196" cy="50" r="4"/></svg></div><h3>A backup way in</h3><p>If an update jams the front door, there is a plainer one at the login screen. It asks for your password straight away; click Cancel to find it.</p></li>
-        <li class="wide"><div class="art" aria-hidden="true"><svg viewBox="0 0 320 96"><rect class="tintbox" x="20" y="50" width="230" height="32" rx="14"/><rect class="fill" x="32" y="58" width="16" height="16" rx="5"/><rect class="line" x="58" y="58" width="16" height="16" rx="5"/><rect class="line" x="84" y="58" width="16" height="16" rx="5"/><path class="back" d="M292 60a17 17 0 1 1-5-19M288 28v14h-14"/></svg></div><h3>Stays running</h3><p>If the taskbar or wallpaper stumbles, it picks itself up, and your open apps stay put.</p></li>
-      </ul>
     </div>
   </section>
 
@@ -144,38 +141,32 @@
     <div class="wrap">
       <p class="kicker">Security</p>
       <h2>Careful by default.</h2>
-      <p class="sub">The doors are shut from the first start, and a small app tells you, in plain words, if one has come
-        open.</p>
-
-      <h3 class="hw">Shut from the start</h3>
-      <ul class="cards three">
-        <li><h3>Firewall on</h3><p>Other computers on the network cannot start a connection to yours, apart from remote login if you switch that on.</p></li>
-        <li><h3>Signed updates, with a way back</h3><p>Every package is checked against a signature before it is installed. On an installed computer, a snapshot taken before each system update lets you undo it.</p></li>
-        <li><h3>Apps from known places</h3><p>The system comes from Arch Linux's own repositories and ours; apps come from Flathub, kept apart from the system.</p></li>
-        <li><h3>Locks itself</h3><p>After a few minutes away, the screen locks. Closing the lid locks it too.</p></li>
-        <li><h3>Encrypted disk</h3><p>Leave <em>Encrypt system</em> ticked while installing, and a lost laptop keeps your files to itself. It cannot be added later.</p></li>
-        <li><h3>A few kernel settings</h3><p>Hidden kernel addresses, no swapping the running kernel, no network redirects, and protection against old tricks in shared folders.</p></li>
+      <ul class="cards two">
+        <li><h3>Firewall on</h3><p>It blocks connections that other computers start. Remote login gets through only if you turn it on.</p></li>
+        <li><h3>Encrypted disk</h3><p>Ticked in the installer. You type the password at every start. It cannot be added later, and a forgotten one cannot be recovered.</p></li>
+        <li><h3>Signed software</h3><p>The system and Firefox come from Arch Linux, our own part from us, other apps from Flathub. Signatures are checked before anything is installed.</p></li>
+        <li><h3>Safer kernel settings</h3><p>Hidden kernel addresses, no swapping the running kernel, no network redirects, and protection against old tricks in shared folders.</p></li>
       </ul>
 
-      <h3 class="hw">Checked every day</h3>
       <figure class="guard">
         <img src="/assets/security.webp" width="682" height="718" loading="lazy" alt="The Security app: a shield with a tick inside a ring, the words No problems found, and a card for each check.">
-        <figcaption><strong>The Security app</strong> looks at updates, restarts, the firewall, remote login, accounts, software
-          sources, the screen lock and disk encryption. It says what is wrong and why it matters, fixes what is safe to fix,
-          and notifies you once when something gets worse. A check it could not make is never shown as good.
-          <a href="/docs/guard.html">What it checks</a></figcaption>
+        <figcaption>
+          <h3>The Security app</h3>
+          <ul>
+            <li>Checks updates, restarts, the firewall, remote login, accounts, software sources, the screen lock and disk encryption.</li>
+            <li>Runs after each start and once a day, then stops. It tells you once when something gets worse.</li>
+            <li>Never shows a check as good when it could not be made.</li>
+            <li>Can turn on the firewall and screen lock, and turn off remote login. System changes need an administrator's password.</li>
+            <li>Scans files for known malware with ClamAV, if you ask. It removes nothing by itself.</li>
+            <li>Sends us nothing, and needs no account.</li>
+          </ul>
+          <p><a href="/docs/guard.html">What it checks</a></p>
+        </figcaption>
       </figure>
 
-      <h3 class="hw">How it is built</h3>
-      <ul class="cards three">
-        <li><h3>Quiet</h3><p>It runs once a day and stops. No account, no telemetry, no server of ours collecting anything.</p></li>
-        <li><h3>Asks first</h3><p>Changing a setting needs an administrator's password. A scan reads your files and never removes one by itself.</p></li>
-        <li><h3>Scan when you want</h3><p>An optional malware scan of your downloads, a folder or a USB stick, using ClamAV. Nothing is installed until you ask.</p></li>
-      </ul>
-
-      <p class="sub">What it does not do: it does not watch running programs, so it cannot tell you that someone has already
-        broken in. A clean scan means no <em>known</em> malware was found. Secure Boot is not supported yet and has to be
-        switched off. <a href="/docs/testing.html">What has been tested</a>.</p>
+      <p class="note"><strong>What it does not do.</strong> It does not watch running programs, so it cannot tell you that
+        someone has already broken in. Secure Boot is not supported yet and has to be switched off.
+        <a href="/docs/testing.html">What has been tested</a>.</p>
     </div>
   </section>
 
@@ -183,7 +174,7 @@
     <div class="wrap">
       <p class="kicker">Shortcuts</p>
       <h2>For impatient fingers.</h2>
-      <p class="sub">Everything also works with a mouse. <kbd>Super</kbd> is the Windows key.</p>
+      <p class="sub"><kbd>Super</kbd> is the Windows key.</p>
       <div class="board" id="board" role="group" aria-label="Keyboard with the shortcut keys marked" hidden></div>
       <dl class="keys">
         <div data-key="Space"><dt>Start menu</dt><dd><kbd>Super</kbd> <kbd>Space</kbd></dd></div>
@@ -205,12 +196,11 @@
       <div class="aside">
         <p class="kicker">Get it</p>
         <h2>Four steps to a fresh start.</h2>
-        <p class="sub">You need a PC laptop or desktop (not a Mac), a USB stick of 4&nbsp;GB or more, and internet.
-          Set aside about half an hour.</p>
+        <p class="sub">You need a PC (not a Mac) and a USB stick of 4&nbsp;GB or more.</p>
         <p class="note"><strong>Installing erases everything on that computer.</strong> Copy your files somewhere safe
-          first. The new disk is encrypted unless you untick it, so that nobody can read it without your password.</p>
-        <p class="hint"><strong>Installing on this very computer?</strong> Open this page on your phone too. Step 3 restarts
-          the computer, and the steps go with it.</p>
+          first. The new disk is encrypted unless you untick it.</p>
+        <p class="hint"><strong>Installing on this very computer?</strong> Open this page on your phone too: step 3 restarts
+          the computer.</p>
       </div>
       <ol class="guide">
         <li>
@@ -293,16 +283,19 @@ sudo dd if=rescape-linux-0.4.1-x86_64.iso of=/dev/rdiskN bs=4m</code></pre></div
         </li>
         <li>
           <h3>Look around, then install</h3>
-          <p>You are now running Rescape Linux from the stick. Join your Wi-Fi from the bar at the bottom, then click the first
-            icon on that bar to install. Connect to the internet before or after opening it, as you like. Follow the questions, restart and remove the stick.</p>
+          <p>You are now running Rescape Linux from the stick. Connect to Wi-Fi from the taskbar, then click its first icon to
+            install. It also works without a network, but connect first if you have an NVIDIA GTX 16, RTX 20 or
+            newer card: its driver is downloaded. Follow the
+            questions, restart and remove the stick.</p>
         </li>
       </ol>
     </div>
     <div class="wrap">
       <details class="tech">
         <summary>For technical readers</summary>
-        <p>Rescape Linux is one package of theme and settings on Arch Linux, with Xfce on Wayfire and a Labwc fallback. Firefox is included; other apps come
-          from Flatpak. A firewall is on. It needs UEFI; updates are signed and take btrfs snapshots, and old ones are cleared.</p>
+        <p>Two packages, the desktop and the security check, on top of Arch Linux: Xfce on Wayfire, with Labwc as the
+          fallback. PCs need UEFI. Updates come through <code>pacman</code> and Flatpak, with btrfs snapshots; the last ten are
+          kept. Snapshots leave out your home folder and are not a backup.</p>
         <p><a href="/docs/install.html">Install guide</a> · <a href="/docs/managed.html">Managed computers</a> · <a href="/docs/testing.html">Test record</a> ·
           <a href="/docs/decisions.html">Decisions</a> · <a href="/docs/design.html">Design</a> · <a href="https://github.com/rescape-io/rescape-linux">Source code</a></p>
         <p>On an existing Arch Linux:</p>
@@ -319,19 +312,19 @@ reboot</code></pre></div>
   <section id="status">
     <div class="wrap">
       <p class="kicker">Status</p>
-      <h2>The story so far.</h2>
-      <p class="sub">Version 0.3.0 has run on <strong>a real laptop</strong>. What is new since then has been tried on
-        virtual computers, so introduce it to a spare one first. <a href="/docs/testing.html">What has been tested</a>.</p>
+      <h2>An early preview.</h2>
+      <p class="sub">Version 0.3.0 has run on <strong>one real laptop</strong>. Everything since then has been tried on virtual
+        computers only, so start with a spare one. <a href="/docs/testing.html">What has been tested</a>.</p>
       <ol class="steps">
         <li class="done"><span>Done</span>The desktop</li>
         <li class="done"><span>Done</span>The installer</li>
-        <li class="done"><span>Done</span>Battery and graphics support</li>
+        <li class="done"><span>Done</span>The security check</li>
         <li class="next"><span>Next</span>More real laptops</li>
         <li><span>Then</span>Two weeks of everyday use</li>
       </ol>
       <h3 class="hw">Computers</h3>
       <ul class="cards three">
-        <li><h3>PCs and laptops</h3><p>Waking from sleep, Wi-Fi, Bluetooth and sound are not tested on real ones yet.</p></li>
+        <li><h3>PCs and laptops</h3><p>Not confirmed on a real one yet: the lid and waking from sleep, Wi-Fi, Bluetooth, sound, brightness keys and NVIDIA cards.</p></li>
         <li><h3>Mac</h3><p>Not supported. You can use a Mac to make the USB stick for a PC.</p></li>
         <li><h3>Raspberry Pi</h3><p><a href="https://github.com/rescape-io/rescape-linux/releases/download/v0.4.0/rescape-linux-0.4.0-raspberrypi.img.xz">Download the Pi 4 image</a> (<a href="https://github.com/rescape-io/rescape-linux/releases/download/v0.4.0/rescape-linux-0.4.0-raspberrypi.img.xz.sha256">checksum</a>). It has not been run on a Pi yet: <a href="/docs/raspberry-pi.html">read this first</a>.</p></li>
       </ul>
