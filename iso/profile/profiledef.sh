@@ -16,5 +16,6 @@ file_permissions=(
   ["/etc/sudoers.d/rescape-live"]="0:0:440"
   ["/usr/local/bin/rescape-install"]="0:0:755"
   ["/usr/local/bin/rescape-lock"]="0:0:755"
+  ["/usr/local/bin/rescape-restart"]="0:0:755"
   ["/usr/share/rescape-live/finish.sh"]="0:0:755"
 )
