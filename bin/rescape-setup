@@ -89,6 +89,10 @@ secure_boot() {
     echo "Secure Boot needs a PC with UEFI and GRUB." >&2
     return 1
   }
+  efibootmgr >/dev/null || {
+    echo "The firmware's settings cannot be read, so Secure Boot cannot be set up. If it is on, turn it off before you restart." >&2
+    return 1
+  }
   pacman -Qq rescape-secureboot sbctl mokutil >/dev/null 2>&1 || \
     pacman -S --needed --noconfirm rescape-secureboot sbctl mokutil
   for esp in /boot/efi /efi /boot ""; do
