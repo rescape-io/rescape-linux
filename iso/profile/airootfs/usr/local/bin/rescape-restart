@@ -1,6 +1,7 @@
 #!/bin/sh
-# Restart after installing. With Secure Boot on, first say what the blue screen will ask: nobody can look it up there.
-if mokutil --sb-state 2>/dev/null | grep -q 'SecureBoot enabled'; then
+# Restart after installing. Unless Secure Boot is known to be off, as in shellprocess-secureboot.conf, first say what the
+# blue screen will ask: nobody can look it up there.
+if ! mokutil --sb-state 2>&1 | grep -qE "SecureBoot disabled|doesn't support Secure Boot"; then
   python3 -I - <<'PY'
 import gi
 gi.require_version("Gtk", "3.0")
