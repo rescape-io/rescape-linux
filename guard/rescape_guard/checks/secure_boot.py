@@ -1,11 +1,13 @@
 """Whether a computer set up for Secure Boot (rescape-setup --secure-boot) will still start with it."""
 
 import json
+import os
 
 from ..result import ADVICE, GOOD, PROBLEM, Result
 from ..system import CheckError
 
 KEY = "/var/lib/sbctl/keys/db/db.pem"
+SHIM = "/usr/lib/rescape-secureboot/shimx64.efi"
 
 
 def find(system, folders, *where):
@@ -28,6 +30,14 @@ def unsigned(system, files):
     return sorted(name for name, signed in states.items() if not signed)
 
 
+def differs(system, file):
+    """Whether shim, which the firmware starts first, is another one than ours. Microsoft signed it, not our key."""
+    code, _ = system.run(["cmp", "-s", SHIM, file])
+    if code not in (0, 1):
+        raise CheckError(f"cannot compare {file}")
+    return code == 1
+
+
 def check(system):
     if not system.exists(KEY):
         return None  # Never set up. Many computers are not, and nobody is nagged about it.
@@ -41,13 +51,21 @@ def check(system):
     loaders = find(system, ("/boot/efi/EFI", "/efi/EFI", "/boot/EFI"), "-mindepth", "2", "-maxdepth", "2", "(",
                    "-ipath", "*/EFI/Rescape*/grubx64.efi", "-o", "-ipath", "*/EFI/BOOT/grubx64.efi", ")")
     kernels = find(system, ("/boot",), "-maxdepth", "1", "-name", "vmlinuz-*")
-    if not loaders or not kernels:
+    folders = [os.path.dirname(loader) for loader in loaders]
+    shims = [f"{folder}/shimx64.efi" for folder in folders if os.path.basename(folder).upper() != "BOOT"]
+    spares = [f"{folder}/BOOTX64.EFI" for folder in folders if os.path.basename(folder).upper() == "BOOT"]
+    if not shims or not kernels:
         raise CheckError("no boot loader or no kernel was found")
-    refused = unsigned(system, loaders + kernels)
+    refused = [shim for shim in shims if not system.exists(shim)] + unsigned(system, loaders + kernels)
     if refused:
         return Result("secure-boot", PROBLEM, "This computer may not start next time",
-                      f"Secure Boot is on, and it would refuse {', '.join(refused)}, which is not signed. Before "
-                      "restarting, open a terminal and run: sudo rescape-setup --secure-boot")
+                      f"Secure Boot is on, and these are missing or not signed: {', '.join(refused)}. "
+                      "Before restarting, open a terminal and run: sudo rescape-setup --secure-boot")
+    other = [shim for shim in shims + spares if not system.exists(shim) or differs(system, shim)]
+    if other:
+        return Result("secure-boot", ADVICE, "Renew the start-up files",
+                      f"Not the version that came with the last update, or damaged: {', '.join(other)}. "
+                      "Open a terminal and run: sudo rescape-setup --secure-boot")
     # The start-up menu offers each snapshot with the kernel it holds.
     kernels = find(system, ("/.snapshots",), "-mindepth", "4", "-maxdepth", "4", "-path", "*/snapshot/boot/vmlinuz-*")
     refused = unsigned(system, kernels) if kernels else []

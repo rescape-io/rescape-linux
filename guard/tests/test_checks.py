@@ -53,9 +53,12 @@ class Updates(unittest.TestCase):
 class SecureBoot(unittest.TestCase):
     GRUB, KERNEL = "/boot/efi/EFI/Rescape_Linux/grubx64.efi", "/boot/vmlinuz-linux-lts"
 
+    SHIM, SPARE = "/boot/efi/EFI/Rescape_Linux/shimx64.efi", "/boot/efi/EFI/BOOT/BOOTX64.EFI"
+    BOTH = (GRUB, "/boot/efi/EFI/BOOT/grubx64.efi")
     OLD, NEW = "/.snapshots/3/snapshot/boot/vmlinuz-linux-lts", "/.snapshots/12/snapshot/boot/vmlinuz-linux-lts"
 
-    def system(self, state="SecureBoot enabled\n", signed=(1, 1), verified=None, loaders=(GRUB,), snapshots=None):
+    def system(self, state="SecureBoot enabled\n", signed=(1, 1), verified=None, loaders=(GRUB,), snapshots=None,
+               shims=None):
         def answer(files, states):
             return json.dumps([{"file_name": n, "is_signed": s} for n, s in zip(files, states)])
 
@@ -69,6 +72,9 @@ class SecureBoot(unittest.TestCase):
             verify + " ".join(files): (0, answer(files, signed) if verified is None else verified),
         }
         there = {secure_boot.KEY: "", "/boot": "", "/boot/efi/EFI": ""}
+        for shim, code in ({self.SHIM: 0} if shims is None else shims).items():
+            there[shim] = ""
+            commands[f"cmp -s {secure_boot.SHIM} {shim}"] = (code, "")
         if snapshots is not None:
             there["/.snapshots"] = ""
             kernels = [self.OLD, self.NEW][:len(snapshots)]
@@ -93,6 +99,14 @@ class SecureBoot(unittest.TestCase):
                 self.assertEqual(result.state, "problem")
                 self.assertIn(name, result.detail)
 
+    def test_shim(self):
+        for shims, state in (({self.SHIM: 0, self.SPARE: 0}, "good"), ({self.SHIM: 1, self.SPARE: 0}, "advice"),
+                             ({self.SHIM: 0, self.SPARE: 1}, "advice"), ({self.SHIM: 0}, "advice"),
+                             ({self.SPARE: 0}, "problem")):
+            with self.subTest(shims=shims):
+                result = secure_boot.check(self.system(signed=(1, 1, 1), loaders=self.BOTH, shims=shims))
+                self.assertEqual(result.state, state)
+
     def test_snapshots(self):
         for snapshots in ((), (1,), (1, 1)):
             self.assertEqual(secure_boot.check(self.system(snapshots=snapshots)).state, "good")
@@ -106,6 +120,7 @@ class SecureBoot(unittest.TestCase):
         for system in (self.system("EFI variables are not supported on this system\n"), self.system(verified="null"),
                        self.system(verified=""), self.system(verified=left_out), self.system(signed=(1, -1)),
                        self.system(loaders=()), self.system(snapshots=(1, -1)),
+                       self.system(loaders=self.BOTH[1:]), self.system(shims={self.SHIM: 2}),
                        FakeSystem(files={secure_boot.KEY: ""})):
             with self.assertRaises(CheckError):
                 secure_boot.check(system)
